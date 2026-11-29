@@ -1,0 +1,5 @@
+task_id,scope,title,owner_role,offset_days
+PRE,ALL,准备到岗资料,人事经办,-1
+WELCOME,ALL,领取办公清单,前台,0
+OPS,运营,核对运营交接项,岗位带教,2
+HELP,支持,演练工单分流,岗位带教,2
