@@ -1,13 +1,18 @@
-# CSV 表头对照与新人入职清单
+# Excel 表头、外贸报价与网站改版免费工具
 
 [English](README.md)
 
-合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。两款免费工具均可独立运行，随包提供合成示例。
+合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。五款免费工具均可独立运行，随包附有合成示例。
 
 | 工具 | 提供什么 | 得到什么 |
 | --- | --- | --- |
 | [CSV 表头对照 1.0.1](skills/sheet-intake-lite/SKILL.md) | 两份只保留表头的 UTF-8 CSV | 同名列、各自独有列和可填写映射表 |
 | [按岗位做入职清单 1.0.0](skills/onboarding-task-desk/SKILL.md) | 人员代号、到岗日、岗位模板与可选进度 | 入职 Excel、到期交接页和可续办 CSV |
+| [电商结算表头检查](skills/ecommerce-settlement-header-check/SKILL.md) | 事件、费率及账单表的首行 | 按表报告缺列、重复列和含糊列名 |
+| [供应商报价表头检查](skills/supplier-quote-header-check/SKILL.md) | Excel 或 CSV 报价表的首行 | 汇总比价前缺少或需要确认的字段 |
+| [网站改版网址映射检查](skills/url-mapping-check-lite/SKILL.md) | 旧新地址 CSV、TSV 或粘贴表格 | 报告重复旧地址、缺目标及待确认行 |
+
+[在浏览器试用三款工具](https://dapetpet.github.io/skillpay-free-tools/)。输入仅在当前页面处理。
 
 ## 安装和直接运行
 
@@ -21,6 +26,8 @@ npx skills add dapetpet/skillpay-free-tools
 
 - [Excel 合表前，先对照两份 CSV 表头](docs/excel-csv-handoff.zh-CN.md)。示例得到 1 个同名列和 4 个独有列，说明怎样确认字段用途。
 - [用岗位模板生成新人入职与交班表](docs/onboarding-checklist.zh-CN.md)。示例为 2 人 6 项，说明怎样区分到期和逾期待办，以及如何承接上次进度。
+
+- [电商结算、外贸报价及网站改版的三个实跑检查案例](docs/free-tools-worked-checks.zh-CN.md)。
 
 ![CSV 对照合成案例实跑结果](docs/csv-result.png)
 

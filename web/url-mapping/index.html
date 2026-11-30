@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN" data-zh-title="网站迁移映射体检 · SkillPay" data-en-title="URL migration mapping check · SkillPay"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="免费检查旧新网址迁移表的自指、重复旧址、目标冲突和页面合并。"><title>网站迁移映射体检 · SkillPay</title><style>:root{color-scheme:light;--paper:#f5f2e9;--ink:#1e302c;--muted:#52605a;--line:#bcc4b6;--accent:#d2ef76;--card:#fcfbf4;--danger:#8d342c;--warn:#766117;font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}main,.bar,.foot{width:min(1180px,calc(100% - 96px));margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--ink)}.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-size:17px;text-decoration:none;font-weight:740;letter-spacing:-.03em}.mark{display:inline-block;width:28px;height:28px;background:var(--ink);border-radius:5px;position:relative}.mark:before,.mark:after{content:"";position:absolute;width:8px;height:17px;top:5px;transform:skew(-20deg);background:var(--accent)}.mark:before{left:6px}.mark:after{left:15px;height:11px;top:11px}.bar nav{display:flex;align-items:center;gap:18px}.bar nav a,.foot a{color:var(--ink);text-underline-offset:4px}.locale{border:1px solid #8c988b;padding:4px 10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;border-radius:4px}.foot{padding:20px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #527a30;outline-offset:3px}.hero{padding:48px 0 34px;max-width:920px}.hero h1{font-family:"Bricolage Grotesque","Microsoft YaHei UI","PingFang SC",sans-serif;font-size:clamp(39px,5.6vw,74px);letter-spacing:-.065em;line-height:1.1;margin:0 0 20px;font-weight:800}.hero p{max-width:770px;font-size:clamp(15px,1.65vw,20px);margin:0;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:5px;padding:10px 17px;font:inherit;font-weight:680;cursor:pointer}.btn.alt{background:transparent;color:var(--ink);border-color:#899689}.btn:disabled{cursor:not-allowed;opacity:.5}.subtle{font-size:13px;color:var(--muted)}.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:10px 0 54px}.tool{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;transition:transform .16s,border-color .16s}.tool:hover{transform:translateY(-3px);border-color:var(--ink)}.tool-body{padding:24px;display:flex;flex-direction:column;flex:1}.tool h2{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.05em;line-height:1.28;margin:0 0 11px}.tool p{margin:0 0 23px;color:var(--muted)}.tool .open{margin-top:auto;font-size:14px;font-weight:750}.art{height:116px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:12px;color:#283c30}.art.map{background:#d2e6bb}.art.settle{background:#efd7ac}.art.quote{background:#c9dadb}.art i{display:block;position:relative}.map .sheet{width:64px;height:40px;background:#fcfff2;border:2px solid #526847;border-radius:4px;box-shadow:4px 4px 0 #98b27b}.map .sheet:before,.quote .slip:before{content:"";position:absolute;left:9px;right:14px;top:12px;border-top:3px solid currentColor;box-shadow:0 8px 0 currentColor}.map b{font-size:33px;font-weight:400}.settle .receipt{width:72px;height:75px;background:#fff9e5;border:2px solid #79693e;box-shadow:6px 5px 0 #baa776;transform:rotate(-7deg)}.settle .receipt:before{content:"";position:absolute;left:12px;right:12px;top:17px;height:18px;border-top:3px solid #79693e;border-bottom:3px dotted #79693e}.settle .receipt:after{content:"";position:absolute;bottom:10px;left:31px;right:10px;border-top:5px solid #79693e}.quote .slip{width:58px;height:65px;background:#eff7f2;border:2px solid #516968;transform:rotate(-8deg);box-shadow:4px 3px 0 #9fb3b0}.quote .slip+ .slip{transform:translate(-5px,7px) rotate(7deg)}.panel{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--card)}.panel h2{margin:0;font-size:22px;letter-spacing:-.035em}.edit-head,.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.textbtn{font:inherit;font-size:14px;color:#355334;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.work-actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:12px}.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:20px}.note{background:#e4ebd7}.note ul{padding-left:20px;margin-top:13px}.note li{margin:7px 0}.note p{margin-bottom:0}textarea{margin-top:12px;resize:vertical;width:100%;max-width:100%;min-height:162px;display:block;white-space:pre;background:#fffef7;border:1px solid #8f9b89;border-radius:4px;padding:10px 12px;font:13px/1.6 "IBM Plex Mono",Consolas,monospace;color:var(--ink)}.result{margin:20px 0 40px}.metric-row{display:flex;gap:27px;flex-wrap:wrap;border-block:1px solid var(--line);padding:13px 0;margin:14px 0}.metric-row strong{font-size:25px;font-variant-numeric:tabular-nums;margin-right:5px}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:8px 12px;border-bottom:1px solid #d7dbcf;vertical-align:top}th{font-size:12px;color:var(--muted);white-space:nowrap}td.url{word-break:break-all;min-width:135px}td.msg{min-width:160px}select{font:inherit;font-size:13px;padding:6px;background:transparent;border:1px solid #8f9b89;border-radius:4px}.pill{font-size:12px;font-weight:700;display:inline-block;white-space:nowrap;line-height:1.5;padding:2px 6px;border-radius:3px}.FIX{background:#f3d8d4;color:var(--danger)}.REVIEW{background:#f5e9ba;color:var(--warn)}.CLEAR{background:#e0ecd9;color:#305833}.error{color:var(--danger);font-weight:700}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){main,.bar,.foot{width:calc(100% - 36px)}.bar{padding:17px 0}.bar nav{gap:9px}.hero{padding:34px 0 22px}.tools,.workspace{grid-template-columns:1fr}.tools{gap:13px}.art{height:91px}.tool-body,.panel{padding:17px}.metric-row{gap:10px 17px}.foot{font-size:12px}.bar nav a{font-size:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><header class="bar"><a class="brand" href="../index.html"><i class="mark" aria-hidden="true"></i><span>SkillPay</span><span data-en="Free tools">免费工具</span></a><nav><a href="guide.html" data-en="How to use">使用教程</a><button class="locale" id="lang" type="button" aria-label="Switch to English">English</button></nav></header>
+<main><section class="hero"><h1 data-en="URL migration mapping check">网站迁移映射体检</h1><p data-en="Paste your old and new URLs. Find conflicting destinations and potential page merges before handing the mapping to engineering.">粘贴旧网址和新网址，先把去向冲突的记录和待确认的页面合并挑出来，再交给工程师。</p></section>
+<div class="workspace"><section class="panel"><div class="edit-head"><h2><label for="source" data-en="Your mapping CSV">迁移映射 CSV</label></h2><button type="button" id="sample" class="textbtn" data-en="Load synthetic example">填入合成示例</button></div><textarea id="source" spellcheck="false" autocomplete="off" aria-describedby="limits" placeholder="Old URL,New URL"></textarea><p class="subtle" id="limits" data-en="Use Old URL and New URL column headers. Up to 2,000 records and 1 MiB.">表头可用“旧网址、新网址”或“Old URL,New URL”。每次最多 2,000 条、1 MiB。</p><div class="work-actions"><button class="btn" id="run" type="button" data-en="Check mapping">检查映射</button><button class="btn alt" id="clear" type="button" data-en="Clear">清空</button></div><div id="notice" aria-live="polite" class="subtle"></div></section>
+<aside class="panel note"><h2 data-en="What the check covers">检查范围</h2><ul><li data-en="Blank or invalid URLs and self-maps">空值、地址格式和指向自身的映射</li><li data-en="Repeated old URLs and conflicting destinations">重复旧址及同一旧址的多个去向</li><li data-en="Distinct old URLs pointing to one destination">多个旧址指向同一目标的合并线索</li></ul><p class="subtle" data-en="All checks use the pasted table locally. HTTP redirects, live page status and search performance require separate evidence.">仅在本地检查表格。真实 HTTP 跳转、网页状态和搜索表现需另行取证。</p></aside></div>
+<section class="panel result"><div class="result-head"><h2 data-en="Review list">复核清单</h2><button class="btn alt" id="download" type="button" data-en="Download results CSV" disabled>下载结果 CSV</button></div><div id="metrics" class="metric-row" aria-live="polite"></div><div class="work-actions"><label for="show" class="subtle" data-en="Show">显示范围</label><select id="show"><option value="all" data-en="All records">全部记录</option><option value="issues" data-en="Needs attention">需要处理或确认</option></select><span id="view-count" class="subtle"></span></div><div class="scroll"><table><thead><tr><th data-en="Record">记录</th><th data-en="Status">状态</th><th data-en="Old URL">旧网址</th><th data-en="New URL">新网址</th><th data-en="Findings">复核事项</th></tr></thead><tbody id="results"></tbody></table></div><button class="textbtn" id="more" type="button" data-en="Show more" hidden>显示更多</button></section></main>
+<footer class="foot"><a href="../index.html" data-en="← All free tools">← 免费工具目录</a><span data-en="No uploads · No account">无需上传 · 无需账号</span></footer>
+<script>"use strict";
+let english = false;
+function language() {
+  document.documentElement.lang = english ? "en" : "zh-CN";
+  document.title = english ? document.documentElement.dataset.enTitle : document.documentElement.dataset.zhTitle;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    if (el.dataset.zh === undefined) el.dataset.zh = el.textContent;
+    el.textContent = english ? el.dataset.en : el.dataset.zh;
+  });
+  const button = document.getElementById("lang");
+  button.textContent = english ? "中文" : "English";
+  button.setAttribute("aria-label", english ? "切换为中文" : "Switch to English");
+}
+document.getElementById("lang").addEventListener("click", () => {
+  english = !english; language();
+  if (typeof render === "function") render();
+});
+language();
+
+</script><script>/* Original, offline URL-mapping checks shared by the CLI and browser edition. */
+(function (root) {
+  "use strict";
+  const maxBytes = 1024 * 1024;
+  const maxRows = 2000;
+  const secretKey = /(?:token|secret|password|passwd|credential|signature|session|api[_-]?key|authorization|x-amz-|x-goog-)/i;
+  const rules = {
+    MISSING_OLD: ["旧网址为空", "补上旧网址。"],
+    MISSING_NEW: ["新网址为空", "确认目标后补齐新网址。"],
+    INVALID_OLD: ["旧网址格式有误", "使用完整的 http 或 https 地址。"],
+    INVALID_NEW: ["新网址格式有误", "使用完整的 http 或 https 地址。"],
+    PRIVATE_OLD: ["旧网址含敏感字段", "移除用户信息或签名参数，再核对。"],
+    PRIVATE_NEW: ["新网址含敏感字段", "移除用户信息或签名参数，再核对。"],
+    SELF_MAP: ["旧新网址相同", "核对这行是否需要迁移。"],
+    DUPLICATE_OLD: ["旧网址重复", "保留一条经确认的映射。"],
+    CONFLICTING_TARGET: ["同一旧址有多个目标", "请负责人确认唯一去向。"],
+    MERGE_REVIEW: ["多个旧址指向同一目标", "核对是否为有意的页面合并。"]
+  };
+  function csvRows(text, delimiter) {
+    const rows = [];
+    let row = [], field = "", quoted = false, closed = false;
+    function finish() {
+      row.push(field);
+      if (row.length > 32) throw Error("每行最多 32 列。");
+      field = ""; closed = false;
+    }
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else { quoted = false; closed = true; }
+        } else field += c;
+      } else if (c === delimiter) {
+        finish();
+      } else if (c === "\r" || c === "\n") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        finish(); rows.push(row); row = [];
+        if (rows.length > 10000) throw Error("空白行过多，请精简文件。");
+      } else if (closed || (c === '"' && field !== "")) {
+        throw Error("CSV 引号或分隔符有误。");
+      } else if (c === '"') {
+        quoted = true;
+      } else {
+        field += c;
+      }
+    }
+    if (quoted) throw Error("CSV 引号没有闭合。");
+    if (row.length || field || closed) { finish(); rows.push(row); }
+    return rows;
+  }
+  function normalizeHeader(v) {
+    return v.trim().toLowerCase().normalize("NFKC").replace(/[\s_-]/g, "");
+  }
+  const aliases = {
+    old: new Set(["旧网址","旧地址","旧url","原网址","oldurl","sourceurl","from"]),
+    next: new Set(["新网址","新地址","新url","目标网址","预期新网址","newurl","targeturl","to"])
+  };
+  function getTable(raw) {
+    if (typeof raw !== "string" || !raw.trim()) throw Error("请粘贴带表头的 CSV。");
+    if (new TextEncoder().encode(raw).length > maxBytes) throw Error("CSV 超过 1 MiB。");
+    const text = raw.replace(/^\uFEFF/, "");
+    const head = text.split(/[\r\n]/, 1)[0];
+    let chosen = null;
+    for (const sep of [",", "\t", ";"]) {
+      // The header can contain quoted field names; only data records may span lines.
+      let list;
+      try { list = csvRows(head, sep)[0] || []; } catch { continue; }
+      const headers = list.map(normalizeHeader);
+      const oi = [], ni = [];
+      headers.forEach((v, i) => { if (aliases.old.has(v)) oi.push(i); if (aliases.next.has(v)) ni.push(i); });
+      if (oi.length > 1 || ni.length > 1) throw Error("旧网址或新网址表头重复。");
+      if (oi.length === 1 && ni.length === 1) { chosen = [sep, oi[0], ni[0], headers.length]; break; }
+    }
+    if (!chosen) throw Error("需要“旧网址、新网址”或“Old URL,New URL”两栏表头。");
+    const [sep, old, next, width] = chosen;
+    const records = csvRows(text, sep).slice(1);
+    const result = [];
+    records.forEach((r, i) => {
+      if (r.length === 1 && !r[0].trim()) return;
+      if (r.length !== width) throw Error("第 " + (i + 2) + " 条 CSV 记录的列数与表头不符。");
+      if (result.length >= maxRows) throw Error("每次最多 2,000 条映射。");
+      result.push([i + 2, r[old], r[next]]);
+    });
+    if (!result.length) throw Error("只有表头；请至少加入一条映射。");
+    return result;
+  }
+  function address(raw, side) {
+    const v = raw.trim();
+    if (!v) return { value: "", key: null, issue: "MISSING_" + side };
+    if (v.length > 4096 || /[<>"|]/.test(v) || /%(?![0-9a-f]{2})/i.test(v) || /[\s\\\u0000-\u001f\u007f]/.test(v) || !/^https?:\/\//i.test(v))
+      return { value: "（格式无效）", key: null, issue: "INVALID_" + side };
+    try {
+      const u = new URL(v);
+      const authority = v.match(/^https?:\/\/([^/?#]*)/i)[1];
+      if (!authority || !u.hostname) throw Error();
+      const fragmentParams = new URLSearchParams(u.hash.slice(1).replace(/^.*?\?/, ""));
+      if (authority.includes("@") || [...u.searchParams.keys(), ...fragmentParams.keys()].some(k => secretKey.test(k)))
+        return { value: "（已隐藏）", key: null, issue: "PRIVATE_" + side };
+      // Keep the submitted path, query, and fragment literal. Do not assume a server's routing rules.
+      const tail = v.slice(v.indexOf(authority, v.indexOf("//") + 2) + authority.length);
+      const key = u.protocol.toLowerCase() + "//" + u.host.toLowerCase() + (tail.startsWith("/") ? tail : "/" + tail);
+      return { value: v, key, issue: null };
+    } catch { return { value: "（格式无效）", key: null, issue: "INVALID_" + side }; }
+  }
+  function group(rows, field) {
+    const map = new Map();
+    for (const row of rows) {
+      const key = row[field].key;
+      if (!key) continue;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(row);
+    }
+    return map;
+  }
+  function analyze(text) {
+    const rows = getTable(text).map(([line, old, next]) => {
+      const a = address(old, "OLD"), b = address(next, "NEW");
+      return { line, a, b, flags: [a.issue,b.issue].filter(Boolean) };
+    });
+    for (const r of rows) if (r.a.key && r.a.key === r.b.key) r.flags.push("SELF_MAP");
+    for (const list of group(rows, "a").values()) {
+      if (list.length < 2) continue;
+      const targets = new Set(list.map(r => r.b.key).filter(Boolean));
+      for (const r of list) r.flags.push(targets.size > 1 ? "CONFLICTING_TARGET" : "DUPLICATE_OLD");
+    }
+    for (const list of group(rows, "b").values()) {
+      const sources = new Set(list.map(r => r.a.key).filter(Boolean));
+      if (sources.size > 1) for (const r of list) if (r.a.key) r.flags.push("MERGE_REVIEW");
+    }
+    const counts = { total: rows.length, fix: 0, review: 0, clear: 0 };
+    const records = rows.map(r => {
+      const status = r.flags.some(f => f !== "MERGE_REVIEW") ? "FIX" : r.flags.length ? "REVIEW" : "CLEAR";
+      counts[{FIX:"fix",REVIEW:"review",CLEAR:"clear"}[status]]++;
+      return { record: r.line, old_url: r.a.value, new_url: r.b.value, status, issues: r.flags };
+    });
+    return { version: "1.0.0", counts, records };
+  }
+  function csv(report) {
+    const escape = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const rows = [["CSV记录","旧网址","新网址","状态","问题码","复核动作"]];
+    for (const r of report.records) rows.push([r.record,r.old_url,r.new_url,r.status,r.issues.join(" | "),r.issues.map(k => rules[k][1]).join(" ")]);
+    return "\uFEFF" + rows.map(r => r.map(escape).join(",")).join("\r\n") + "\r\n";
+  }
+  const api = Object.freeze({ analyze, csv, rules });
+  if (typeof module === "object" && module.exports) module.exports = api; else root.MapAuditLite = api;
+})(globalThis);
+
+</script><script>const exampleCSV="Old URL,New URL\nhttps://shop.example.invalid/catalog,https://shop.example.invalid/products\nhttps://shop.example.invalid/sale,https://shop.example.invalid/sale\nhttps://shop.example.invalid/v1,https://shop.example.invalid/guide\nhttps://shop.example.invalid/v2,https://shop.example.invalid/guide\nhttps://shop.example.invalid/info,https://shop.example.invalid/about\nhttps://shop.example.invalid/info,https://shop.example.invalid/contact\nhttps://shop.example.invalid/end,\n";
+const enFinding = {MISSING_OLD:"Missing old URL",MISSING_NEW:"Missing new URL",INVALID_OLD:"Invalid old URL",INVALID_NEW:"Invalid new URL",PRIVATE_OLD:"Old URL has private fields",PRIVATE_NEW:"New URL has private fields",SELF_MAP:"Old and new URLs match",DUPLICATE_OLD:"Repeated old URL",CONFLICTING_TARGET:"Old URL has conflicting destinations",MERGE_REVIEW:"Several old URLs share this destination"};
+const byId = id => document.getElementById(id);
+let current = null, limit = 50, message = ["",""], error = false;
+function setNotice(zh,en,failed=false) { message=[zh,en];error=failed; }
+function node(tag,txt,cls) {
+  const el=document.createElement(tag); el.textContent=txt; if(cls)el.className=cls;return el;
+}
+function render() {
+  const say = (zh,en) => english ? en : zh;
+  byId("notice").textContent=english?message[1]:message[0];
+  byId("notice").className=error?"error":"subtle";
+  byId("download").disabled=!current;
+  byId("show").disabled=!current;
+  const metrics=byId("metrics");metrics.replaceChildren();
+  const body=byId("results");body.replaceChildren();
+  byId("view-count").textContent="";byId("more").hidden=true;
+  if(!current){metrics.append(node("span",say("检查后在这里查看结果。","Check the mapping to see results here."),"subtle"));return;}
+  for(const [key,zh,en] of [["total","条映射","mapped"],["fix","条需修正","to fix"],["review","条待确认","to review"],["clear","条未标记","unflagged"]]){
+    const el=node("span","");el.append(node("strong",current.counts[key]),document.createTextNode(say(zh,en)));metrics.append(el);
+  }
+  const filtered=current.records.filter(r=>byId("show").value!=="issues"||r.status!=="CLEAR");
+  byId("view-count").textContent=say("已显示 ","Showing ")+Math.min(limit,filtered.length)+" / "+filtered.length;
+  for(const r of filtered.slice(0,limit)){
+    const tr=document.createElement("tr"),status=node("td","");
+    status.append(node("span",({FIX:say("需修正","Fix"),REVIEW:say("待确认","Review"),CLEAR:say("未标记","Unflagged")})[r.status],"pill "+r.status));
+    function display(v){if(v==="（已隐藏）")return say(v,"[Hidden]");if(v==="（格式无效）")return say(v,"[Invalid]");return v||"—";}
+    tr.append(node("td",r.record),status,node("td",display(r.old_url),"url"),node("td",display(r.new_url),"url"),node("td",r.issues.map(k=>english?enFinding[k]:MapAuditLite.rules[k][0]).join(" / ")||"—","msg"));
+    body.append(tr);
+  }
+  byId("more").hidden=filtered.length<=limit;
+}
+function run(isSample) {
+  try {
+    current=MapAuditLite.analyze(byId("source").value);limit=50;
+    setNotice(isSample?"已检查包内合成示例。":"已检查当前输入。",isSample?"Checked the synthetic example.":"Checked the current input.");
+  } catch(e) {
+    current=null;setNotice(e.message,"Check the CSV headers, quoting, column count and size. "+e.message,true);
+  }
+  render();
+}
+byId("run").addEventListener("click",()=>run(false));
+byId("sample").addEventListener("click",()=>{byId("source").value=exampleCSV;byId("show").value="all";run(true);});
+byId("source").addEventListener("input",()=>{current=null;setNotice("输入已改变，请重新检查。","Input changed. Run the check again.");render();});
+byId("clear").addEventListener("click",()=>{byId("source").value="";current=null;setNotice("已清空本页输入和结果。","Cleared the input and results.");render();byId("source").focus();});
+byId("show").addEventListener("change",()=>{limit=50;render();});
+byId("more").addEventListener("click",()=>{limit+=50;render();});
+byId("download").addEventListener("click",()=>{
+  if(!current)return;
+  const url=URL.createObjectURL(new Blob([MapAuditLite.csv(current)],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="mapping-review.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+byId("source").value=exampleCSV;run(true);
+
+</script></body></html>

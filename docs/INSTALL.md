@@ -9,6 +9,12 @@ Install inside an agent project, or download this repository and run the scripts
 | CSV header comparison | Python 3.9+ standard library | Two UTF-8 copies containing the header row only |
 | Onboarding checklist | Python 3.11+ standard library | Three UTF-8 CSVs for people, role tasks and progress |
 
+## Try the three browser checks
+
+Open the [free tools page](https://dapetpet.github.io/skillpay-free-tools/) and choose a built-in synthetic example. The two checks for settlement and quote headers also run with Python 3.9+ using their local guides. The URL mapping check has a Node 18+ CLI. Use only header rows with the two spreadsheet checks.
+
+[Worked checks and direct-run links](free-tools-worked-checks.md) · [中文实跑与直接运行说明](free-tools-worked-checks.zh-CN.md)
+
 ## Install inside a project
 
 ```sh

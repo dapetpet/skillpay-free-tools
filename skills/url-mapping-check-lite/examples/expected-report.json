@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "total": 7,
+    "fix": 4,
+    "review": 2,
+    "clear": 1
+  },
+  "records": [
+    {
+      "record": 2,
+      "old_url": "https://shop.example.invalid/catalog",
+      "new_url": "https://shop.example.invalid/products",
+      "status": "CLEAR",
+      "issues": []
+    },
+    {
+      "record": 3,
+      "old_url": "https://shop.example.invalid/sale",
+      "new_url": "https://shop.example.invalid/sale",
+      "status": "FIX",
+      "issues": [
+        "SELF_MAP"
+      ]
+    },
+    {
+      "record": 4,
+      "old_url": "https://shop.example.invalid/v1",
+      "new_url": "https://shop.example.invalid/guide",
+      "status": "REVIEW",
+      "issues": [
+        "MERGE_REVIEW"
+      ]
+    },
+    {
+      "record": 5,
+      "old_url": "https://shop.example.invalid/v2",
+      "new_url": "https://shop.example.invalid/guide",
+      "status": "REVIEW",
+      "issues": [
+        "MERGE_REVIEW"
+      ]
+    },
+    {
+      "record": 6,
+      "old_url": "https://shop.example.invalid/info",
+      "new_url": "https://shop.example.invalid/about",
+      "status": "FIX",
+      "issues": [
+        "CONFLICTING_TARGET"
+      ]
+    },
+    {
+      "record": 7,
+      "old_url": "https://shop.example.invalid/info",
+      "new_url": "https://shop.example.invalid/contact",
+      "status": "FIX",
+      "issues": [
+        "CONFLICTING_TARGET"
+      ]
+    },
+    {
+      "record": 8,
+      "old_url": "https://shop.example.invalid/end",
+      "new_url": "",
+      "status": "FIX",
+      "issues": [
+        "MISSING_NEW"
+      ]
+    }
+  ]
+}

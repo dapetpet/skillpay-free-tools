@@ -1,0 +1,8 @@
+Old URL,New URL
+https://shop.example.invalid/catalog,https://shop.example.invalid/products
+https://shop.example.invalid/sale,https://shop.example.invalid/sale
+https://shop.example.invalid/v1,https://shop.example.invalid/guide
+https://shop.example.invalid/v2,https://shop.example.invalid/guide
+https://shop.example.invalid/info,https://shop.example.invalid/about
+https://shop.example.invalid/info,https://shop.example.invalid/contact
+https://shop.example.invalid/end,

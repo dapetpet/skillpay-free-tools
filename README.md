@@ -1,13 +1,18 @@
-# Compare CSV Headers and Build Onboarding Checklists
+# Free Excel, supplier quote and website migration checks
 
 [简体中文](README.zh-CN.md)
 
-Two free office skills with self-contained synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+Five free tools for office, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
 | [CSV Header Comparison 1.0.1](skills/sheet-intake-lite/SKILL.md) | Two header-only UTF-8 CSVs | Shared and unmatched column names plus an editable mapping CSV |
 | [Role-based Onboarding 1.0.0](skills/onboarding-task-desk/SKILL.md) | Start dates, role templates and optional progress in UTF-8 CSVs | Excel checklist, due-date handover and progress CSV for the next round |
+| [E-commerce settlement header check](skills/ecommerce-settlement-header-check/SKILL.md) | Header rows for events, rate rules and bills | Missing, duplicate and ambiguous columns by sheet |
+| [Supplier quote header check](skills/supplier-quote-header-check/SKILL.md) | Header row from an Excel or CSV supplier quote | Missing and ambiguous fields before comparison |
+| [Website migration URL mapping check](skills/url-mapping-check-lite/SKILL.md) | Old and new URLs as CSV, TSV or pasted rows | Duplicate source paths, missing targets and manual-review rows |
+
+[Use the three checks in your browser](https://dapetpet.github.io/skillpay-free-tools/). Input stays in the page.
 
 ## Install or run directly
 
@@ -23,6 +28,8 @@ Use Python 3.9+ for CSV comparison and Python 3.11+ for onboarding. Both scripts
 
 - [Compare two CSV exports before merging in Excel](docs/excel-csv-handoff.md). The synthetic exports share one heading and have four unmatched headings. Confirm the meaning of each proposed mapping.
 - [Build a role-based onboarding and handover checklist](docs/onboarding-checklist.md). Follow two synthetic starters through six tasks and carry completed work into the next review.
+
+- [Three worked preflight checks for settlement, quotes and website moves](docs/free-tools-worked-checks.md).
 
 ![Actual CSV comparison for two synthetic header-only files](docs/csv-result.png)
 

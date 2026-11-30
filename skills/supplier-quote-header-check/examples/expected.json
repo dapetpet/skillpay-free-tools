@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW",
+  "tables": {
+    "quote": {
+      "status": "REVIEW",
+      "column_count": 15,
+      "matched": {
+        "quote_id": 2,
+        "sku": 3,
+        "unit": 4,
+        "min_qty": 5,
+        "max_qty": 6,
+        "unit_price": 7,
+        "price_currency": 8,
+        "freight_basis": 9,
+        "tax_basis": 10,
+        "trade_term": 11,
+        "named_place": 12,
+        "quote_date": 13
+      },
+      "missing_required": [
+        "expires"
+      ],
+      "optional_absent": [
+        "spec",
+        "freight_amount",
+        "freight_currency"
+      ],
+      "ambiguous_roles": {
+        "supplier": [
+          1,
+          15
+        ]
+      },
+      "duplicate_columns": [],
+      "blank_columns": [],
+      "unrecognized_columns": [
+        14
+      ]
+    }
+  }
+}
