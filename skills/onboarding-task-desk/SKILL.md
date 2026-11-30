@@ -1,12 +1,12 @@
 ---
 name: onboarding-task-desk
-description: 按人员代号、岗位和到岗日，把通用及岗位模板展开为可交接的入职清单，用已有进度生成逾期、今日到期和已完成明细，输出真正的 Excel 工作簿及本地交接页。
+description: Build an Excel onboarding checklist from role templates, start dates, and progress. Generate a handover page, overdue tasks, and a reusable progress CSV.
 version: "1.0.0"
 license: LicenseRef-SkillPay-Free-Tools-Public-Use-1.0
 display_name: "按岗位做入职清单与交班表"
 display_name_en: "Role-based Onboarding Checklist"
 description_zh: "按岗位清单和到岗时间生成报到待办、到期交班表和可续办 CSV。请使用最少必要字段，需 Python 3.11+。"
-description_en: "按人员代号、岗位和到岗日，把通用及岗位模板展开为可交接的入职清单，用已有进度生成逾期、今日到期和已完成明细，输出真正的 Excel 工作簿及本地交接页。"
+description_en: "Build an Excel onboarding checklist from role templates, start dates, and progress. Generate a handover page, overdue tasks, and a reusable progress CSV."
 ---
 
 # 新人到岗事项排期
