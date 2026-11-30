@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Sixteen free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+Seventeen free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
@@ -45,6 +45,8 @@ npx skills add dapetpet/skillpay-free-tools
 Use Python 3.9+ for CSV comparison and Python 3.11+ for onboarding. Both scripts use the Python standard library and also work after downloading the repository. [Installation and startup guide](docs/INSTALL.md)
 
 ## Worked examples
+
+- [The Last Tram Soundkeeper](https://dapetpet.github.io/skillpay-free-tools/en/last-tram-story/).
 
 - [Moon Shop Night Shift](https://dapetpet.github.io/skillpay-free-tools/en/moon-night-shift/)
 
