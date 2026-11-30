@@ -33,7 +33,12 @@ Covered assets / 适用资产
 - Product Break-even Price Calculator / 商品保本标价 (break-even-price-lite)
 - Export Quote Calculator / 外贸采购批次报价 (export-quote-lite)
 
+- Target Contribution Margin Price / 目标贡献率定价 (target-margin-price-lite)
+- Export Quote Margin Sensitivity / 外贸报价毛利敏感性 (export-margin-lite)
+- Carton Volume and CBM / 纸箱体积与立方米 (carton-volume-lite)
+- List Difference and CSV Duplicate Finder / 名单差异与 CSV 查重 (text-compare browser edition)
+
 The browser editions in web/ and their identical published static pages,
 the repository documentation, synthetic samples and tests for these
-eight tools are covered. Existing permitted uses continue under version 1.0.
+twelve tools are covered. Existing permitted uses continue under version 1.0.
 上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。

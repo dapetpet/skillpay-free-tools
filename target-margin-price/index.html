@@ -1,0 +1,189 @@
+<!doctype html>
+<!-- SkillPay Free Tools Public Use License 1.0; Copyright (c) 2026 SkillPay Free Tools contributors. See skills/target-margin-price-lite/LICENSE in the source repository. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+
+
+<style>
+:root{--ink:#1d292a;--accent:#594578;--line:#c5ccbf;--paper:#fffef9;--soft:#f0f1e9}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent);text-underline-offset:4px}header,main,footer{width:min(1070px,calc(100% - 40px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}header a{font-weight:650}h1,h2,p{margin:0}h1{font-size:clamp(36px,5.4vw,72px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 18px;max-width:950px}h2{font-size:1.15rem;line-height:1.3}.intro{padding:clamp(28px,5vw,58px) 0 26px}.kicker{color:var(--accent);font-size:.9rem;font-weight:700}.intro>p:last-child{max-width:760px}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:start}.card,aside{border:1px solid var(--line);padding:clamp(18px,3vw,30px)}.card{background:#fff}aside{border-top:5px solid var(--accent);background:var(--soft)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0}.field{display:block;font-weight:600;font-size:.92rem}.field input,.field select{display:block;width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #839084;border-radius:3px;padding:9px 10px;margin-top:4px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--accent);border-radius:3px;padding:8px 14px;background:white;color:var(--accent)}button[type=submit]{background:var(--accent);color:white}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #ba7609;outline-offset:3px}.notice{color:#774128;margin-top:12px}.heroNum{font-size:clamp(25px,4.2vw,46px);font-weight:700;margin:8px 0 12px;color:var(--accent);overflow-wrap:anywhere}.resultList{margin:12px 0 0}.line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}.line dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.how{margin:22px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.how section{border-top:1px solid var(--line);padding-top:14px}.how p{margin-top:9px}footer{padding:15px 0 25px;border-top:1px solid var(--line);font-size:.9rem}.muted{color:#4a5750}.source{font-size:.88rem;margin-top:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}.intro{padding-top:30px}}@media(max-width:530px){.formgrid,.how{grid-template-columns:1fr}.grid{gap:16px}header,main,footer{width:calc(100% - 26px)}}
+</style><title>目标利润率定价 · SkillPay</title><meta name="description" content="按单件成本、按比例收费和目标贡献率，逐分核对最低合格售价。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/target-margin-price/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#target-margin-price">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/target-margin-price/">English</a></nav></div>
+
+<main><section class="intro"><p class="kicker">目标贡献率定价计算器</p><h1>每卖一件想留下 20%，该标多少钱？</h1><p>输入单件成本、渠道费率和目标贡献率，找出达到目标的最低标价，并核对低一档的结果。</p></section><div class="grid">
+<form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">单件商品成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家单件运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">每件固定费用<input name="fixedFee" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">每件卖家承担税费<input name="sellerTax" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">按标价收取的渠道费率 %<input name="feePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">目标贡献率 %<input name="targetMarginPct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">计算目标标价</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
+<aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div></aside></div>
+<div class="how"><section><h2>计算口径</h2><p>适用于一件售出并保留的商品。标价为未含代收税的实际成交价，买家不另付运费。费用以同一币种按件填写，渠道费只按标价收一次。目标贡献率的分母是成交价。</p><p>先加总商品、卖家运费、固定费和卖家税费。每个可报价的币值按“标价 − 成本 − 四舍五入后的渠道费”计算单件贡献。用未舍入的贡献率判断是否达标，显示值保留两位小数。</p></section><section><h2>算一遍示例</h2><p>成本 50.00、运费 6.00、固定费与卖家税费各 2.00，共 60.00。渠道抽 5%，目标 20% 时，标价 80.00 可留下 16.00。降到 79.99 会留下 15.99，贡献率约 19.99%。</p><p>已知退款、促销券、跨商品组合、平台最低售价或阶梯佣金须另行建模。最小标价至少是一个币值刻度。手续费跳档时贡献率可能暂时下降，改成其他标价需要重算；当前条件无可行标价时会说明原因。</p></section></div></main>
+<footer>所有数值仅在当前页面计算。刷新或关闭后清空。</footer>
+<script>
+const SPEC={
+  "slug": "target-margin-price-lite",
+  "title": [
+    "每卖一件想留下 20%，该标多少钱？",
+    "What price leaves your target margin?"
+  ],
+  "fields": [
+    [
+      "currency",
+      "币种",
+      "Currency",
+      "choice"
+    ],
+    [
+      "unitCost",
+      "单件商品成本",
+      "Goods cost per unit",
+      "money"
+    ],
+    [
+      "sellerFreight",
+      "卖家单件运费",
+      "Seller freight per unit",
+      "money"
+    ],
+    [
+      "fixedFee",
+      "每件固定费用",
+      "Fixed fee per unit",
+      "money"
+    ],
+    [
+      "sellerTax",
+      "每件卖家承担税费",
+      "Seller-borne tax per unit",
+      "money"
+    ],
+    [
+      "feePct",
+      "按标价收取的渠道费率 %",
+      "Selling fee on listing price %",
+      "rate"
+    ],
+    [
+      "targetMarginPct",
+      "目标贡献率 %",
+      "Target contribution margin %",
+      "rate"
+    ]
+  ],
+  "results": [
+    [
+      "minimumPrice",
+      "达到目标的最低标价",
+      "Minimum qualifying price"
+    ],
+    [
+      "contribution",
+      "该标价的单件贡献",
+      "Contribution at this price"
+    ],
+    [
+      "actualMarginPct",
+      "实际贡献率",
+      "Actual contribution margin"
+    ],
+    [
+      "roundedFee",
+      "四舍五入后的渠道费",
+      "Rounded selling fee"
+    ],
+    [
+      "costToCover",
+      "合计固定金额成本",
+      "Total entered unit costs"
+    ],
+    [
+      "previousPrice",
+      "比最低标价再低一档",
+      "One price tick lower"
+    ],
+    [
+      "previousContribution",
+      "低一档的单件贡献",
+      "Contribution one tick lower"
+    ],
+    [
+      "previousMarginPct",
+      "低一档的贡献率",
+      "Margin one tick lower"
+    ]
+  ],
+  "hero": "minimumPrice",
+  "example": {
+    "currency": "CNY",
+    "unitCost": "50.00",
+    "sellerFreight": "6.00",
+    "fixedFee": "2.00",
+    "sellerTax": "2.00",
+    "feePct": "5.00",
+    "targetMarginPct": "20.00"
+  }
+};
+"use strict";
+const digitsByCurrency = Object.freeze({CNY:2,USD:2,EUR:2,GBP:2,HKD:2,CAD:2,AUD:2,JPY:0,KRW:0,KWD:3});
+function fail(field,zh,en){throw new Error(field+" · "+zh+" / "+en);}
+function decimal(field,value,places,max){
+  if(typeof value!=="string" && !(typeof value==="number" && Number.isSafeInteger(value))) fail(field,"请传精确十进制文本","use a decimal string");
+  const s=String(value).trim(), match=/^(0|[1-9]\d{0,11})(?:\.(\d+))?$/.exec(s);
+  if(!match || (match[2]||"").length>places) fail(field,"检查非负数和小数位","check sign and precision");
+  const n=BigInt(match[1])*10n**BigInt(places)+BigInt(((match[2]||"").padEnd(places,"0"))||"0");
+  if(n>max) fail(field,"数值超出范围","value exceeds limit");
+  return n;
+}
+function fixed(n,places){
+  const sign=n<0n?"-":"", abs=n<0n?-n:n, s=abs.toString().padStart(places+1,"0");
+  return sign+(places?s.slice(0,-places)+"."+s.slice(-places):s);
+}
+function nearest(n,d){if(n<0n)return -nearest(-n,d);return (2n*n+d)/(2n*d);}
+function calculate(input){
+  if(!input || typeof input!=="object" || Array.isArray(input)) fail("input","需要一个对象","expected one record");
+  for(const key of Object.keys(input)) if(!SPEC.fields.some(f=>f[0]===key))fail(key,"不认识此字段","unrecognized field");
+  for(const f of SPEC.fields)if(!Object.hasOwn(input,f[0])||input[f[0]]===""||input[f[0]]===null)fail(f[0],"请填写，确认为零时填 0","required; use zero only if confirmed");
+  const currency=input.currency;
+  if(typeof currency!=="string" || !Object.hasOwn(digitsByCurrency,currency))fail("currency","不支持该币种","unsupported currency");
+  const places=digitsByCurrency[currency], amount=k=>decimal(k,input[k],places,99999999999999n);
+  const count=k=>decimal(k,input[k],0,1000000n), rate=k=>decimal(k,input[k],2,999999n);
+  const money=n=>fixed(n,places);
+  const quantity=k=>{const n=count(k);if(n<1n)fail(k,"数量至少为 1","quantity must be positive");return n;};
+  const cost=amount("unitCost")+amount("sellerFreight")+amount("fixedFee")+amount("sellerTax");
+  const feeRate=rate("feePct"), target=rate("targetMarginPct"), scale=10000n;
+  if(feeRate>scale)fail("feePct","费率不能超过 100%","selling fee cannot exceed 100%");
+  if(target===0n || target>scale)fail("targetMarginPct","目标须在 0.01% 至 100%","target must be 0.01% to 100%");
+  const fee=p=>nearest(p*feeRate,scale), profit=p=>p-cost-fee(p);
+  const percent=p=>fixed(nearest(profit(p)*scale,p),2);
+  const gap=scale-feeRate-target;
+  // Fee rounding shifts the unrounded cost test by no more than half a currency tick.
+  let low=1n, high;
+  if(gap>0n){
+    const start=(cost*scale-5000n)/gap;
+    low=start>1n?start:1n;
+    high=(cost*scale+5000n+gap-1n)/gap;
+  }else if(cost===0n){
+    // Equal slopes repeat every 10000 ticks. With negative slope only the first half-tick band can qualify.
+    high=gap===0n?scale:5000n/(-gap);
+  }else high=0n;
+  for(let p=low;p<=high;p++){
+    if(profit(p)*scale<target*p)continue;
+    const prev=p-1n;
+    return {currency,minimumPrice:money(p),contribution:money(profit(p)),actualMarginPct:percent(p),roundedFee:money(fee(p)),costToCover:money(cost),previousPrice:prev?money(prev):null,previousContribution:prev?money(profit(prev)):null,previousMarginPct:prev?percent(prev):null};
+  }
+  fail("targetMarginPct","当前成本、费率和目标下没有可行正标价","no positive price meets these costs, fee and target");
+}
+if(typeof module!=="undefined" && module.exports) module.exports={calculate,SPEC};
+
+
+const language=0, form=document.querySelector("#calc"), result=document.querySelector("#result"), error=document.querySelector("#error");
+function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
+function idle(){result.replaceChildren(node("p",language?"Enter values or run the example.":"填写数字或试算示例。","muted"));error.textContent="";}
+function submitCalc(){
+  const input=Object.fromEntries(SPEC.fields.map(f=>[f[0],form.elements.namedItem(f[0]).value]));
+  try{
+    const out=calculate(input);error.textContent="";const dl=node("dl",undefined,"resultList"), head=SPEC.results[0];
+    result.replaceChildren(node("p",head[language+1]),node("p",out.currency+" "+out[head[0]],"heroNum"),dl);
+    for(const f of SPEC.results.slice(1)){const row=node("div",undefined,"line"),v=out[f[0]];
+      row.append(node("dt",f[language+1]),node("dd",v===null?(language?"Undefined":"无定义"):f[0].endsWith("Pct")?v+"%":out.currency+" "+v));dl.append(row);}
+  }catch(e){idle();error.textContent=e.message;const name=e.message.split(" · ")[0];const inputField=form.elements.namedItem(name);if(inputField)inputField.focus();}
+}
+form.addEventListener("submit",e=>{e.preventDefault();submitCalc();});
+form.addEventListener("input",idle);form.addEventListener("change",idle);form.addEventListener("reset",idle);
+document.querySelector("#demo").addEventListener("click",()=>{for(const [k,v] of Object.entries(SPEC.example))form.elements.namedItem(k).value=v;submitCalc();});
+</script><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>

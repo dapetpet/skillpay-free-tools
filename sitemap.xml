@@ -132,4 +132,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/url-mapping/guide.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/url-mapping/guide.html" />
   </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/target-margin-price/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/target-margin-price/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/export-margin/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/export-margin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/carton-volume/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/text-compare/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/text-compare/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/target-margin-price/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/target-margin-price/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/target-margin-price/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/export-margin/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/export-margin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/text-compare/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/text-compare/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/" />
+  </url>
 </urlset>

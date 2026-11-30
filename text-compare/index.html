@@ -1,0 +1,180 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+
+
+<style>
+:root{--ink:#172a30;--paper:#f8f5ec;--accent:#00684f;--line:#c7d3ca;--pale:#edf6eb;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:66rem;margin:auto;padding:1.1rem 1.35rem}header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}a{color:var(--accent)}h1{margin:.4rem 0;font-size:clamp(2rem,5vw,3.65rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:1.35rem;margin-top:0}p{margin:.55rem 0 1rem}.lead{max-width:45rem;font-size:1.1rem}.panel{padding:1.2rem;margin:0 0 1.15rem;background:#fff;border:1px solid var(--line);border-radius:.8rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}label{display:block;font-weight:650}textarea,input[type=text]{font:inherit;width:100%;border:1px solid #8ea198;padding:.55rem;border-radius:.35rem;display:block;margin:.35rem 0 .8rem}textarea{min-height:8rem;resize:vertical;font-family:ui-monospace,monospace}button{cursor:pointer;font:inherit;font-weight:650;padding:.5rem .85rem;border:1px solid var(--accent);background:var(--accent);color:white;border-radius:.35rem;margin:.4rem .35rem .4rem 0}button.secondary{background:transparent;color:var(--accent)}.privacy{font-size:.92rem;margin-bottom:1.25rem}output{display:block;margin-top:1rem;background:var(--pale);padding:0 .6rem;overflow:auto;max-height:24rem}output:empty{display:none}table{text-align:left;border-collapse:collapse;font-size:.95rem;margin:.4rem 0}td,th{padding:.4rem .65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}caption{text-align:left;padding:.3rem .65rem;font-weight:600}.error{color:#9b2623;font-weight:650}footer{font-size:.95rem}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<title>文本名单对照与重复检查 · SkillPay</title><meta name="description" content="对照两份文本名单的差异，或按选定的 CSV 键检查重复记录。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/text-compare/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style></head>
+<body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#text-compare">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/text-compare/">English</a></nav></div>
+<header><a href="../">← 免费工具目录</a><a href="../en/text-compare/" lang="en">English</a></header>
+<main>
+<h1>名单差异比对与 CSV 查重</h1><p class="lead">比较两份名单增减，或按订单号、SKU 等组合列找出 CSV 重复记录和原始行号，导出结果。不用安装。</p><p class="privacy">粘贴的数据只在当前浏览器标签页处理，页面不会上传输入。处理工作数据前，请遵守所在单位的数据规则。</p>
+<section class="panel" aria-labelledby="lists"><h2 id="lists">比较两份名单</h2><p>从 Excel 复制一列，每行一个值。会计算同一值出现次数的增减，自动忽略首尾空格及空行。</p>
+<div class="grid"><label>旧名单<textarea id="before" maxlength="1000000" spellcheck="false"></textarea></label>
+<label>新名单<textarea id="after" maxlength="1000000" spellcheck="false"></textarea></label></div>
+<label><input id="list-case" type="checkbox"> 英文大小写视为相同</label>
+<button id="list-run">比对名单</button><button class="secondary" id="list-example">填入示例</button><button class="secondary" id="list-download" hidden>下载 CSV</button>
+<output id="list-output" aria-live="polite"></output></section>
+<section class="panel" aria-labelledby="csv"><h2 id="csv">按关键列查找 CSV 重复</h2><p>将逗号分隔的 CSV（含表头）贴入。按一列或多列查重，显示每组的物理起始行号。关键列有空值的行会单独提示。</p>
+<label>CSV 内容<textarea id="csv-text" maxlength="1000000" spellcheck="false"></textarea></label>
+<label>表头列名，用英文逗号分开<input id="csv-keys" type="text" maxlength="500" spellcheck="false"></label>
+<label><input id="csv-case" type="checkbox"> 英文大小写视为相同</label>
+<button id="csv-run">查找重复</button><button class="secondary" id="csv-example">填入示例</button><button class="secondary" id="csv-download" hidden>下载 CSV</button>
+<output id="csv-output" aria-live="polite"></output></section>
+<section><h2>仓库核对示例</h2><p>旧拣货名单的 A-20 有 2 条，新名单只有 1 条，同时新增 A-30。再用订单号与 SKU 组合检查拆箱明细，示例 CSV 中 SO-01 / A-10 出现两次，所在行是第 2、3 行。</p><p>上限为每框 100 万字符。名单模式一行一值，保留前导零。CSV 模式支持双引号及引号内换行。此工具只报告差异或重复组，原始数据由你复核。</p></section>
+</main><footer><a href="../">← 免费工具目录</a></footer>
+<script>
+
+function count(items) {
+  const result = new Map();
+  for (const item of items) result.set(item, (result.get(item) || 0) + 1);
+  return result;
+}
+function compareLists(before, after, ignoreCase = false) {
+  const keys = text => text.split(/\r\n|\n|\r/).map(item => item.trim()).filter(Boolean)
+    .map(item => ignoreCase ? item.toLowerCase() : item);
+  const a = count(keys(before));
+  const b = count(keys(after));
+  return Array.from(new Set([...a.keys(), ...b.keys()]), key => {
+    const oldCount = a.get(key) || 0;
+    const newCount = b.get(key) || 0;
+    return [key, oldCount, newCount, newCount - oldCount];
+  }).filter(row => row[3] !== 0);
+}
+function readCsv(raw) {
+  const input = raw.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', state = 'start', line = 1, rowLine = 1;
+  const endField = () => { row.push(field); field = ''; state = 'start'; };
+  const endRow = () => { endField(); rows.push({line: rowLine, values: row}); row = []; };
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    const newline = ch === '\n' || ch === '\r';
+    if (state === 'quoted') {
+      if (ch === '"' && input[i+1] === '"') { field += '"'; i++; continue; }
+      if (ch === '"') { state = 'closed'; continue; }
+      if (newline) {
+        if (ch === '\r' && input[i+1] === '\n') i++;
+        field += '\n'; line++; continue;
+      }
+      field += ch;
+      continue;
+    }
+    if (ch === ',') { endField(); continue; }
+    if (newline) {
+      endRow();
+      if (ch === '\r' && input[i+1] === '\n') i++;
+      line++; rowLine = line; continue;
+    }
+    if (state === 'closed') throw new Error('syntax:' + line);
+    if (ch === '"') {
+      if (state !== 'start') throw new Error('syntax:' + line);
+      state = 'quoted'; continue;
+    }
+    field += ch; state = 'plain';
+  }
+  if (state === 'quoted') throw new Error('syntax:' + line);
+  if (row.length || field || state !== 'start') endRow();
+  return rows;
+}
+function duplicateRows(raw, headers, ignoreCase = false) {
+  const rows = readCsv(raw).filter(row => row.values.length > 1 || row.values[0].trim() !== '');
+  if (rows.length < 2) throw new Error('data');
+  const names = rows.shift().values.map(v => v.trim());
+  if (new Set(names).size !== names.length || names.some(name => !name)) throw new Error('header');
+  const indices = headers.map(name => names.indexOf(name));
+  if (!indices.length || new Set(indices).size !== indices.length || indices.includes(-1)) throw new Error('key');
+  const groups = new Map();
+  const incomplete = [];
+  for (const {line, values} of rows) {
+    if (values.length !== names.length) throw new Error('width:' + line);
+    const parts = indices.map(i => values[i].trim()).map(v => ignoreCase ? v.toLowerCase() : v);
+    if (parts.some(value => value === '')) { incomplete.push(line); continue; }
+    const key = JSON.stringify(parts);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(line);
+  }
+  const duplicates = [];
+  for (const [key, lines] of groups) {
+    if (lines.length > 1) duplicates.push([...JSON.parse(key), lines.length, lines.join(' / ')]);
+  }
+  return {duplicates, incomplete};
+}
+function csvSafe(value) {
+  const raw = String(value);
+  const sanitized = typeof value === 'string' && (/^[\s\uFEFF]*[=+\-@]/.test(raw) || /^[\t\r\n]/.test(raw)) ? "'" + raw : raw;
+  return '"' + sanitized.replaceAll('"', '""') + '"';
+}
+if (typeof module !== 'undefined') module.exports = {compareLists, readCsv, duplicateRows, csvSafe};
+
+const labels = {"listCols":["值","旧数量","新数量","变化"],"csvCols":["次数","原始行号"],"listCount":"有变化的值：","csvCount":"重复组：","incomplete":"关键列不全的原始行号：","preview":"只预览前 100 条，CSV 含全部结果。","errors":{"data":"请粘贴至少一条记录和表头。","header":"CSV 表头存在空列名或重名。","key":"请输入存在且不重复的列名。","syntax":"CSV 引号格式有误，行号：","width":"字段数量和表头不一致，行号："}};
+const el = id => document.getElementById(id);
+const add = (parent, tag, text) => {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  parent.append(child);
+  return child;
+};
+const results = {};
+function clear(mode) {
+  delete results[mode];
+  el(mode + '-output').replaceChildren();
+  el(mode + '-download').hidden = true;
+}
+function show(mode, columns, rows, summary) {
+  const out = el(mode + '-output');
+  if (!rows.length) { add(out, 'p', summary); return; }
+  const table = add(out, 'table', '');
+  add(table, 'caption', summary);
+  const head = add(add(table, 'thead', ''), 'tr', '');
+  for (const column of columns) add(head, 'th', column).scope = 'col';
+  const body = add(table, 'tbody', '');
+  for (const row of rows.slice(0, 100)) {
+    const entry = add(body, 'tr', '');
+    for (const field of row) add(entry, 'td', field);
+  }
+  if (rows.length > 100) add(out, 'p', labels.preview);
+  results[mode] = [columns, ...rows];
+  el(mode + '-download').hidden = false;
+}
+el('list-run').addEventListener('click', () => {
+  clear('list');
+  const rows = compareLists(el('before').value, el('after').value, el('list-case').checked);
+  show('list', labels.listCols, rows, labels.listCount + rows.length);
+});
+el('csv-run').addEventListener('click', () => {
+  clear('csv');
+  const keys = el('csv-keys').value.split(',').map(v => v.trim()).filter(Boolean);
+  try {
+    const result = duplicateRows(el('csv-text').value, keys, el('csv-case').checked);
+    show('csv', [...keys, ...labels.csvCols], result.duplicates, labels.csvCount + result.duplicates.length);
+    if (result.incomplete.length) add(el('csv-output'), 'p', labels.incomplete + result.incomplete.slice(0, 50).join(', ') + (result.incomplete.length > 50 ? ' … (' + result.incomplete.length + ')' : ''));
+  } catch (error) {
+    const [code, line] = error.message.split(':');
+    add(el('csv-output'), 'p', (labels.errors[code] || labels.errors.data) + (line || '')).className = 'error';
+  }
+});
+el('list-example').addEventListener('click', () => {
+  clear('list'); el('before').value = 'A-10\nA-20\nA-20'; el('after').value = 'A-10\nA-20\nA-30';
+});
+el('csv-example').addEventListener('click', () => {
+  clear('csv'); el('csv-text').value = 'order_id,sku,notes\nSO-01,A-10,Box A\nSO-01,A-10,"Box B, fragile"\nSO-01,A-20,Box C\nSO-02,,Review SKU'; el('csv-keys').value = 'order_id, sku';
+});
+for (const [mode, inputs] of Object.entries({list:['before','after','list-case'],csv:['csv-text','csv-keys','csv-case']})) {
+  for (const input of inputs) el(input).addEventListener('input', () => clear(mode));
+  el(mode + '-download').addEventListener('click', () => {
+    const uri = URL.createObjectURL(new Blob(['\uFEFF'+results[mode].map(row => row.map(csvSafe).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = uri; link.download = mode === 'list' ? 'list-differences.csv' : 'duplicate-keys.csv';
+    link.click(); setTimeout(() => URL.revokeObjectURL(uri), 1000);
+  });
+}
+</script>
+<div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>
+
