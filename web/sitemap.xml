@@ -216,4 +216,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/parcel-branch-game/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/" />
   </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/moon-night-shift/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/moon-night-shift/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/moon-night-shift/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/" />
+  </url>
 </urlset>

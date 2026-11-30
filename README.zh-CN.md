@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十五款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
+合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十六款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
 
 | 工具 | 提供什么 | 得到什么 |
 | --- | --- | --- |
@@ -43,6 +43,8 @@ npx skills add dapetpet/skillpay-free-tools
 ```
 
 ## 按案例使用
+
+- [月球便利店值夜班](https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/)
 
 - [包裹分支练习](https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/) · [流程图教程](docs/p20-editable-flow-guide.zh-CN.md).
 
