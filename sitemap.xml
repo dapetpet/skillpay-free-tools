@@ -204,4 +204,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/workday-deadline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/workday-deadline/" />
   </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/parcel-branch-game/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/parcel-branch-game/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/parcel-branch-game/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/parcel-branch-game/" />
+  </url>
 </urlset>

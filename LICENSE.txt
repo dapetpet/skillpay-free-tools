@@ -43,5 +43,7 @@ Covered assets / 适用资产
 
 The browser editions in web/ and their identical published static pages,
 the repository documentation, synthetic samples and tests for these
-fourteen tools are covered. Existing permitted uses continue under version 1.0.
+fifteen tools are covered. Existing permitted uses continue under version 1.0.
 上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。
+
+The browser-only Parcel Branch Practice / 包裹分支练习 is covered by this license.
