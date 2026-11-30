@@ -38,7 +38,10 @@ Covered assets / 适用资产
 - Carton Volume and CBM / 纸箱体积与立方米 (carton-volume-lite)
 - List Difference and CSV Duplicate Finder / 名单差异与 CSV 查重 (text-compare browser edition)
 
+- Page Title and Description Checker / 网页标题和摘要查重 (page-metadata-check browser edition)
+- Workday Deadline Calculator / 工作日截止日期计算器 (workday-deadline browser edition)
+
 The browser editions in web/ and their identical published static pages,
 the repository documentation, synthetic samples and tests for these
-twelve tools are covered. Existing permitted uses continue under version 1.0.
+fourteen tools are covered. Existing permitted uses continue under version 1.0.
 上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。

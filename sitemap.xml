@@ -180,4 +180,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/text-compare/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/text-compare/" />
   </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/page-metadata-check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/workday-deadline/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/workday-deadline/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/workday-deadline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/workday-deadline/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/page-metadata-check/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/page-metadata-check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/" />
+  </url>
+  <url>
+    <loc>https://dapetpet.github.io/skillpay-free-tools/en/workday-deadline/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/workday-deadline/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/workday-deadline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/workday-deadline/" />
+  </url>
 </urlset>
