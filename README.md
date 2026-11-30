@@ -46,6 +46,8 @@ Use Python 3.9+ for CSV comparison and Python 3.11+ for onboarding. Both scripts
 
 ## Worked examples
 
+- [Interactive story collection](https://dapetpet.github.io/skillpay-free-tools/en/creative/).
+
 - [The Last Tram Soundkeeper](https://dapetpet.github.io/skillpay-free-tools/en/last-tram-story/).
 
 - [Moon Shop Night Shift](https://dapetpet.github.io/skillpay-free-tools/en/moon-night-shift/)

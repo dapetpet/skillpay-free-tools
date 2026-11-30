@@ -240,4 +240,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/last-tram-story/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/last-tram-story/" />
   </url>
+  <url><loc>https://dapetpet.github.io/skillpay-free-tools/creative/</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/creative/" /><xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/creative/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/creative/" /></url>
+  <url><loc>https://dapetpet.github.io/skillpay-free-tools/en/creative/</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/creative/" /><xhtml:link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/creative/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/creative/" /></url>
 </urlset>

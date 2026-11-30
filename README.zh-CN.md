@@ -44,6 +44,8 @@ npx skills add dapetpet/skillpay-free-tools
 
 ## 按案例使用
 
+- [互动故事合集](https://dapetpet.github.io/skillpay-free-tools/creative/).
+
 - [末班电车的声音收集员](https://dapetpet.github.io/skillpay-free-tools/last-tram-story/).
 
 - [月球便利店值夜班](https://dapetpet.github.io/skillpay-free-tools/moon-night-shift/)
