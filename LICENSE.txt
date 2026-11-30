@@ -43,7 +43,9 @@ Covered assets / 适用资产
 
 The browser editions in web/ and their identical published static pages,
 the repository documentation, synthetic samples and tests for these
-fifteen tools are covered. Existing permitted uses continue under version 1.0.
+sixteen tools are covered. Existing permitted uses continue under version 1.0.
 上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。
 
 The browser-only Parcel Branch Practice / 包裹分支练习 is covered by this license.
+
+Moon Shop Night Shift / 月球便利店值夜班 and its four original robot sticker designs are covered by this license. Generated original stickers may be shared unmodified for non-commercial use with attribution to Moon Shop Night Shift and a link to its public page.
