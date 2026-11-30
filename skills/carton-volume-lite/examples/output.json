@@ -1,0 +1,23 @@
+{
+  "cartonCount": 14,
+  "totalM3": "0.92",
+  "volumetricKg": "184.000",
+  "rows": [
+    {
+      "row": 1,
+      "label": "A",
+      "count": 10,
+      "unit": "cm",
+      "eachM3": "0.072",
+      "lineM3": "0.72"
+    },
+    {
+      "row": 2,
+      "label": "B",
+      "count": 4,
+      "unit": "mm",
+      "eachM3": "0.05",
+      "lineM3": "0.2"
+    }
+  ]
+}

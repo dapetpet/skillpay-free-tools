@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'"><style>*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#1e302c;font:16px/1.58 "Instrument Sans","Microsoft YaHei UI",system-ui,sans-serif}.carton-wrap{width:min(1080px,calc(100% - 40px));margin:auto}.carton-wrap h1{font:730 clamp(36px,5vw,64px)/1.12 "Bricolage Grotesque","Microsoft YaHei UI",sans-serif;letter-spacing:-.04em;margin:28px 0 12px}.carton-wrap h2{font-size:21px;margin:0 0 8px}.carton-intro{font-size:18px;max-width:780px}.carton-work{border:1px solid #bec6b6;border-radius:8px;background:#fffef7;margin:24px 0;padding:22px}.carton-work legend{font-weight:700}.carton-row{border:0;border-bottom:1px solid #d3d9cb;margin:16px 0;padding:0 0 14px;min-width:0}.carton-fields{display:grid;grid-template-columns:1.2fr repeat(3,1fr) .8fr .8fr auto;gap:9px;align-items:end}.carton-work label{font-size:13px;font-weight:620}.carton-work input,.carton-work select{font:inherit;font-size:16px;width:100%;min-width:0;background:#fff;border:1px solid #79887b;border-radius:4px;padding:8px;color:#1e302c}.carton-work button{border:1px solid #59695c;border-radius:4px;background:#fffef7;color:#233728;cursor:pointer;font:inherit;font-size:14px;padding:8px 12px}.carton-work button:disabled{opacity:.5;cursor:default}.carton-work button.primary{background:#26392e;color:#fff;border-color:#26392e}.carton-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.carton-settings{max-width:320px;margin-top:14px}.carton-help{color:#526355;font-size:14px;margin:5px 0 15px}.carton-summary{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}.carton-summary div{min-width:130px;background:#e8eedf;border-left:3px solid #70834a;padding:8px 12px}.carton-summary dt{font-size:13px}.carton-summary dd{font-size:24px;font-weight:700;margin:0;overflow-wrap:anywhere}.carton-table{overflow:auto}.carton-table table{width:100%;border-collapse:collapse}.carton-table th,.carton-table td{text-align:start;border-bottom:1px solid #d5dace;padding:7px;font-size:14px;overflow-wrap:anywhere}.carton-work [role=alert]{color:#8c2722;font-weight:650}.carton-wrap details{padding:12px 0 22px}.carton-wrap summary{cursor:pointer;font-weight:700}.carton-tools{border:1px solid #bac4b4;padding:10px;background:#e9efdf}.standalone{display:flex;justify-content:space-between;padding:10px 16px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #698745;outline-offset:2px} @media(max-width:760px){.carton-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.carton-fields label:first-child{grid-column:span 2}.carton-work{padding:14px}.carton-wrap{width:calc(100% - 32px)}}@media(max-width:410px){.carton-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.carton-summary{gap:6px}.carton-summary div{min-width:100px}.carton-summary dd{font-size:20px}}
+</style><title>纸箱体积计算器 · SkillPay</title><meta name="description" content="按外箱规格和箱数汇总立方米，使用自填系数可试算体积重。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#carton-volume">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/carton-volume/">English</a></nav></div>
+<main class="carton-wrap"><h1>纸箱体积计算器</h1><p class="carton-intro">输入每种外箱的长、宽、高与箱数，逐行检查体积，再汇总整票货物的立方米。</p><noscript>查看网页需启用 JavaScript。</noscript><form id="form" class="carton-work" novalidate><h2>外箱规格</h2><div id="lines"></div>
+<div class="carton-buttons"><button type="button" id="add">添加规格</button><button type="button" id="example">填入合成示例</button></div><div class="carton-settings"><label for="divisor">体积系数（选填，cm³/kg）</label><input id="divisor" type="text" inputmode="decimal" maxlength="16" aria-describedby="units"></div><p id="units" class="carton-help">仅填写承运条款中适用的系数。留空即可只算体积。</p>
+<div class="carton-buttons"><button class="primary" type="submit" id="run">计算体积</button><button type="button" id="reset">清空</button></div><div role="alert" id="error"></div></form>
+<section id="output" class="carton-work" aria-live="polite" hidden><h2>计算结果</h2><dl class="carton-summary" id="summary"></dl><div class="carton-table"><table><thead><tr><th scope="col">箱规</th><th scope="col">箱数</th><th scope="col">每箱 m³</th><th scope="col">本行 m³</th></tr></thead><tbody id="bodyRows"></tbody></table></div></section><details><summary>如何核对这个结果？</summary><p>各边先换算为米。每行的外箱长 × 宽 × 高 × 箱数即该规格总立方米。总立方米 × 1,000,000 ÷ 你提供的系数，得到整票体积重，最终显示到 0.001 kg。实际计费还需称重及承运方逐箱进位等规则。</p></details></main>
+<script>window.cartonLanguage={"size": "箱规", "remove": "删除", "boxes": "总箱数", "volume": "总体积", "weight": "体积重试算", "unsupplied": "未提供系数", "fields": {"label": "规格名称（选填）", "length": "长", "width": "宽", "height": "高", "unit": "单位", "count": "箱数"}, "errors": {"ROWS": "请填写 1 至 200 行箱规。", "ROW": "请核对这行箱规。", "LABEL": "名称最多 80 个字符且限单行。", "UNIT": "请选择 mm、cm、m、in 或 ft。", "COUNT": "箱数须为 1 至 1,000,000 的整数。", "DIMENSION": "三边须为正数，最多三位小数；单边最多 1,000 米。", "DIVISOR": "系数须为正数，最多三位小数，单位为 cm³/kg。"}};window.cartonExample={"cartons": [{"label": "A", "length": "60", "width": "40", "height": "30", "unit": "cm", "count": 10}, {"label": "B", "length": "500", "width": "400", "height": "250", "unit": "mm", "count": 4}], "divisorCm3PerKg": "5000"};</script><script>/* Original SkillPay carton-volume arithmetic. No third-party runtime dependencies. */
+"use strict";
+const CartonVolume = (() => {
+  const nm = {mm: 1000000n, cm: 10000000n, m: 1000000000n, in: 25400000n, ft: 304800000n};
+  const cubicMetre = 10n ** 27n;
+  function fail(code, row = null) {
+    const err = new Error(code);
+    err.code = code;
+    err.row = row;
+    throw err;
+  }
+  function milli(v, code, row) {
+    const val = String(v ?? "").trim();
+    if (!/^\d{1,10}(?:\.\d{1,3})?$/.test(val)) fail(code,row);
+    const [whole, frac=""] = val.split(".");
+    const value=1000n*BigInt(whole)+BigInt(frac.padEnd(3,"0"));
+    if (value <= 0n) fail(code,row);
+    return value;
+  }
+  function showVolume(value) {
+    const tail=(value%cubicMetre).toString().padStart(27,"0").replace(/0+$/,"");
+    return (value/cubicMetre).toString()+(tail ? "."+tail : "");
+  }
+  function kg(value, divisor) {
+    if (divisor===null) return null;
+    // m³ × 1,000,000 cm³/m³, then account for divisor scale and displayed kg scale.
+    const numerator=value*1000000000000n, denominator=cubicMetre*divisor;
+    const rounded=(2n*numerator+denominator)/(2n*denominator);
+    return (rounded/1000n).toString()+"."+(rounded%1000n).toString().padStart(3,"0");
+  }
+  function calculate(input) {
+    if (!input || typeof input!=="object" || !Array.isArray(input.cartons) || input.cartons.length<1 || input.cartons.length>200) fail("ROWS");
+    const rawDiv=input.divisorCm3PerKg;
+    const div=rawDiv===null || rawDiv===undefined || typeof rawDiv==="string" && rawDiv.trim()==="" ? null : milli(rawDiv,"DIVISOR",null);
+    let total=0n, boxes=0;
+    const rows=input.cartons.map((c,i)=>{
+      const row=i+1;
+      if (!c || typeof c!=="object" || Array.isArray(c)) fail("ROW",row);
+      const label=c.label??"";
+      if(typeof label!=="string" || label.length>80 || /[\u0000-\u001f\u007f]/u.test(label))fail("LABEL",row);
+      if (typeof c.unit!=="string" || !Object.prototype.hasOwnProperty.call(nm,c.unit))fail("UNIT",row);
+      const value=String(c.count??"").trim();
+      if (!/^[1-9]\d{0,6}$/.test(value) || Number(value)>1000000)fail("COUNT",row);
+      const edges=["length","width","height"].map(k=>{
+        const n=milli(c[k],"DIMENSION",row)*nm[c.unit]/1000n;
+        if(n>1000n*nm.m)fail("DIMENSION",row);
+        return n;
+      });
+      const each=edges.reduce((a,b)=>a*b,1n);
+      const line=each*BigInt(value);
+      total+=line;boxes+=Number(value);
+      return {row,label,count:Number(value),unit:c.unit,eachM3:showVolume(each),lineM3:showVolume(line)};
+    });
+    return {cartonCount:boxes,totalM3:showVolume(total),volumetricKg:kg(total,div),rows};
+  }
+  return {calculate};
+})();
+</script><script>"use strict";
+const $=id=>document.getElementById(id);
+const words=window.cartonLanguage;
+const newEl=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);return x};
+function clearOutput(){
+  $("output").hidden=true;$("error").textContent="";$("summary").replaceChildren();$("bodyRows").replaceChildren();
+}
+function renumber(){
+  const list=[...$("lines").children];
+  list.forEach((fs,i)=>{fs.querySelector("legend").textContent=words.size+" "+(i+1);fs.querySelector("button").disabled=list.length===1});
+  $("add").disabled=list.length>=200;
+}
+function addRow(data={}){
+  if($("lines").children.length>=200)return;
+  const fs=newEl("fieldset"),group=newEl("div");fs.className="carton-row";group.className="carton-fields";fs.append(newEl("legend"),group);
+  for(const [key,label] of Object.entries(words.fields)){
+    const node=newEl("label",label),input=newEl(key==="unit"?"select":"input");
+    input.dataset.field=key;
+    if(key==="unit"){for(const unit of ["cm","mm","m","in","ft"]){const o=newEl("option",unit);o.value=unit;input.append(o)}}
+    else {input.type="text";input.autocomplete="off";input.maxLength=key==="label"?80:16;if(key!=="label")input.inputMode=key==="count"?"numeric":"decimal";}
+    input.value=data[key] ?? (key==="unit"?"cm":"");node.append(input);group.append(node);
+  }
+  const rm=newEl("button",words.remove);rm.type="button";rm.addEventListener("click",()=>{fs.remove();renumber();clearOutput()});group.append(rm);
+  $("lines").append(fs);renumber();
+}
+function values(){
+  return {cartons:[...$("lines").children].map(fs=>Object.fromEntries([...fs.querySelectorAll("[data-field]")].map(x=>[x.dataset.field,x.value]))),divisorCm3PerKg:$("divisor").value};
+}
+function render(){
+  clearOutput();
+  try{
+    const report=CartonVolume.calculate(values());
+    for(const [label,value] of [[words.boxes,report.cartonCount],[words.volume,report.totalM3+" m³"],[words.weight,report.volumetricKg===null?words.unsupplied:report.volumetricKg+" kg"]]){
+      const block=newEl("div");block.append(newEl("dt",label),newEl("dd",value));$("summary").append(block);
+    }
+    for(const row of report.rows){const tr=newEl("tr");for(const value of [row.label||String(row.row),row.count,row.eachM3,row.lineM3])tr.append(newEl("td",value));$("bodyRows").append(tr);}
+    $("output").hidden=false;
+  }catch(e){$("error").textContent=(e.row ? words.size+" "+e.row+" · ":"")+(words.errors[e.code]||words.errors.ROW);}
+}
+$("add").addEventListener("click",()=>{clearOutput();addRow()});
+$("reset").addEventListener("click",()=>{clearOutput();$("lines").replaceChildren();$("divisor").value="";addRow()});
+$("example").addEventListener("click",()=>{clearOutput();$("lines").replaceChildren();for(const c of window.cartonExample.cartons)addRow(c);$("divisor").value=window.cartonExample.divisorCm3PerKg;render()});
+$("form").addEventListener("submit",e=>{e.preventDefault();render()});
+$("form").addEventListener("input",clearOutput);$("form").addEventListener("change",clearOutput);
+addRow();
+</script><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>

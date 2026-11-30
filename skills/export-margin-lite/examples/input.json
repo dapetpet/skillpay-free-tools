@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "quantity": "24",
+  "unitPrice": "12.92",
+  "buyerFreight": "0.00",
+  "unitCost": "8.40",
+  "sellerFreight": "36.00",
+  "otherCosts": "22.00",
+  "goodsChangePct": "10.00",
+  "freightChangePct": "25.00"
+}

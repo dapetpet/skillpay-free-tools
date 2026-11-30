@@ -1,0 +1,11 @@
+{
+  "currency": "CNY",
+  "minimumPrice": "80.00",
+  "contribution": "16.00",
+  "actualMarginPct": "20.00",
+  "roundedFee": "4.00",
+  "costToCover": "60.00",
+  "previousPrice": "79.99",
+  "previousContribution": "15.99",
+  "previousMarginPct": "19.99"
+}

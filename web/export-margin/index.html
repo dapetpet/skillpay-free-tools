@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- SkillPay Free Tools Public Use License 1.0; Copyright (c) 2026 SkillPay Free Tools contributors. See skills/export-margin-lite/LICENSE in the source repository. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+
+
+<style>
+:root{--ink:#1d292a;--accent:#205c70;--line:#c5ccbf;--paper:#fffef9;--soft:#f0f1e9}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent);text-underline-offset:4px}header,main,footer{width:min(1070px,calc(100% - 40px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}header a{font-weight:650}h1,h2,p{margin:0}h1{font-size:clamp(36px,5.4vw,72px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 18px;max-width:950px}h2{font-size:1.15rem;line-height:1.3}.intro{padding:clamp(28px,5vw,58px) 0 26px}.kicker{color:var(--accent);font-size:.9rem;font-weight:700}.intro>p:last-child{max-width:760px}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:start}.card,aside{border:1px solid var(--line);padding:clamp(18px,3vw,30px)}.card{background:#fff}aside{border-top:5px solid var(--accent);background:var(--soft)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0}.field{display:block;font-weight:600;font-size:.92rem}.field input,.field select{display:block;width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #839084;border-radius:3px;padding:9px 10px;margin-top:4px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--accent);border-radius:3px;padding:8px 14px;background:white;color:var(--accent)}button[type=submit]{background:var(--accent);color:white}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #ba7609;outline-offset:3px}.notice{color:#774128;margin-top:12px}.heroNum{font-size:clamp(25px,4.2vw,46px);font-weight:700;margin:8px 0 12px;color:var(--accent);overflow-wrap:anywhere}.resultList{margin:12px 0 0}.line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}.line dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.how{margin:22px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.how section{border-top:1px solid var(--line);padding-top:14px}.how p{margin-top:9px}footer{padding:15px 0 25px;border-top:1px solid var(--line);font-size:.9rem}.muted{color:#4a5750}.source{font-size:.88rem;margin-top:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}.intro{padding-top:30px}}@media(max-width:530px){.formgrid,.how{grid-template-columns:1fr}.grid{gap:16px}header,main,footer{width:calc(100% - 26px)}}
+</style><title>外贸报价毛利测算 · SkillPay</title><meta name="description" content="对照报价基准、货物成本及运费上涨场景，检查毛利与毛利率变化。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/export-margin/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/export-margin/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#export-margin">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/export-margin/">English</a></nav></div>
+
+<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p></section><div class="grid">
+<form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">整批统一币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">给客户的折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向客户另收的整批运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前单件货物成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前整批卖家承担的运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">整批其他直接成本合计<input name="otherCosts" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">货物成本变化 %（下降填负）<input name="goodsChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家运费变化 %（下降填负）<input name="freightChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">比较毛利变化</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
+<aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div></aside></div>
+<div class="how"><section><h2>计算口径</h2><p>使用一份已知报价、同款货物和同一币种。客户另付的运费才列到收入；若已含在货价里，请填 0。运费成本填卖家实际承担的整批金额。其他直接成本一次列入包装、保险、已知服务费及卖家负担税费，排除代收税。</p><p>收入＝件数 × 客户单价＋另收运费。基准毛利＝收入 − 整批货物成本 − 卖家运费 − 其他直接成本。把货物与运费各自乘以“1＋变化率”，分别按币种四舍五入，再计算三种情形。毛利率分母始终为同一个报价收入。</p></section><section><h2>算一遍示例</h2><p>24 件 × USD 12.92，单件成本 8.40，卖家运费 36.00，其他成本 22.00。当前毛利 50.48，毛利率 16.28%。货物成本涨 10% 后毛利 30.32；仅运费涨 25% 时毛利 41.48；同时上涨后剩 21.32，毛利率 6.88%。</p><p>变化率可正可负；同一笔费用只纳入一个项目。零收入时仍列示毛利额，毛利率显示无定义。该报价情景不预测汇率、退货、账期、公司固定开销或买方清关成本。成交后的退款与折让须另行核对。</p></section></div></main>
+<footer>所有数值仅在当前页面计算。刷新或关闭后清空。</footer>
+<script>
+const SPEC={
+  "slug": "export-margin-lite",
+  "title": [
+    "成本或运费变了，这张报价还剩多少毛利？",
+    "How much margin survives a cost change?"
+  ],
+  "fields": [
+    [
+      "currency",
+      "整批统一币种",
+      "Shipment currency",
+      "choice"
+    ],
+    [
+      "quantity",
+      "件数",
+      "Units quoted",
+      "count"
+    ],
+    [
+      "unitPrice",
+      "给客户的折后单价",
+      "Quoted price per unit after discounts",
+      "money"
+    ],
+    [
+      "buyerFreight",
+      "向客户另收的整批运费",
+      "Separate freight charged to buyer",
+      "money"
+    ],
+    [
+      "unitCost",
+      "当前单件货物成本",
+      "Current goods cost per unit",
+      "money"
+    ],
+    [
+      "sellerFreight",
+      "当前整批卖家承担的运费",
+      "Current freight paid by seller",
+      "money"
+    ],
+    [
+      "otherCosts",
+      "整批其他直接成本合计",
+      "Other direct shipment costs",
+      "money"
+    ],
+    [
+      "goodsChangePct",
+      "货物成本变化 %（下降填负）",
+      "Goods cost change % (negative for savings)",
+      "rate"
+    ],
+    [
+      "freightChangePct",
+      "卖家运费变化 %（下降填负）",
+      "Seller freight change % (negative for savings)",
+      "rate"
+    ]
+  ],
+  "results": [
+    [
+      "stressedProfit",
+      "两项同时变化后的整批毛利",
+      "Gross profit after both changes"
+    ],
+    [
+      "stressedMarginPct",
+      "两项同时变化后的毛利率",
+      "Margin after both changes"
+    ],
+    [
+      "baseProfit",
+      "当前整批毛利",
+      "Current shipment gross profit"
+    ],
+    [
+      "baseMarginPct",
+      "当前毛利率",
+      "Current gross margin"
+    ],
+    [
+      "goodsOnlyProfit",
+      "只变货物成本时的毛利",
+      "Profit with goods change only"
+    ],
+    [
+      "goodsOnlyMarginPct",
+      "只变货物成本时的毛利率",
+      "Margin with goods change only"
+    ],
+    [
+      "freightOnlyProfit",
+      "只变运费时的毛利",
+      "Profit with freight change only"
+    ],
+    [
+      "freightOnlyMarginPct",
+      "只变运费时的毛利率",
+      "Margin with freight change only"
+    ],
+    [
+      "revenue",
+      "固定整批报价收入",
+      "Fixed quoted revenue"
+    ],
+    [
+      "goodsCostDelta",
+      "整批货物成本变动额",
+      "Change in shipment goods cost"
+    ],
+    [
+      "freightCostDelta",
+      "整批卖家运费变动额",
+      "Change in seller freight"
+    ]
+  ],
+  "hero": "stressedProfit",
+  "example": {
+    "currency": "USD",
+    "quantity": "24",
+    "unitPrice": "12.92",
+    "buyerFreight": "0.00",
+    "unitCost": "8.40",
+    "sellerFreight": "36.00",
+    "otherCosts": "22.00",
+    "goodsChangePct": "10.00",
+    "freightChangePct": "25.00"
+  }
+};
+"use strict";
+const digitsByCurrency = Object.freeze({CNY:2,USD:2,EUR:2,GBP:2,HKD:2,CAD:2,AUD:2,JPY:0,KRW:0,KWD:3});
+function fail(field,zh,en){throw new Error(field+" · "+zh+" / "+en);}
+function decimal(field,value,places,max){
+  if(typeof value!=="string" && !(typeof value==="number" && Number.isSafeInteger(value))) fail(field,"请传精确十进制文本","use a decimal string");
+  const s=String(value).trim(), match=/^(0|[1-9]\d{0,11})(?:\.(\d+))?$/.exec(s);
+  if(!match || (match[2]||"").length>places) fail(field,"检查非负数和小数位","check sign and precision");
+  const n=BigInt(match[1])*10n**BigInt(places)+BigInt(((match[2]||"").padEnd(places,"0"))||"0");
+  if(n>max) fail(field,"数值超出范围","value exceeds limit");
+  return n;
+}
+function fixed(n,places){
+  const sign=n<0n?"-":"", abs=n<0n?-n:n, s=abs.toString().padStart(places+1,"0");
+  return sign+(places?s.slice(0,-places)+"."+s.slice(-places):s);
+}
+function nearest(n,d){if(n<0n)return -nearest(-n,d);return (2n*n+d)/(2n*d);}
+function calculate(input){
+  if(!input || typeof input!=="object" || Array.isArray(input)) fail("input","需要一个对象","expected one record");
+  for(const key of Object.keys(input)) if(!SPEC.fields.some(f=>f[0]===key))fail(key,"不认识此字段","unrecognized field");
+  for(const f of SPEC.fields)if(!Object.hasOwn(input,f[0])||input[f[0]]===""||input[f[0]]===null)fail(f[0],"请填写，确认为零时填 0","required; use zero only if confirmed");
+  const currency=input.currency;
+  if(typeof currency!=="string" || !Object.hasOwn(digitsByCurrency,currency))fail("currency","不支持该币种","unsupported currency");
+  const places=digitsByCurrency[currency], amount=k=>decimal(k,input[k],places,99999999999999n);
+  const count=k=>decimal(k,input[k],0,1000000n), rate=k=>decimal(k,input[k],2,999999n);
+  const money=n=>fixed(n,places);
+  const quantity=k=>{const n=count(k);if(n<1n)fail(k,"数量至少为 1","quantity must be positive");return n;};
+  const q=quantity("quantity"), revenue=q*amount("unitPrice")+amount("buyerFreight");
+  const goods=q*amount("unitCost"), freight=amount("sellerFreight"), other=amount("otherCosts");
+  function changeRate(field){
+    const value=input[field];
+    if(typeof value!=="string" && !(typeof value==="number" && Number.isSafeInteger(value)))fail(field,"请填变化率","enter a decimal rate");
+    const raw=String(value).trim(), sign=raw.startsWith("-")?-1n:1n;
+    const mag=decimal(field,raw.replace(/^[+-]/,""),2,100000n), result=sign*mag;
+    if(result < -10000n)fail(field,"降幅不能超过 100%","reduction cannot exceed 100%");
+    return result;
+  }
+  const changed=(original,field)=>nearest(original*(10000n+changeRate(field)),10000n);
+  const goodsDelta=changed(goods,"goodsChangePct")-goods, freightDelta=changed(freight,"freightChangePct")-freight;
+  const base=revenue-goods-freight-other, stressed=base-goodsDelta-freightDelta;
+  const pct=p=>revenue===0n?null:fixed(nearest(p*10000n,revenue),2);
+  return {currency,stressedProfit:money(stressed),stressedMarginPct:pct(stressed),baseProfit:money(base),baseMarginPct:pct(base),goodsOnlyProfit:money(base-goodsDelta),goodsOnlyMarginPct:pct(base-goodsDelta),freightOnlyProfit:money(base-freightDelta),freightOnlyMarginPct:pct(base-freightDelta),revenue:money(revenue),goodsCostDelta:money(goodsDelta),freightCostDelta:money(freightDelta)};
+}
+if(typeof module!=="undefined" && module.exports) module.exports={calculate,SPEC};
+
+
+const language=0, form=document.querySelector("#calc"), result=document.querySelector("#result"), error=document.querySelector("#error");
+function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
+function idle(){result.replaceChildren(node("p",language?"Enter values or run the example.":"填写数字或试算示例。","muted"));error.textContent="";}
+function submitCalc(){
+  const input=Object.fromEntries(SPEC.fields.map(f=>[f[0],form.elements.namedItem(f[0]).value]));
+  try{
+    const out=calculate(input);error.textContent="";const dl=node("dl",undefined,"resultList"), head=SPEC.results[0];
+    result.replaceChildren(node("p",head[language+1]),node("p",out.currency+" "+out[head[0]],"heroNum"),dl);
+    for(const f of SPEC.results.slice(1)){const row=node("div",undefined,"line"),v=out[f[0]];
+      row.append(node("dt",f[language+1]),node("dd",v===null?(language?"Undefined":"无定义"):f[0].endsWith("Pct")?v+"%":out.currency+" "+v));dl.append(row);}
+  }catch(e){idle();error.textContent=e.message;const name=e.message.split(" · ")[0];const inputField=form.elements.namedItem(name);if(inputField)inputField.focus();}
+}
+form.addEventListener("submit",e=>{e.preventDefault();submitCalc();});
+form.addEventListener("input",idle);form.addEventListener("change",idle);form.addEventListener("reset",idle);
+document.querySelector("#demo").addEventListener("click",()=>{for(const [k,v] of Object.entries(SPEC.example))form.elements.namedItem(k).value=v;submitCalc();});
+</script><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。八款免费 Skill 均可独立运行，随包附有合成示例。
+合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十二款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
 
 | 工具 | 提供什么 | 得到什么 |
 | --- | --- | --- |
@@ -21,6 +21,13 @@
 - [电商单笔贡献利润](skills/commerce-profit-lite/SKILL.md)，扣退款、成本和费用。
 - [商品保本标价](skills/break-even-price-lite/SKILL.md)，计入比例费和卖家优惠。
 - [外贸单批报价](skills/export-quote-lite/SKILL.md)，按件数、已知费用和利润目标反推。
+
+## 定价、纸箱与名单核对
+
+- [目标贡献率定价](https://dapetpet.github.io/skillpay-free-tools/target-margin-price/)，按费用和目标贡献率反推最低标价。
+- [外贸报价毛利敏感性](https://dapetpet.github.io/skillpay-free-tools/export-margin/)，检查货物成本或运费上涨的影响。
+- [纸箱体积](https://dapetpet.github.io/skillpay-free-tools/carton-volume/)，支持多组规格及箱数。
+- [名单差异与 CSV 查重](https://dapetpet.github.io/skillpay-free-tools/text-compare/) · [实跑案例](docs/p15-list-difference-check.zh-CN.md)。
 
 ## 安装和直接运行
 

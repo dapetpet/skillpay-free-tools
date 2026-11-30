@@ -1,0 +1,21 @@
+{
+  "cartons": [
+    {
+      "label": "A",
+      "length": "60",
+      "width": "40",
+      "height": "30",
+      "unit": "cm",
+      "count": 10
+    },
+    {
+      "label": "B",
+      "length": "500",
+      "width": "400",
+      "height": "250",
+      "unit": "mm",
+      "count": 4
+    }
+  ],
+  "divisorCm3PerKg": "5000"
+}

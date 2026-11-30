@@ -1,0 +1,14 @@
+{
+  "currency": "USD",
+  "stressedProfit": "21.32",
+  "stressedMarginPct": "6.88",
+  "baseProfit": "50.48",
+  "baseMarginPct": "16.28",
+  "goodsOnlyProfit": "30.32",
+  "goodsOnlyMarginPct": "9.78",
+  "freightOnlyProfit": "41.48",
+  "freightOnlyMarginPct": "13.38",
+  "revenue": "310.08",
+  "goodsCostDelta": "20.16",
+  "freightCostDelta": "9.00"
+}

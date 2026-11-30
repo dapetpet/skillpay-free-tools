@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Eight free tools for office, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+Twelve free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
@@ -21,6 +21,13 @@ Eight free tools for office, sourcing, store operations and website handovers. E
 - [Contribution profit](skills/commerce-profit-lite/SKILL.md) from one sale and refunds.
 - [Break-even listing price](skills/break-even-price-lite/SKILL.md) with seller discount and percentage fees.
 - [Export quote](skills/export-quote-lite/SKILL.md) from unit costs and batch charges.
+
+## Pricing, cartons and list checks
+
+- [Target margin price](https://dapetpet.github.io/skillpay-free-tools/en/target-margin-price/) from your contribution margin and fees.
+- [Export margin sensitivity](https://dapetpet.github.io/skillpay-free-tools/en/export-margin/) to test an existing quote against cost changes.
+- [Carton volume](https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/) for mixed dimensions and quantities.
+- [List differences and CSV duplicate keys](https://dapetpet.github.io/skillpay-free-tools/en/text-compare/) · [Worked example](docs/p15-list-difference-check.md).
 
 ## Install or run directly
 
