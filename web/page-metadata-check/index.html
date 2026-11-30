@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>网页标题与摘要检查 · SkillPay</title><meta name="description" content="粘贴网页清单，查找缺失和重复的标题、摘要，以及同一网址互相矛盾的记录，生成可交给编辑逐行处理的清单。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/page-metadata-check/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style><style>*{box-sizing:border-box}.meta-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.5fr);align-items:end;gap:22px;margin:36px 0 20px}.meta-hero h1{margin:0 0 10px;font:750 clamp(34px,5.5vw,68px)/1.1 "Bricolage Grotesque","Microsoft YaHei UI",system-ui,sans-serif;letter-spacing:-.055em}.meta-hero p{margin:0;color:#526257;font-size:17px;max-width:740px}.meta-tutorial-jump{justify-self:end;color:#304829;padding:7px 13px;border:1px solid #a3b39d;border-radius:4px}.meta-panel,.meta-tutorial{border:1px solid #b4c1ad;background:#fffef9;border-radius:8px;padding:clamp(15px,3vw,28px);margin:16px 0}.meta-panel h2,.meta-tutorial h2{margin:0 0 10px;font-size:clamp(19px,2.6vw,28px);line-height:1.25}.meta-panel textarea{width:100%;resize:vertical;min-height:126px;background:#fff;border:1px solid #70836f;border-radius:5px;padding:11px;font:14px/1.5 "IBM Plex Mono","Microsoft YaHei UI",monospace;color:#213225}.meta-panel label{font-weight:700;display:block}.meta-hint,.meta-tutorial p{font-size:14px;color:#516052;margin:6px 0 12px}.meta-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.p14-main button{border:1px solid #8d9c89;background:#fffef7;color:#203727;border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:650}.p14-main button.primary{background:#2e422f;color:#fff;border-color:#2e422f}.p14-main button:focus-visible,.p14-main textarea:focus-visible{outline:3px solid #678445;outline-offset:2px}.meta-panel [role=alert]{color:#8d3026;font-weight:700}.meta-panel [role=status]{color:#455f35}.meta-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 15px}.meta-metrics div{background:#edf2e6;border-left:3px solid #90a575;padding:8px 12px}.meta-metrics dt{font-size:13px}.meta-metrics dd{margin:0;font-size:24px;font-weight:700}.meta-table{overflow:auto;max-height:440px;border-block:1px solid #ccd6c6;margin:12px 0 20px}.meta-table table{border-collapse:collapse;width:100%;font-size:14px}.meta-table th,.meta-table td{text-align:start;vertical-align:top;border-bottom:1px solid #d7dfd3;padding:7px;overflow-wrap:anywhere}.meta-tutorial{border-top:5px solid #92aa70}.meta-tutorial h3{margin:14px 0 2px;font-size:16px}.meta-tutorial details{margin:12px 0}.meta-tutorial summary{cursor:pointer;font-weight:700}.p14-main section[id]{scroll-margin-top:16px}.p14-main [hidden]{display:none!important}@media(max-width:760px){.meta-hero{grid-template-columns:1fr;margin-top:24px}.meta-tutorial-jump{justify-self:start}.meta-metrics{grid-template-columns:1fr 1fr}.meta-table table{min-width:460px}.meta-tutorial,.meta-panel{padding:15px}.meta-hero p{font-size:16px}}
+</style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#page-metadata-check">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/page-metadata-check/">English</a></nav></div><main class="p14-main"><div class="meta-hero"><div><h1>网页标题与摘要检查</h1><p>粘贴网页清单，查找缺失和重复的标题、摘要，以及同一网址互相矛盾的记录，生成可交给编辑逐行处理的清单。</p></div><a class="meta-tutorial-jump" href="#walkthrough">查看实操案例</a></div>
+<section class="meta-panel"><h2>网页导出表</h2><label for="source">网址、标题与摘要</label><textarea id="source" spellcheck="false" autocomplete="off" aria-describedby="limit" placeholder="URL,Title,Description"></textarea><p id="limit" class="meta-hint">粘贴带表头的 CSV 或制表符分隔表格。最多 1,000 条数据、1 MiB。只输入你有权交给编辑的内容及网址。</p><div class="meta-actions"><button type="button" class="primary" id="run">检查清单</button><button type="button" id="sample">载入合成示例</button><button type="button" id="reset">清空</button></div><p role="alert" id="error"></p></section>
+<section class="meta-panel" id="results" hidden><h2>编辑复核结果</h2><dl id="metrics" class="meta-metrics"></dl><div class="meta-table" tabindex="0" aria-label="编辑复核结果"><table><thead><tr><th scope="col">原表行</th><th scope="col">URL</th><th scope="col">发现</th><th scope="col">编辑任务</th></tr></thead><tbody id="bodyRows"></tbody></table></div>
+<label for="editlist">网页标题与摘要编辑清单</label><p class="meta-hint">这里仅列待复核的行。相同组号表示不同页面共用同一段文本。</p><textarea id="editlist" readonly rows="8" spellcheck="false"></textarea><div class="meta-actions"><button type="button" id="copy">复制编辑清单</button><span role="status" id="copyState"></span></div></section>
+<section id="walkthrough" class="meta-tutorial"><h2>实操：把五个页面交给编辑</h2><p>某装箱资料站准备五条网页记录。其中两页的标题仅有大小写与空格差异，另有两页的摘要相同。</p><h3>1. 检查原始表</h3><p>载入合成示例。原表第 2、3 行属于标题组 T1，第 3、4 行属于摘要组 D1。第 4 行缺标题，第 5 行缺摘要，第 6 行未标记。</p><h3>2. 把待处理行交给编辑</h3><p>复制编辑清单。先阅读真实页面并核对各页主题。若第一页讲外箱尺寸，第二页讲体积系数，可在各自标题中写明这一区别，再为共用摘要的另一页编写符合其内容的简介。</p><h3>3. 验收编辑后的清单</h3><p>点击下方修订示例，五条记录均通过本项规则。实际工作时，将编辑修改后的导出表重新粘贴并复核。</p><button id="revised" type="button">载入修订示例</button><details><summary>比对规则与适用范围</summary><p>表头可用“网址、标题、描述”，也兼容 URL / Title / Description、Address / Title 1 / Meta Description 1。多余列会忽略。原表行号对应记录的起始物理行。</p><p>比较标题及摘要时统一 Unicode 宽度、大小写和空白，一般保留标点差异。仅在不同、有效的 HTTP(S) 页面网址间对相同文案分组。相同网址的原始文案不一致时提示冲突。网址片段不计入页面身份；查询参数和路径大小写保留。无效网址或含用户名的地址不进入交接清单。</p><p>仅检查粘贴的表格。Google 可能采用其他页面内容生成搜索标题或摘要，也可能按设备宽度截短显示。工具不访问所填网址，搜索需求、真实展示、收录、曝光与点击需另行取证。</p></details></section></main><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>window.labels={"title": "网页标题与摘要检查", "desc": "粘贴网页清单，查找缺失和重复的标题、摘要，以及同一网址互相矛盾的记录，生成可交给编辑逐行处理的清单。", "input": "网页导出表", "label": "网址、标题与摘要", "hint": "粘贴带表头的 CSV 或制表符分隔表格。最多 1,000 条数据、1 MiB。只输入你有权交给编辑的内容及网址。", "run": "检查清单", "sample": "载入合成示例", "reset": "清空", "results": "编辑复核结果", "report": "网页标题与摘要编辑清单", "lines": "输入记录", "flagged": "待复核行", "titleGroups": "重复标题组", "descGroups": "重复摘要组", "line": "原表行", "findings": "发现", "edit": "编辑任务", "clear": "未标记", "titleGroup": "共用标题", "descGroup": "共用摘要", "invalidUrl": "网址缺失或不适合导出", "currentTitle": "现有标题", "currentDesc": "现有摘要", "empty": "（空）", "copy": "复制编辑清单", "copied": "已复制编辑清单。", "fallback": "已选中清单，请按 Ctrl+C 或 Command+C 复制。", "noFindings": "本次规则未标记待编辑项。", "listHelp": "这里仅列待复核的行。相同组号表示不同页面共用同一段文本。", "guide": "实操：把五个页面交给编辑", "tutorialLink": "查看实操案例", "guideIntro": "某装箱资料站准备五条网页记录。其中两页的标题仅有大小写与空格差异，另有两页的摘要相同。", "steps": [["1. 检查原始表", "载入合成示例。原表第 2、3 行属于标题组 T1，第 3、4 行属于摘要组 D1。第 4 行缺标题，第 5 行缺摘要，第 6 行未标记。"], ["2. 把待处理行交给编辑", "复制编辑清单。先阅读真实页面并核对各页主题。若第一页讲外箱尺寸，第二页讲体积系数，可在各自标题中写明这一区别，再为共用摘要的另一页编写符合其内容的简介。"], ["3. 验收编辑后的清单", "点击下方修订示例，五条记录均通过本项规则。实际工作时，将编辑修改后的导出表重新粘贴并复核。"]], "revised": "载入修订示例", "scope": "比对规则与适用范围", "boundary": "比较标题及摘要时统一 Unicode 宽度、大小写和空白，一般保留标点差异。仅在不同、有效的 HTTP(S) 页面网址间对相同文案分组。相同网址的原始文案不一致时提示冲突。网址片段不计入页面身份；查询参数和路径大小写保留。无效网址或含用户名的地址不进入交接清单。", "search": "仅检查粘贴的表格。Google 可能采用其他页面内容生成搜索标题或摘要，也可能按设备宽度截短显示。工具不访问所填网址，搜索需求、真实展示、收录、曝光与点击需另行取证。", "headers": "表头可用“网址、标题、描述”，也兼容 URL / Title / Description、Address / Title 1 / Meta Description 1。多余列会忽略。原表行号对应记录的起始物理行。", "flags": {"TITLE_EMPTY": "标题缺失", "DESCRIPTION_EMPTY": "摘要缺失", "URL_INVALID": "网址无效或为空", "URL_REPEAT": "同页重复行", "URL_CONFLICT": "同页记录冲突"}, "actions": {"T": "按各页主题区分其标题。", "D": "根据本页内容写一条独立摘要。", "TITLE_EMPTY": "核对页面内容，补充标题。", "DESCRIPTION_EMPTY": "为该页补充简短摘要。", "URL_INVALID": "核对并补正确的网址。", "URL_REPEAT": "核实能否删除重复记录。", "URL_CONFLICT": "先确认哪一行是当前正式版本。"}, "errors": {"EMPTY": "请粘贴含表头的导出表。", "SIZE": "输入超过 1 MiB。", "LIMIT": "每次最多 1,000 条数据。", "COLUMNS": "每行最多 256 列。", "NO_RECORDS": "表头下至少需要一条页面记录。", "HEADERS": "请提供独立的网址、标题、摘要列。", "AMBIGUOUS": "多列指向同一项，请先明确表头。", "SHAPE": "字段数与表头不同，请核对分隔符及引号。", "QUOTES": "请检查此行引号。字段内的双引号须写为两个连续双引号。"}};window.sampleCSV="URL,Title,Description\nhttps://packing.example/alpha,Pack size,Outer carton dimensions.\nhttps://packing.example/beta,  PACK   SIZE  ,Choose a weight divisor.\nhttps://packing.example/gamma,,Choose a weight divisor.\nhttps://packing.example/delta,Dispatch checklist,\nhttps://packing.example/omega,How to record carton count,Record counts by size.\n";window.revisedCSV="URL,Title,Description\nhttps://packing.example/alpha,How to measure outer carton dimensions,Outer carton dimensions.\nhttps://packing.example/beta,Choosing the carrier divisor,Choose a weight divisor.\nhttps://packing.example/gamma,Checking a carton weight worksheet,Read and check the worksheet columns.\nhttps://packing.example/delta,Dispatch checklist,Check labels and box totals before dispatch.\nhttps://packing.example/omega,How to record carton count,Record counts by size.\n";</script><script>/* Original SkillPay page metadata comparison; dependency-free and offline. */
+"use strict";
+const PageMetadata=(()=>{
+  const aliases={
+    url:["url","address","pageurl","网址","页面网址","地址","页面url"],
+    title:["title","title1","pagetitle","标题","页面标题","网页标题"],
+    description:["description","metadescription","metadescription1","摘要","描述","页面描述","元描述","网页摘要"]
+  };
+  const MAX_BYTES=1048576,MAX_ROWS=1000;
+  function stop(code,line=0){const e=new Error(code);e.code=code;e.line=line;throw e}
+  function norm(text){return text.normalize("NFKC").trim().replace(/\s+/gu," ").toLowerCase()}
+  function headerKey(text){return norm(text).replace(/[\s_-]+/gu,"")}
+  function split(text,delimiter){
+    const records=[];let cells=[],value="",quoted=false,closed=false,began=false,line=1,start=1;
+    function finish(){
+      if(began||cells.length||value.trim())records.push({line:start,cells:[...cells,value]});
+      cells=[];value="";quoted=false;closed=false;began=false;
+    }
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(c==="\r"||c==="\n"){
+        if(c==="\r"&&text[i+1]==="\n")i++;
+        if(quoted){value+="\n";line++;continue}
+        finish();line++;start=line;continue;
+      }
+      if(quoted){
+        if(c==='"'){if(text[i+1]==='"'){value+='"';i++}else {quoted=false;closed=true}}
+        else value+=c;
+      }else if(c===delimiter){cells.push(value);value="";closed=false;began=true}
+      else if(c==='"'){if(value||closed)stop("QUOTES",line);quoted=true;began=true}
+      else if(closed)stop("QUOTES",line);
+      else {value+=c;if(c.trim())began=true}
+      if(cells.length>255)stop("COLUMNS",line);
+    }
+    if(quoted)stop("QUOTES",start);
+    finish();
+    return records;
+  }
+  function columns(header){
+    const keys=header.map(headerKey),out={};
+    for(const [name,allowed] of Object.entries(aliases)){
+      const hits=keys.map((k,i)=>allowed.includes(k)?i:-1).filter(i=>i>=0);
+      if(hits.length!==1)stop(hits.length?"AMBIGUOUS":"HEADERS");
+      out[name]=hits[0];
+    }
+    return out;
+  }
+  function urlKey(raw){
+    if(!/^https?:\/\//i.test(raw)||/\s/u.test(raw))return null;
+    try{const u=new URL(raw);if(!u.hostname||u.username||u.password)return null;u.hash="";return u.href}catch{return null}
+  }
+  function add(map,key,item){if(!map.has(key))map.set(key,[]);map.get(key).push(item)}
+  function review(text){
+    if(typeof text!=="string"||!text.trim())stop("EMPTY");
+    if(new TextEncoder().encode(text).length>MAX_BYTES)stop("SIZE");
+    text=text.replace(/^\uFEFF/,"");
+    // Use only the first nonblank physical line to choose the format. Fields can
+    // span multiple physical lines once the three-column header is identified.
+    const first=text.split(/\r\n|\n|\r/).find(s=>s.trim())||"";
+    const candidate=[];
+    let headerError="HEADERS";
+    for(const delimiter of [",","\t"]){
+      try{const parsed=split(first,delimiter);if(parsed.length)candidate.push({delimiter,ix:columns(parsed[0].cells)})}
+      catch(e){if(e.code==="AMBIGUOUS"||headerError==="HEADERS")headerError=e.code}
+    }
+    if(candidate.length!==1)stop(candidate.length?"AMBIGUOUS":headerError);
+    const {delimiter,ix}=candidate[0], [header,...data]=split(text,delimiter);
+    if(!data.length)stop("NO_RECORDS");
+    if(data.length>MAX_ROWS)stop("LIMIT");
+    const groups={title:new Map(),description:new Map(),urls:new Map()};
+    const rows=data.map(({cells,line})=>{
+      if(cells.length!==header.cells.length)stop("SHAPE",line);
+      const raw=cells[ix.url].trim(),url=urlKey(raw);
+      const r={line,url:url?raw:"",key:url,title:cells[ix.title].trim(),description:cells[ix.description].trim(),flags:[]};
+      if(!url)r.flags.push("URL_INVALID");
+      if(!r.title)r.flags.push("TITLE_EMPTY");
+      if(!r.description)r.flags.push("DESCRIPTION_EMPTY");
+      if(url){
+        add(groups.urls,url,r);
+        for(const field of ["title","description"]){const k=norm(r[field]);if(k)add(groups[field],k,r)}
+      }
+      return r;
+    });
+    let titleGroups=0,descriptionGroups=0,repeatedUrls=0;
+    for(const [field,prefix] of [["title","T"],["description","D"]]){
+      for(const members of groups[field].values()){
+        if(new Set(members.map(r=>r.key)).size<2)continue;
+        const id=prefix+(field==="title"?++titleGroups:++descriptionGroups);
+        for(const r of members)r.flags.push(id);
+      }
+    }
+    for(const members of groups.urls.values()){
+      if(members.length<2)continue;
+      repeatedUrls++;
+      const variants=new Set(members.map(r=>JSON.stringify([r.title,r.description])));
+      for(const r of members)r.flags.push(variants.size>1?"URL_CONFLICT":"URL_REPEAT");
+    }
+    return {rows,stats:{rows:rows.length,needsReview:rows.filter(r=>r.flags.length).length,
+      titleGroups,descriptionGroups,repeatedUrls,emptyTitles:rows.filter(r=>!r.title).length,
+      emptyDescriptions:rows.filter(r=>!r.description).length},format:delimiter===","?"CSV":"TSV"};
+  }
+  return {review};
+})();
+</script><script>"use strict";
+const $=id=>document.getElementById(id), W=window.labels;
+let latest=null;
+function element(tag,value){const el=document.createElement(tag);if(value!==undefined)el.textContent=String(value);return el}
+function flagText(flag){
+  if(/^T\d+$/.test(flag))return W.titleGroup+" "+flag;
+  if(/^D\d+$/.test(flag))return W.descGroup+" "+flag;
+  return W.flags[flag]||flag;
+}
+function nextActions(flags){
+  const actions=new Set();
+  for(const flag of flags){
+    if(/^T\d+$/.test(flag))actions.add(W.actions.T);
+    else if(/^D\d+$/.test(flag))actions.add(W.actions.D);
+    else actions.add(W.actions[flag]);
+  }
+  return [...actions];
+}
+function safeLine(text){return text.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/gu," ").replace(/\s+/gu," ").trim()}
+function list(report){
+  const head=[W.report,W.lines+": "+report.stats.rows+" · "+W.flagged+": "+report.stats.needsReview];
+  for(const r of report.rows.filter(x=>x.flags.length)){
+    head.push("",W.line+" "+r.line+" · "+(r.url?safeLine(r.url):W.invalidUrl),
+      W.findings+": "+r.flags.map(flagText).join(" / "),W.currentTitle+": "+(safeLine(r.title)||W.empty),
+      W.currentDesc+": "+(safeLine(r.description)||W.empty),W.edit+": "+nextActions(r.flags).join(" "));
+  }
+  if(!report.stats.needsReview)head.push("",W.noFindings);
+  return head.join("\n");
+}
+function invalidate(){
+  latest=null;$("results").hidden=true;$("editlist").value="";$("bodyRows").replaceChildren();$("metrics").replaceChildren();
+  $("error").textContent="";$("copyState").textContent="";
+}
+function render(report){
+  const s=report.stats;const metrics=[[W.lines,s.rows],[W.flagged,s.needsReview],[W.titleGroups,s.titleGroups],[W.descGroups,s.descriptionGroups]];
+  for(const [k,v] of metrics){const b=element("div");b.append(element("dt",k),element("dd",v));$("metrics").append(b)}
+  for(const r of report.rows){
+    const tr=element("tr"),row=element("th",r.line);row.scope="row";
+    const name=element("td",r.url||W.invalidUrl),flag=element("td",r.flags.map(flagText).join(" · ")||W.clear),
+          action=element("td",nextActions(r.flags).join(" ")||"—");
+    tr.append(row,name,flag,action);$("bodyRows").append(tr);
+  }
+  $("editlist").value=list(report);$("results").hidden=false;
+}
+function run(){
+  invalidate();
+  try{latest=PageMetadata.review($("source").value);render(latest)}
+  catch(e){$("error").textContent=(e.line?W.line+" "+e.line+" · ":"")+(W.errors[e.code]||W.errors.EMPTY);}
+}
+$("run").addEventListener("click",run);
+$("source").addEventListener("input",invalidate);
+$("sample").addEventListener("click",()=>{$("source").value=window.sampleCSV;run()});
+$("revised").addEventListener("click",()=>{$("source").value=window.revisedCSV;run()});
+$("reset").addEventListener("click",()=>{$("source").value="";invalidate();$("source").focus()});
+$("copy").addEventListener("click",async()=>{
+  const edit=$("editlist"),value=edit.value;if(!latest)return;
+  try{await navigator.clipboard.writeText(value);if(latest&&edit.value===value)$("copyState").textContent=W.copied}
+  catch{if(latest&&edit.value===value){edit.focus();edit.select();$("copyState").textContent=W.fallback}}
+});
+
+</script><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>

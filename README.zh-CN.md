@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十二款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
+合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十四款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
 
 | 工具 | 提供什么 | 得到什么 |
 | --- | --- | --- |
@@ -28,6 +28,11 @@
 - [外贸报价毛利敏感性](https://dapetpet.github.io/skillpay-free-tools/export-margin/)，检查货物成本或运费上涨的影响。
 - [纸箱体积](https://dapetpet.github.io/skillpay-free-tools/carton-volume/)，支持多组规格及箱数。
 - [名单差异与 CSV 查重](https://dapetpet.github.io/skillpay-free-tools/text-compare/) · [实跑案例](docs/p15-list-difference-check.zh-CN.md)。
+
+## 网页和办公排期
+
+- [网页标题和摘要查重](https://dapetpet.github.io/skillpay-free-tools/page-metadata-check/) · [实跑教程](docs/p17-page-metadata-workflow.zh-CN.md)。
+- [工作日截止日期计算器](https://dapetpet.github.io/skillpay-free-tools/workday-deadline/) · [实跑教程](docs/p17-workday-deadline-examples.zh-CN.md)。
 
 ## 安装和直接运行
 

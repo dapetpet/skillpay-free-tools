@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Twelve free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+Fourteen free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
@@ -28,6 +28,11 @@ Twelve free browser tools and eleven installable skills for office work, sourcin
 - [Export margin sensitivity](https://dapetpet.github.io/skillpay-free-tools/en/export-margin/) to test an existing quote against cost changes.
 - [Carton volume](https://dapetpet.github.io/skillpay-free-tools/en/carton-volume/) for mixed dimensions and quantities.
 - [List differences and CSV duplicate keys](https://dapetpet.github.io/skillpay-free-tools/en/text-compare/) · [Worked example](docs/p15-list-difference-check.md).
+
+## Page metadata and deadlines
+
+- [Page title and description checker](https://dapetpet.github.io/skillpay-free-tools/en/page-metadata-check/) · [Worked case](docs/p17-page-metadata-workflow.md).
+- [Workday deadline calculator](https://dapetpet.github.io/skillpay-free-tools/en/workday-deadline/) · [Worked case](docs/p17-workday-deadline-examples.md).
 
 ## Install or run directly
 
