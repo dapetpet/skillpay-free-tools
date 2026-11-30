@@ -44,6 +44,8 @@ npx skills add dapetpet/skillpay-free-tools
 
 ## 按案例使用
 
+- [Excel 月报出图前，先对表头和缺失月份](docs/monthly-chart-gaps.zh-CN.md).
+
 - [Excel 合表前，先对照两份 CSV 表头](docs/excel-csv-handoff.zh-CN.md)。示例得到 1 个同名列和 4 个独有列，说明怎样确认字段用途。
 - [用岗位模板生成新人入职与交班表](docs/onboarding-checklist.zh-CN.md)。示例为 2 人 6 项，说明怎样区分到期和逾期待办，以及如何承接上次进度。
 

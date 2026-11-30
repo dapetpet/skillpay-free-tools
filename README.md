@@ -46,6 +46,8 @@ Use Python 3.9+ for CSV comparison and Python 3.11+ for onboarding. Both scripts
 
 ## Worked examples
 
+- [Check monthly CSV headers and chart gaps](docs/monthly-chart-gaps.md).
+
 - [Compare two CSV exports before merging in Excel](docs/excel-csv-handoff.md). The synthetic exports share one heading and have four unmatched headings. Confirm the meaning of each proposed mapping.
 - [Build a role-based onboarding and handover checklist](docs/onboarding-checklist.md). Follow two synthetic starters through six tasks and carry completed work into the next review.
 
