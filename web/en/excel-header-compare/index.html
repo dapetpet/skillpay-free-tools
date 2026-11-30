@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+
+<style>
+*{box-sizing:border-box}html{color:#1e302c;background:#f5f2e9;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0} .desk{max-width:940px;margin:0 auto;padding:32px 22px 50px} .intro{max-width:53rem}
+h1{font-size:clamp(2rem,4.6vw,3.65rem);line-height:1.06;letter-spacing:-.034em;margin:14px 0 16px} h2{font-size:1.25rem}
+.kicker{font-size:.82rem;color:#4a5e54;font-weight:650}
+.panel{background:#fcfbf4;border:1px solid #bcc4b6;border-radius:8px;padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+label{display:block;font-weight:680;margin:9px 0 5px}
+textarea,input{font:inherit;color:inherit;border:1px solid #aeb9a9;border-radius:6px;padding:10px;background:white;width:100%;min-width:0}
+textarea{min-height:94px;resize:vertical}#tasks{min-height:146px}small{display:block;color:#4a5e54;margin:8px 0 15px}
+button{font:inherit;padding:8px 14px;border:1px solid #1e302c;border-radius:6px;color:#1e302c;background:#fcfbf4;cursor:pointer;margin:6px 7px 6px 0}
+button.primary{background:#1e302c;color:#fff}button:disabled{opacity:.47;cursor:default}button:hover:enabled{outline:2px solid #a6bd5d;outline-offset:2px}
+:focus-visible{outline:3px solid #52752b;outline-offset:3px}.result-scroll{overflow:auto}table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid #d7ddcf;overflow-wrap:anywhere}th{background:#e6ebd9}
+.status-note{padding:8px 12px;background:#edf1dc;border-radius:6px;font-weight:650}#notice{color:#8e3025;font-weight:650}
+[hidden]{display:none!important}@media(max-width:580px){.grid{grid-template-columns:1fr}.desk{padding:20px 14px}.panel{padding:14px}}
+</style><title>Excel header comparison · SkillPay</title><meta name="description" content="Compare two sets of column names before combining tables."><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/en/excel-header-compare/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/excel-header-compare/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/excel-header-compare/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/excel-header-compare/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
+</style></head><body data-tool="headers">
+<div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · Free tools</a><nav aria-label="Site navigation"><a href="../">All tools</a><a href="../cases/#excel-header-compare">Worked examples</a><a class="p14-lang" lang="zh-CN" hreflang="zh-CN" href="../../excel-header-compare/">简体中文</a></nav></div><main class="desk"><p class="kicker">Spreadsheet handoff</p><h1>Excel header comparison</h1>
+<p class="intro">Paste the first row of two sheets and get a downloadable CSV of shared, missing and duplicate columns.</p><section class="panel"><div class="grid"><div><label for="left">First sheet headers</label><textarea id="left" spellcheck="false"></textarea></div><div><label for="right">Second sheet headers</label><textarea id="right" spellcheck="false"></textarea></div></div><small>Paste a tab-separated Excel header row or comma-separated CSV with quotes. Include column names only.</small>
+<button type="button" class="primary" id="run">Generate result</button>
+<button type="button" id="sample">Load synthetic example</button><div id="notice" role="alert"></div></section>
+<section class="panel" id="report" hidden><h2>Result</h2><p id="counts" class="status-note" aria-live="polite"></p>
+<div class="result-scroll"><table><thead><tr><th scope='col'>Finding</th><th scope='col'>First sheet</th><th scope='col'>Second sheet</th></tr></thead><tbody id="results"></tbody></table></div>
+<button type="button" id="export" disabled>Download CSV</button></section>
+<small>Runs in this browser. Use approved headers, role labels and tasks. Handle downloaded files according to your data policy.</small></main><div class="p14-foot" role="contentinfo"><a href="../">← Back to free tools</a><span>Local browser processing · No account</span></div>
+<script type="application/json" id="copy">{"title": "Excel header comparison", "sample": ["SKU,Product,Unit price", "sku,Description,Unit price,Unit price"], "states": {"matched": "Matched", "duplicate": "Duplicate needs review", "left": "First sheet only", "right": "Second sheet only", "blank": "Blank header"}, "errors": {"empty": "Enter both header rows.", "row": "Use one header row per sheet, without control characters.", "quote": "Check how the cells are quoted or separated.", "limit": "The input exceeds the column or length limit.", "date": "Enter a valid start and review date.", "tasks": "Enter 1–60 task rows.", "taskRow": "Each task row needs a task, responsible role and integer offset.", "offset": "Enter an offset from -30 to 180."}, "emptyName": "Blank column"}</script><script>"use strict";
+function oneRow(text, maximum = 128) {
+  const line = String(text).replace(/^\uFEFF/u, "").replace(/\r?\n$/u, "");
+  if (!line.trim()) throw new Error("empty");
+  if (/[\r\n\u0000-\u0008\u000b-\u001f\u007f]/u.test(line) || line.length > 16384) throw new Error("row");
+  let quoted = false, tabs = 0;
+  for (const c of line) {
+    if (c === '"') quoted = !quoted;
+    if (!quoted && c === "\t") tabs += 1;
+  }
+  const delimiter = tabs ? "\t" : ",";
+  const cells = [];
+  let textCell = "", state = "start";
+  for (const c of line) {
+    if (state === "quoted") {
+      if (c === '"') state = "closed";
+      else textCell += c;
+    } else if (state === "closed" && c === '"') {
+      textCell += '"';
+      state = "quoted";
+    } else if (c === delimiter) {
+      cells.push(textCell.trim());
+      textCell = "";
+      state = "start";
+    } else if (state === "closed") {
+      throw new Error("quote");
+    } else if (c === '"') {
+      if (state !== "start") throw new Error("quote");
+      state = "quoted";
+    } else {
+      textCell += c;
+      state = "plain";
+    }
+  }
+  if (state === "quoted") throw new Error("quote");
+  cells.push(textCell.trim());
+  if (cells.length > maximum || cells.some(c => c.length > 160)) throw new Error("limit");
+  return cells;
+}
+function indexed(headers) {
+  const result = new Map();
+  headers.forEach((name, index) => {
+    const key = name ? "key:" + name.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim()
+      : "blank:" + index;
+    if (!result.has(key)) result.set(key, []);
+    result.get(key).push({ name, position: index + 1 });
+  });
+  return result;
+}
+function compareHeaders(left, right) {
+  const a = indexed(oneRow(left)), b = indexed(oneRow(right));
+  const keys = new Set([...a.keys(), ...b.keys()]);
+  return [...keys].map(key => {
+    const x = a.get(key) || [], y = b.get(key) || [];
+    const status = key.startsWith("blank:") ? "blank"
+      : x.length > 1 || y.length > 1 ? "duplicate"
+      : x.length && y.length ? "matched" : x.length ? "left" : "right";
+    return { status, left: x, right: y };
+  });
+}
+function isoDay(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(text) || text < "1900-01-01" || text > "2099-12-31") {
+    throw new Error("date");
+  }
+  const day = new Date(text + "T00:00:00Z");
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== text) throw new Error("date");
+  return day;
+}
+function checklist(start, review, taskLines) {
+  const origin = isoDay(start);
+  isoDay(review);
+  if (String(taskLines).length > 18000) throw new Error("limit");
+  const lines = String(taskLines).split(/\r?\n/u).filter(line => line.trim());
+  if (!lines.length || lines.length > 60) throw new Error("tasks");
+  return lines.map((line, sequence) => {
+    const row = oneRow(line, 3);
+    if (row.length !== 3 || !row[0] || !row[1] || !/^-?\d{1,3}$/u.test(row[2])) throw new Error("taskRow");
+    const offset = Number(row[2]);
+    if (offset < -30 || offset > 180) throw new Error("offset");
+    const due = new Date(origin);
+    due.setUTCDate(due.getUTCDate() + offset);
+    const deadline = due.toISOString().slice(0, 10);
+    const timing = deadline < review ? "earlier" : deadline === review ? "today" : "later";
+    return { task: row[0], owner: row[1], offset, deadline, timing, sequence };
+  }).sort((x,y) => x.deadline.localeCompare(y.deadline) || x.sequence - y.sequence);
+}
+function csv(records) {
+  return "\uFEFF" + records.map(row => row.map(value => {
+    let s = String(value ?? "");
+    if (typeof value === "string" && /^[\s\uFEFF]*[=+\-@]/u.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/gu, '""') + '"';
+  }).join(",")).join("\r\n") + "\r\n";
+}
+if (typeof module === "object") module.exports = { oneRow, compareHeaders, checklist, csv };
+"use strict";
+const $ = id => document.getElementById(id);
+const tool = document.body.dataset.tool;
+const C = JSON.parse($("copy").textContent);
+const table = $("results"), report = $("report"), notice = $("notice"), headline = $("counts");
+let result = [];
+function describe(group) {
+  return group.map(i => (i.name || C.emptyName) + " (" + i.position + ")").join(" / ");
+}
+function csvRows() {
+  if (tool === "headers") return [["status", "left_header", "right_header", "left_positions", "right_positions"],
+    ...result.map(r => [r.status, r.left.map(x => x.name).join(" / "), r.right.map(x => x.name).join(" / "),
+      r.left.map(x => x.position).join(" / "), r.right.map(x => x.position).join(" / ")])];
+  return [["task", "owner_role", "offset_calendar_days", "due_date", "timing"],
+    ...result.map(r => [r.task, r.owner, r.offset, r.deadline, r.timing])];
+}
+function download(content, name, media) {
+  const anchor = document.createElement("a");
+  const object = URL.createObjectURL(new Blob([content], { type: media }));
+  anchor.href = object;
+  anchor.download = name;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(object), 1000);
+}
+function edit() {
+  result = [];
+  report.hidden = true;
+  $("export").disabled = true;
+  if ($("markdown")) $("markdown").disabled = true;
+  notice.textContent = "";
+}
+function render() {
+  const entries = result.map(r => tool === "headers"
+    ? [C.states[r.status], describe(r.left) || "—", describe(r.right) || "—"]
+    : [r.task, r.owner, r.deadline, C.states[r.timing]]);
+  const counts = {};
+  for (const text of entries.map(row => row[tool === "headers" ? 0 : 3])) counts[text] = (counts[text] || 0) + 1;
+  headline.textContent = Object.entries(counts).map(([label,n]) => label + " " + n).join(" · ");
+  table.replaceChildren(...entries.map(row => {
+    const tr = document.createElement("tr");
+    for (const value of row) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.append(td);
+    }
+    return tr;
+  }));
+  report.hidden = false;
+  $("export").disabled = false;
+  if ($("markdown")) $("markdown").disabled = false;
+}
+function run() {
+  edit();
+  try {
+    result = tool === "headers" ? compareHeaders($("left").value, $("right").value)
+      : checklist($("start").value, $("review").value, $("tasks").value);
+    render();
+  } catch (error) {
+    notice.textContent = C.errors[error.message] || C.errors.limit;
+  }
+}
+$("run").addEventListener("click", run);
+$("sample").addEventListener("click", () => {
+  if (tool === "headers") {
+    $("left").value = C.sample[0];
+    $("right").value = C.sample[1];
+  } else {
+    $("start").value = "2026-12-07";
+    $("review").value = "2026-12-07";
+    $("tasks").value = C.sample.join("\n");
+  }
+  run();
+});
+for (const field of document.querySelectorAll("textarea,input")) field.addEventListener("input", edit);
+$("export").addEventListener("click", () => {
+  if (result.length) download(csv(csvRows()), tool === "headers" ? "header-comparison.csv" : "onboarding-checklist.csv", "text/csv;charset=utf-8");
+});
+if ($("markdown")) $("markdown").addEventListener("click", () => {
+  if (!result.length) return;
+  const safeMd = text => text.replace(/[\\|*_\[\]\x60<>!]/gu, "\\$&");
+  const text = result.map(r => "- [ ] " + safeMd(r.task) + " — " + safeMd(r.owner) + " — " + r.deadline).join("\n");
+  download("# " + C.title + "\n\n" + text + "\n", "onboarding-checklist.md", "text/plain;charset=utf-8");
+});
+</script><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>

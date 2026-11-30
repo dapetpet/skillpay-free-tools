@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Five free tools for office, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+Eight free tools for office, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
@@ -13,6 +13,14 @@ Five free tools for office, sourcing, store operations and website handovers. Ea
 | [Website migration URL mapping check](skills/url-mapping-check-lite/SKILL.md) | Old and new URLs as CSV, TSV or pasted rows | Duplicate source paths, missing targets and manual-review rows |
 
 [Use the three checks in your browser](https://dapetpet.github.io/skillpay-free-tools/). Input stays in the page.
+
+## Calculators and browser downloads
+
+[English browser directory](https://dapetpet.github.io/skillpay-free-tools/en/) · [Worked office, pricing and quotation examples](docs/p14-worked-examples.md)
+
+- [Contribution profit](skills/commerce-profit-lite/SKILL.md) from one sale and refunds.
+- [Break-even listing price](skills/break-even-price-lite/SKILL.md) with seller discount and percentage fees.
+- [Export quote](skills/export-quote-lite/SKILL.md) from unit costs and batch charges.
 
 ## Install or run directly
 

@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "quotedUnitPrice": "12.92",
+  "quotedTotal": "310.08",
+  "targetTotal": "310.00",
+  "goodsCost": "201.60",
+  "markup": "50.40",
+  "shipmentCharges": "58.00",
+  "roundingUplift": "0.08"
+}

@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "quantity": "24",
+  "unitCost": "8.40",
+  "markupPct": "25.00",
+  "packing": "14.00",
+  "freight": "36.00",
+  "insurance": "3.00",
+  "otherCharges": "4.00",
+  "sellerTax": "1.00"
+}

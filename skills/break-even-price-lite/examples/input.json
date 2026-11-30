@@ -1,0 +1,8 @@
+{
+  "currency": "CNY",
+  "unitCost": "50.00",
+  "sellerFreight": "6.00",
+  "fixedFee": "2.00",
+  "sellerTax": "2.00",
+  "feePct": "5.00"
+}

@@ -29,7 +29,11 @@ Covered assets / 适用资产
 - Supplier Quote Header Checker / 供应商报价表头检查 (supplier-quote-header-check)
 - Website Migration URL Mapping Check / 网站改版网址映射检查 (url-mapping-check-lite)
 
+- E-commerce Contribution Profit Calculator / 电商单笔贡献利润 (commerce-profit-lite)
+- Product Break-even Price Calculator / 商品保本标价 (break-even-price-lite)
+- Export Quote Calculator / 外贸采购批次报价 (export-quote-lite)
+
 The browser editions in web/ and their identical published static pages,
 the repository documentation, synthetic samples and tests for these
-five tools are covered. Existing permitted uses continue under version 1.0.
+eight tools are covered. Existing permitted uses continue under version 1.0.
 上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。

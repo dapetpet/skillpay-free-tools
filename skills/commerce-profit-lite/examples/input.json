@@ -1,0 +1,12 @@
+{
+  "currency": "CNY",
+  "quantity": "3",
+  "unitPrice": "40.00",
+  "refund": "20.00",
+  "restocked": "1",
+  "unitCost": "12.50",
+  "buyerFreight": "3.00",
+  "sellerFreight": "8.50",
+  "channelFee": "4.20",
+  "sellerTax": "1.30"
+}
