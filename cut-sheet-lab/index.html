@@ -2,6 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/cut-sheet-lab/">
 <title>Cut Sheet Lab · Frame-Accurate Edit Notes</title>
 <style>
 :root{color-scheme:dark;--paper:#edf0e6;--muted:#aebbb2;--ink:#142022;--edge:#36554c;--accent:#b9eb8f;--plate:#1b2c2b}
@@ -23,7 +25,7 @@ button:disabled{opacity:.45}table{border-collapse:collapse;width:100%;font-varia
 camera-b.mp4,25,60</textarea><button id="calculate">Calculate cuts</button><p role="alert" id="invalid"></p></article>
 <article><output id="total" aria-live="polite"></output><table><thead><tr><th>Source</th><th>Source in</th><th>Start</th><th>Frame count</th></tr></thead><tbody id="rows"></tbody></table><p><button id="save" disabled>Download CSV</button></p></article></section>
 <footer><details><summary>中文操作说明</summary><p>每行录入「文件名, 源起始帧, 长度帧数」，起始帧从 0 计数。点击 Calculate cuts，下载带项目起点和帧率分数的 CSV。此页只校对帧数，不读取或上传视频。</p></details>
-<p>For editable visual boards, see the <a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215879665&amp;merchantId=2088502638152455" rel="noopener noreferrer">storyboard and poster companion</a>.</p></footer></main>
+<p>For editable visual boards, see the <a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215879665&amp;merchantId=2088502638152455" rel="noopener noreferrer">storyboard and poster companion</a>.</p><p>需要可编辑工程？ <a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215886626&amp;merchantId=2088502638152455" rel="noopener noreferrer">镜头表变可编辑时间轴 · Shotcut project</a></p></footer></main>
 <script>
 "use strict";
 const el=(id)=>document.getElementById(id);
@@ -50,7 +52,7 @@ function refresh(){
  }catch(e){el("invalid").textContent=e.message;el("save").disabled=true;latest=null}
 }
 el("calculate").onclick=refresh;el("fps").onchange=refresh;
-el("cut"+"s").oninput=()=>{latest=null;el("save").disabled=true};
+el("cuts").oninput=()=>{latest=null;el("save").disabled=true};
 el("save").onclick=()=>{
  if(!latest)return;
  const csv=["source,source_in,timeline_in,frames,fps",...latest.rows.map(x=>x.concat(latest.rate).join(","))].join("\n")+"\n";
