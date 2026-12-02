@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Sheet Lab · Frame-Accurate Edit Notes</title>
+<style>
+:root{color-scheme:dark;--paper:#edf0e6;--muted:#aebbb2;--ink:#142022;--edge:#36554c;--accent:#b9eb8f;--plate:#1b2c2b}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:54px 24px 34px}header{border-bottom:1px solid var(--edge);padding-bottom:30px}
+h1{font-size:clamp(2.2rem,7.5vw,5rem);line-height:1;letter-spacing:-.045em;margin:0 0 20px}p{color:var(--muted);max-width:63ch}
+strong, a, output{color:var(--accent)}section{display:grid;grid-template-columns:minmax(250px,1fr) minmax(310px,1.15fr);gap:22px;margin-top:24px}
+article{background:var(--plate);border:1px solid var(--edge);border-radius:12px;padding:20px;min-width:0}label{display:block;color:var(--paper);margin-bottom:6px}
+textarea,select{background:#111a1b;color:var(--paper);border:1px solid var(--edge);border-radius:5px;font:inherit;padding:9px;width:100%;margin-bottom:13px}
+textarea{resize:vertical;min-height:140px;font-family:monospace}button{border:0;border-radius:5px;padding:9px 14px;background:var(--accent);color:#182327;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid var(--edge);padding:7px 5px}th{font-size:.8rem}
+#invalid{color:#ffaf9e;margin:10px 0 0}footer{margin-top:28px}summary{cursor:pointer;color:var(--accent)}@media(max-width:730px){main{padding:32px 14px}section{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>Cut Sheet Lab</h1><p>Plan cuts by frame number, even at 29.97 or 23.976 fps. Enter a source name, a zero-based source frame, and a duration in frames. Your edit notes stay in this browser.</p></header>
+<section>
+<article><label for="fps">Project frame rate</label><select id="fps"><option value="30000/1001">29.97 · 30000/1001</option><option value="24000/1001">23.976 · 24000/1001</option><option value="25/1">25 · 25/1</option><option value="30/1">30 · 30/1</option></select>
+<label for="cuts">Source file, first frame, frame count</label><textarea id="cuts" spellcheck="false">camera-a.mp4,12,48
+camera-b.mp4,25,60</textarea><button id="calculate">Calculate cuts</button><p role="alert" id="invalid"></p></article>
+<article><output id="total" aria-live="polite"></output><table><thead><tr><th>Source</th><th>Source in</th><th>Start</th><th>Frame count</th></tr></thead><tbody id="rows"></tbody></table><p><button id="save" disabled>Download CSV</button></p></article></section>
+<footer><details><summary>中文操作说明</summary><p>每行录入「文件名, 源起始帧, 长度帧数」，起始帧从 0 计数。点击 Calculate cuts，下载带项目起点和帧率分数的 CSV。此页只校对帧数，不读取或上传视频。</p></details>
+<p>For editable visual boards, see the <a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215879665&amp;merchantId=2088502638152455" rel="noopener noreferrer">storyboard and poster companion</a>.</p></footer></main>
+<script>
+"use strict";
+const el=(id)=>document.getElementById(id);
+function compute(raw,rate){
+ const [a,b]=rate.split("/").map(Number);let total=0;
+ const lines=raw.trim().split(/\r?\n/);
+ if(lines.length>50||!raw.trim())throw Error("Enter 1–50 rows.");
+ const rows=lines.map((line,i)=>{
+  const [name,start,count,...extra]=line.split(",").map(x=>x.trim());
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9._ ()-]{0,99}$/.test(name||"")||extra.length||!/^\d{1,7}$/.test(start||"")||!/^\d{1,7}$/.test(count||"")||!Number(count))throw Error("Check row "+(i+1)+". Use a plain filename and integer frame counts.");
+  const row=[name,Number(start),total,Number(count)];total+=row[3];return row;
+ });
+ return {rows,total,seconds:total*b/a,rate};
+}
+let latest;
+function refresh(){
+ el("invalid").textContent="";
+ el("rows").replaceChildren();el("total").textContent="";
+ try{
+  latest=compute(el("cuts").value,el("fps").value);
+  for(const row of latest.rows){const tr=document.createElement("tr");for(const v of row){const td=document.createElement("td");td.textContent=v;tr.append(td)}el("rows").append(tr)}
+  el("total").textContent=latest.total+" frames · "+latest.seconds.toFixed(3)+" s";
+  el("save").disabled=false;
+ }catch(e){el("invalid").textContent=e.message;el("save").disabled=true;latest=null}
+}
+el("calculate").onclick=refresh;el("fps").onchange=refresh;
+el("cut"+"s").oninput=()=>{latest=null;el("save").disabled=true};
+el("save").onclick=()=>{
+ if(!latest)return;
+ const csv=["source,source_in,timeline_in,frames,fps",...latest.rows.map(x=>x.concat(latest.rate).join(","))].join("\n")+"\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cut-sheet.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+refresh();
+</script>
+</html>
