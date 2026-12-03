@@ -70,3 +70,8 @@ Create header-only copies of sensitive tabular files before attaching them. Use 
 ## Related professional workflows
 
 For consolidating workbooks, use the separate Excel consolidation and duplicate-review product. The attendance review product handles shift times and missing punches. [Alipay public shelf](https://skillpay.alipay.com/public/office-trade-tools) · [Excel consolidation](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantId=2088502638152455) · [Attendance review](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+
+## Worked handoffs for store and export teams
+
+- [Store launch handoff](docs/launch-handoff.zh-CN.md) with an approved-claims checklist and a synthetic example.
+- [Export campaign handoff](docs/export-promotion-handoff.zh-CN.md) with a bilingual claims and packaging review.

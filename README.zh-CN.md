@@ -68,3 +68,8 @@ npx skills add dapetpet/skillpay-free-tools
 ## 关联专业工具
 
 实际合并工作簿并逐行查重，可选 Excel 合表工具。需要核对缺卡与跨夜工时，可选考勤复核。[支付宝公开货架](https://skillpay.alipay.com/public/office-trade-tools) · [Excel 合表查重](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantId=2088502638152455) · [考勤工时复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+
+## 电商与外贸交班案例
+
+- [电商上新交班](docs/launch-handoff.zh-CN.md)，用合成商品资料练习核对卖点、海报和落地页。
+- [外贸推广交班](docs/export-promotion-handoff.zh-CN.md)，用合成资料核对英文规格、包装和网址。
