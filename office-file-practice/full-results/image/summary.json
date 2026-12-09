@@ -1,0 +1,10 @@
+{
+  "input_count": 2,
+  "written": 2,
+  "skipped": 0,
+  "over_budget": 0,
+  "input_bytes_written_files": 1013429,
+  "output_image_bytes": 33794,
+  "snapshot": "680cdff25d2a7c08427c6de21ff743ae69c5bfd7a73a9c66b7f00d9737fac8b8",
+  "zip_sha256": "afb2b74c43cabc9d37fa8ac5b68cdca577796d99f4c9a4b9ec0a9fe677513e2e"
+}

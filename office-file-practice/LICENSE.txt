@@ -1,0 +1,55 @@
+Office File Practice sample edition. The following existing public use terms apply to this enclosed demonstration, its synthetic inputs and outputs.
+
+SkillPay Free Tools Public Use License 1.0
+
+Copyright (c) 2026 SkillPay Free Tools contributors
+
+You receive a free, worldwide, non-exclusive license to read, download,
+copy, install, run and locally adapt the covered tools listed below, their documentation
+and synthetic examples for personal or internal business use. You may
+use the generated outputs for personal or business purposes. Keep this
+notice when making permitted copies of the software.
+
+GitHub public viewing and forking operate under GitHub's Terms of Service.
+You may link to this repository, and a skill directory or installer may
+discover, review and install from it. Sell, sublicense or redistribute
+the materials outside these permissions only with separate permission
+from the rights holder. This license grants no trademark rights. The
+materials are provided as is, without warranties to the extent allowed
+by applicable law.
+
+中文说明
+
+个人和机构可免费阅读、下载、复制、安装、运行及在本地修改下列工具及其文档和合成示例，用于自用或机构内部业务。生成的成果可用于个人或业务用途。复制软件时保留本许可。
+GitHub 的公开查看和 fork 适用 GitHub 服务条款。可以链接本仓库，技能目录或安装器可从本仓库发现、审阅和安装。转售、转授权或超出前述权限再分发，需另获权利人许可。本许可不授予商标权。材料按现状提供。
+
+Covered assets / 适用资产
+
+- CSV Header Comparison / CSV 表头对照 (sheet-intake-lite)
+- Role-based Onboarding Checklist / 按岗位做入职清单 (onboarding-task-desk)
+- E-commerce Settlement Header Checker / 电商结算表头检查 (ecommerce-settlement-header-check)
+- Supplier Quote Header Checker / 供应商报价表头检查 (supplier-quote-header-check)
+- Website Migration URL Mapping Check / 网站改版网址映射检查 (url-mapping-check-lite)
+
+- E-commerce Contribution Profit Calculator / 电商单笔贡献利润 (commerce-profit-lite)
+- Product Break-even Price Calculator / 商品保本标价 (break-even-price-lite)
+- Export Quote Calculator / 外贸采购批次报价 (export-quote-lite)
+
+- Target Contribution Margin Price / 目标贡献率定价 (target-margin-price-lite)
+- Export Quote Margin Sensitivity / 外贸报价毛利敏感性 (export-margin-lite)
+- Carton Volume and CBM / 纸箱体积与立方米 (carton-volume-lite)
+- List Difference and CSV Duplicate Finder / 名单差异与 CSV 查重 (text-compare browser edition)
+
+- Page Title and Description Checker / 网页标题和摘要查重 (page-metadata-check browser edition)
+- Workday Deadline Calculator / 工作日截止日期计算器 (workday-deadline browser edition)
+
+The browser editions in web/ and their identical published static pages,
+the repository documentation, synthetic samples and tests for these
+seventeen tools are covered. Existing permitted uses continue under version 1.0.
+上列工具及其网页版本、使用文档、合成示例和测试适用第 1.0 版。本次新增适用资产沿用原使用权。
+
+The browser-only Parcel Branch Practice / 包裹分支练习 is covered by this license.
+
+Moon Shop Night Shift / 月球便利店值夜班 and its four original robot sticker designs are covered by this license. Generated original stickers may be shared unmodified for non-commercial use with attribution to Moon Shop Night Shift and a link to its public page.
+
+The Last Tram Soundkeeper and its downloadable stickers and result cards are covered as a free non-commercial creative demo. Attribution to this project and linking to the public demo are required when sharing those assets.

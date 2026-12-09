@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html"><meta name="description" content="用已核对的会议摘录生成 Word 文稿与行动表。"><title>会议纪要转 Word｜导出文稿和行动表</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f6f0;color:#152b23;font:16px/1.6 system-ui,sans-serif}main{max-width:910px;margin:auto;padding:36px 18px 64px}h1{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.15;margin:.5em 0}h2{margin:0 0 8px;font-size:1.45rem}section{border-top:2px solid #315c45;background:#fff;margin:20px 0;padding:20px}p{margin:6px 0 16px}label{display:inline-block}button,select{font:inherit;border-radius:5px;padding:8px 12px}button{border:1px solid #234933;background:#234933;color:white;cursor:pointer}select{border:1px solid #89998d;background:white;color:#152b23}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e07e12}a{color:#174d37}img{max-width:120px;display:block;margin-bottom:12px}output{display:block;min-height:1.6em;margin:8px 0}small{color:#365146}footer{font-size:.9rem} @media(max-width:550px){button{display:block;margin-top:12px}}</style>
+<main><nav aria-label="演练目录"><a href="excel-merge.html">Excel 合并</a> · <a href="image-compress.html">图片压缩</a> · <a href="minutes-to-word.html">会议纪要转 Word</a></nav><header><h1>会议纪要转 Word｜导出文稿和行动表</h1><p>用合成样本直接演练，页面在本机生成文件。</p></header>
+
+
+<section><h2>会议纪要整理成 Word</h2><p>根据已核对的展板样张会议摘录，生成决议和行动交班。第二项行动的截止日沿用“待确认”。</p><label>文稿内容 <select id="view"><option value="all">完整纪要</option><option value="actions">仅行动交班</option></select></label> <button id="minutes">生成 Word 文稿</button> <button id="tracker">导出行动表 CSV</button><p><a href="full-results/minutes/minutes.docx">完整纪要 DOCX</a> · <a href="full-results/minutes/action-tracker.csv">行动跟进表</a> · <a href="full-results/minutes/trace.json">来源复核记录</a></p></section>
+<p><a href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/office-file-practice-v1.0.0.zip">下载完整离线案例</a> · <a href="https://skillpay.alipay.com/shelf/product?productId=P0806000215814811&amp;merchantCode=office-trade-tools">会议纪要转 Word原商品</a></p><footer><a href="index.html">返回办公练习目录</a> · 本页只使用内置合成演练材料。正式商品运行条件、商品原号和许可详见同目录 README.md。</footer></main><script>const INPUTS=[{"key": "north", "file": "晨班领用.xlsx", "sheet": "晨班明细", "mapping": {"领用号": "编号", "物料": "物料名称", "件数": "数量", "说明": "用途"}, "rows": [[2, {"编号": "0017", "物料名称": "蓝色标签", "数量": 12, "用途": "演练"}], [3, {"编号": "0018", "物料名称": "绿色卡纸", "数量": 5, "用途": "待登记"}]]}, {"key": "west", "file": "晚班领用.xlsx", "sheet": "晚班明细", "mapping": {"领用号": "领料号", "物料": "品名", "件数": "领用件数", "说明": "用途说明"}, "rows": [[3, {"领料号": "0019", "品名": "绿色卡纸", "领用件数": 9, "用途说明": "样张"}], [4, {"领料号": "0020", "品名": "灰色贴纸", "领用件数": 4, "用途说明": "存档"}], [5, {"领料号": "0021", "品名": "蓝色标签", "领用件数": 6, "用途说明": null}]]}];
+const COLUMNS=["领用号", "物料", "件数", "说明"];
+const MEETING={"title": "展板样张交接演练", "meeting_date": "2026-12-09", "audience": "展务演练小组", "snapshot": "0f5dfc7d60b51af92450fcbdd11e86be0bcb44e0d39b84c2dc348f07a5a823b9", "decisions": [{"id": "D1", "ref": "N1", "text": "本轮只制作竖版导览展板，横版另行排期。"}], "actions": [{"id": "A1", "ref": "N2", "text": "排版岗在 2026-12-11 前导出两款竖版样张。", "owner": "排版岗", "due": "2026-12-11", "followup": "待执行"}, {"id": "A2", "ref": "N3", "text": "器材岗整理三脚架清单，截止日期待确认。", "owner": "器材岗", "due": null, "followup": "待定日期"}], "questions": [{"id": "Q1", "ref": "N4", "text": "展架底座采用灰色还是白色，需现场看样确认。"}], "human_approval": "UNKNOWN"};
+const byId = id => document.getElementById(id);
+const enc = new TextEncoder();
+const xml = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit=0; bit<8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function header(length, fields) {
+  const bytes = new Uint8Array(length);
+  const view = new DataView(bytes.buffer);
+  for (const [offset,width,value] of fields) {
+    if (width===4) view.setUint32(offset,value,true);
+    else view.setUint16(offset,value,true);
+  }
+  return bytes;
+}
+function officePackage(entries, mime) {
+  const files=[], directory=[];
+  let cursor=0, directoryBytes=0;
+  for (const [path,text] of Object.entries(entries)) {
+    const name=enc.encode(path), body=enc.encode(text), crc=crc32(body);
+    const local=header(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,crc],[18,4,body.length],[22,4,body.length],[26,2,name.length]]);
+    const central=header(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,crc],[20,4,body.length],[24,4,body.length],[28,2,name.length],[42,4,cursor]]);
+    files.push(local,name,body); directory.push(central,name);
+    directoryBytes += central.length+name.length; cursor += local.length+name.length+body.length;
+  }
+  const count=Object.keys(entries).length;
+  return new Blob([...files,...directory,header(22,[[0,4,0x06054b50],[8,2,count],[10,2,count],[12,4,directoryBytes],[16,4,cursor]])],{type:mime});
+}
+const relbase='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const pkgrel='http://schemas.openxmlformats.org/package/2006/relationships';
+function relationships(tuples) {
+  return '<Relationships xmlns="'+pkgrel+'">'+tuples.map(([id,type,path])=>'<Relationship Id="'+id+'" Type="'+relbase+type+'" Target="'+path+'"/>').join('')+'</Relationships>';
+}
+function types(overrides) {
+  return '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+overrides.map(([name,type])=>'<Override PartName="/'+name+'" ContentType="application/vnd.openxmlformats-officedocument.'+type+'+xml"/>').join('')+'</Types>';
+}
+function download(blob,filename) {
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function selectedRows() {
+  const selected=byId('scope').value;
+  return INPUTS.flatMap(group=>{
+    if (selected!=='all' && group.key!==selected) return [];
+    return group.rows.map(([line,record])=>[...COLUMNS.map(col=>record[group.mapping[col]]??''),group.file,group.sheet,line]);
+  });
+}
+function excelInfo() { byId('row-info').textContent='本次合并 '+selectedRows().length+' 行，输出含原文件、工作表和行号。'; }
+function makeExcel() {
+  const all=[[...COLUMNS,'来源文件','来源工作表','来源行'],...selectedRows()];
+  const cells=all.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((value,j)=>{
+    const address=String.fromCharCode(65+j)+(i+1);
+    return typeof value==='number' ? '<c r="'+address+'"><v>'+value+'</v></c>' :
+      '<c r="'+address+'" t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  const sx='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  download(officePackage({
+    '[Content_Types].xml':types([['xl/workbook.xml','spreadsheetml.sheet.main'],['xl/worksheets/sheet1.xml','spreadsheetml.worksheet']]),
+    '_rels/.rels':relationships([['rId1','officeDocument','xl/workbook.xml']]),
+    'xl/workbook.xml':'<workbook xmlns="'+sx+'" xmlns:r="'+relbase.slice(0,-1)+'"><sheets><sheet name="演练总表" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':relationships([['rId1','worksheet','worksheets/sheet1.xml']]),
+    'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+sx+'"><sheetData>'+cells+'</sheetData></worksheet>'
+  },'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),'sample-merged.xlsx');
+}
+async function makeJpeg() {
+  const img=byId('source');
+  await img.decode();
+  const size=Number(byId('width').value), canvas=document.createElement('canvas');
+  canvas.width=size; canvas.height=Math.round(size*img.naturalHeight/img.naturalWidth);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob=>{
+    if (!blob) {byId('size-info').textContent='浏览器未能编码 JPEG。';return;}
+    byId('size-info').textContent=canvas.width+' × '+canvas.height+'，'+blob.size+' 字节';
+    download(blob,'sample-'+size+'.jpg');
+  },'image/jpeg',0.82);
+}
+function makeMinutes() {
+  const actions=MEETING.actions.map(a=>a.id+' '+a.text+' / '+a.owner+' / '+(a.due||'待确认'));
+  const lines=byId('view').value==='actions'?['行动交班',...actions]:
+    [MEETING.title,MEETING.meeting_date,'已决定',...MEETING.decisions.map(x=>x.text),'行动',...actions,'待确认问题',...MEETING.questions.map(x=>x.text)];
+  const w='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const body=lines.map(line=>'<w:p><w:r><w:t xml:space="preserve">'+xml(line)+'</w:t></w:r></w:p>').join('');
+  download(officePackage({
+    '[Content_Types].xml':types([['word/document.xml','wordprocessingml.document.main']]),
+    '_rels/.rels':relationships([['rId1','officeDocument','word/document.xml']]),
+    'word/document.xml':'<w:document xmlns:w="'+w+'"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>'
+  },'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),'sample-minutes.docx');
+}
+if(byId('scope')){byId('scope').onchange=excelInfo;byId('excel').onclick=makeExcel;excelInfo();} if(byId('jpeg'))byId('jpeg').onclick=makeJpeg;if(byId('minutes'))byId('minutes').onclick=makeMinutes;
+
+if(byId('tracker'))byId('tracker').onclick=()=>{const rows=[['行动','负责岗位','截止日','出处'],...MEETING.actions.map(a=>[a.text,a.owner,a.due||'待确认',a.ref])];const txt=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff',txt,'\r\n'],{type:'text/csv;charset=utf-8'}),'sample-actions.csv');};</script></html>

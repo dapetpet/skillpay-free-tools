@@ -1,0 +1,39 @@
+{
+  "title": "展板样张交接演练",
+  "meeting_date": "2026-12-09",
+  "audience": "展务演练小组",
+  "snapshot": "0f5dfc7d60b51af92450fcbdd11e86be0bcb44e0d39b84c2dc348f07a5a823b9",
+  "decisions": [
+    {
+      "id": "D1",
+      "ref": "N1",
+      "text": "本轮只制作竖版导览展板，横版另行排期。"
+    }
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "ref": "N2",
+      "text": "排版岗在 2026-12-11 前导出两款竖版样张。",
+      "owner": "排版岗",
+      "due": "2026-12-11",
+      "followup": "待执行"
+    },
+    {
+      "id": "A2",
+      "ref": "N3",
+      "text": "器材岗整理三脚架清单，截止日期待确认。",
+      "owner": "器材岗",
+      "due": null,
+      "followup": "待定日期"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "ref": "N4",
+      "text": "展架底座采用灰色还是白色，需现场看样确认。"
+    }
+  ],
+  "human_approval": "UNKNOWN"
+}

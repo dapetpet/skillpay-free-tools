@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "source_tables": 2,
+  "data_rows": 5,
+  "target_columns": [
+    "领用号",
+    "物料",
+    "件数",
+    "说明"
+  ],
+  "source_details": [
+    {
+      "file": "晨班领用.xlsx",
+      "sheet": "晨班明细",
+      "header_row": 1,
+      "rows": 2,
+      "hidden_data_rows_included": 0,
+      "sha256": "0d6cc40662e24c275cc4b9bf00e66735d798ac6ff93a7c5ac99d0933542e02f6",
+      "map": {
+        "领用号": "编号",
+        "物料": "物料名称",
+        "件数": "数量",
+        "说明": "用途"
+      },
+      "ignored": []
+    },
+    {
+      "file": "晚班领用.xlsx",
+      "sheet": "晚班明细",
+      "header_row": 2,
+      "rows": 3,
+      "hidden_data_rows_included": 1,
+      "sha256": "69cb5191d90f46dfd801d10a31f3be999baa5ceacc4527fb8480288403942b68",
+      "map": {
+        "领用号": "领料号",
+        "物料": "品名",
+        "件数": "领用件数",
+        "说明": "用途说明"
+      },
+      "ignored": []
+    }
+  ],
+  "output_sha256": "fab588cba02203d5488a42d8fe73f2a1ee438c7f22d25e9a0fddb56cfb36676f",
+  "duplicates": "preserved",
+  "plan_sha256": "00822a054f44da9fec390f47f36e68d38cdfbd2c68c115651882e04cc11acf39"
+}

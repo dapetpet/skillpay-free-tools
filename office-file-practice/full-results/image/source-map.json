@@ -1,0 +1,27 @@
+{
+  "snapshot": "680cdff25d2a7c08427c6de21ff743ae69c5bfd7a73a9c66b7f00d9737fac8b8",
+  "images": [
+    {
+      "id": "img-0001",
+      "source": "tile-blue.png",
+      "input_bytes": 1007750,
+      "source_sha256": "c31e7f92d4bf6b37d8d339175ff116cd7e1b4192796ca69acce8ec732f00be45",
+      "input_format": "PNG",
+      "input_width": 900,
+      "input_height": 600,
+      "alpha": false,
+      "preflight": "READY"
+    },
+    {
+      "id": "img-0002",
+      "source": "tile-green.png",
+      "input_bytes": 5679,
+      "source_sha256": "afabf457fb1e9c8c4a5340c0d2161ccd3d0194bf83898ff47cebafd0007f0374",
+      "input_format": "PNG",
+      "input_width": 600,
+      "input_height": 800,
+      "alpha": false,
+      "preflight": "READY"
+    }
+  ]
+}
