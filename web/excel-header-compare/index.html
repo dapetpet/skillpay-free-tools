@@ -27,7 +27,7 @@ td,th{text-align:left;padding:9px 10px;border-bottom:1px solid #d7ddcf;overflow-
 <section class="panel" id="report" hidden><h2>结果</h2><p id="counts" class="status-note" aria-live="polite"></p>
 <div class="result-scroll"><table><thead><tr><th scope='col'>判断</th><th scope='col'>第一张表</th><th scope='col'>第二张表</th></tr></thead><tbody id="results"></tbody></table></div>
 <button type="button" id="export" disabled>下载 CSV</button></section>
-<small>在当前浏览器处理，不上传数据。只用获准的字段名、代号及任务。下载文件请按本地数据规则保存。</small></main><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div>
+<small>在当前浏览器处理，不上传数据。只用获准的字段名、代号及任务。下载文件请按本地数据规则保存。</small><section aria-label="合表练习"><h2>用示例合并两张表</h2><p>对齐列名后，可用晨班、晚班两份合成领用表练习合并，并核对每行来源。</p><p><a href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html">打开 Excel 合并练习</a> · <a href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/office-file-practice-v1.0.0">下载输入、成品和离线练习</a></p></section></main><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div>
 <script type="application/json" id="copy">{"title": "Excel 表头对照", "sample": ["SKU,商品名,单价", "sku,品名,单价,单价"], "states": {"matched": "同名", "duplicate": "同名重列待核", "left": "第一表独有", "right": "第二表独有", "blank": "列名为空"}, "errors": {"empty": "请填写两张表的首行。", "row": "每张表只粘贴一行列名，且不得含控制字符。", "quote": "引号或分隔符格式有误。", "limit": "内容超过长度或列数限制。", "date": "请填写有效的查看日期和到岗日。", "tasks": "请填写 1–60 行任务。", "taskRow": "每行需有任务、负责角色和整数天数三列。", "offset": "天数范围为 -30 至 180。"}, "emptyName": "空列"}</script><script>"use strict";
 function oneRow(text, maximum = 128) {
   const line = String(text).replace(/^\uFEFF/u, "").replace(/\r?\n$/u, "");
