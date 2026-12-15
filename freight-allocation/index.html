@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
-<link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/"><title>头程运费怎么分？按体积和重量对比 · Freight allocation by volume or weight</title>
-<meta name="description" content="拼柜运费500元，按重量和体积分到每件货差多少？离线切换合成样例。Compare landed unit costs with a two-item freight split.">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-UHC8HNqyNi07XwmfbcaV7KYTxMx3P6i6jPK+NoxGc1M=';base-uri 'none';form-action 'none'">
+<link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/"><title>头程运费分摊计算器，按体积或重量算每件运费｜Freight allocation calculator</title>
+<meta name="description" content="免费测算一票头程运费，按每行总体积或总重量分到每件，尾差按分对平并下载 Excel。本机计算，无需上传。Split freight by volume or weight and export XLSX.">
 <style>
 *{box-sizing:border-box}
 :root{color:#103433;background:#f6f3eb;font-family:system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}body{margin:0}
 .wrap{max-width:860px;padding:3vh 20px;margin:auto}
-input{position:absolute;opacity:.01;width:1px;height:1px;margin:0}
+body>input{position:absolute;opacity:.01;width:1px;height:1px;margin:0}
 #cn:checked~.wrap [lang=en],#en:checked~.wrap [lang=zh-CN],#vol:checked~.wrap .kg,#kg:checked~.wrap .vol{display:none}
 nav,.line,.prices{display:flex;align-items:center;justify-content:space-between;gap:8px}
 nav{border-bottom:1px solid #c9cdc2;padding-bottom:12px}nav b{letter-spacing:.08em;font-size:.78rem}
@@ -40,6 +40,33 @@ footer{margin:1.3rem 0;border-top:1px solid #c9cdc2;padding-top:9px;font-size:.8
 .sp-next .sp-links a,.sp-next a{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:620;min-width:0;padding:6px 0;background:transparent;line-height:1.55}
 .sp-next .sp-links a:hover,.sp-next a:hover{color:#087e79}.sp-next a:focus-visible{outline:3px solid #128984;outline-offset:2px}
 @media print{.sp-next{display:none!important}}
+
+#freight-split{border:1px solid #ccdbcd;scroll-margin-top:12px;overflow-wrap:anywhere}
+#freight-split h2{margin:0;font-size:1.42rem}#freight-split [hidden]{display:none!important}
+.fa-jump{display:inline-block;font-weight:680;text-decoration:underline;color:#07594f;text-underline-offset:.23em;padding:10px 0}
+#freight-split label{font-size:.9rem;display:block;padding:0;font-weight:600;min-width:0}
+#freight-split input{font:inherit;font-weight:450;font-size:1rem;color:#103433;display:block;width:100%;min-width:0;padding:10px;border:1px solid #93aaa3;border-radius:8px;margin:5px 0 0;background:#fff}
+#freight-split input[aria-invalid]{border-color:#a43114;background:#fff3ea}
+#freight-split button,#fa-save{font:inherit;font-size:.96rem;font-weight:640;color:#fff;background:#0d5c54;border:1px solid #0d5c54;cursor:pointer;padding:11px 14px;border-radius:9px;text-align:center}
+#freight-split button.fa-soft,#freight-split button[aria-pressed=false]{color:#14584d;border-color:#b0c2b7;background:#fff}
+#freight-split button:hover:not(:disabled),#fa-save:hover{background:#093931;color:white}
+#freight-split button:disabled{opacity:.48;cursor:default}
+#freight-split :focus-visible,.fa-jump:focus-visible{outline:3px solid #b3450d;outline-offset:2px}
+#freight-split fieldset{padding:10px 13px 13px;border:1px solid #d0dcd3;border-radius:9px;min-width:0;margin:11px 0 0}
+#freight-split legend{font-size:.82rem;color:#45615b;font-weight:600;padding:0 .3em}
+.fa-top,.fa-tools,.fa-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fa-tools{justify-content:flex-start;margin-top:14px}.fa-top{align-items:end;margin:15px 0}
+.fa-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.1fr) auto;gap:12px;align-items:end}
+[data-choice=vol] .fa-kg,[data-choice=kg] .fa-vol{display:none!important}
+#fa-info:not(:empty){display:block;background:#edf5ec;padding:10px;margin:15px 0;border-radius:7px}
+#fa-info[data-error]{color:#8e2e0c;background:#fff2e6}
+#fa-output{padding-top:12px}#fa-total{font-weight:bold;background:#e5f3e8;padding:14px;border-radius:10px}
+#fa-lines,.fa-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+#fa-lines article{background:#f5f6f1;border-radius:10px;padding:14px}
+.fa-split>span,.fa-rate{font-size:.86rem;line-height:1.6}.fa-split b{display:block;color:#086961;font-size:clamp(1rem,2.3vw,1.24rem)}
+#fa-lines article small{color:#9c420f}#fa-save{display:inline-block;text-decoration:none}
+@media(max-width:660px){.fa-top>label{width:100%}.fa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#fa-lines{grid-template-columns:1fr}#freight-split button{padding:10px 11px;font-size:.91rem}#freight-split fieldset{padding:8px 10px 10px}}
+@media print{.fa-tools,.fa-jump,#fa-save,#freight-split fieldset button{display:none!important}}
 </style>
 <body>
 <input type="radio" id="cn" name="language" checked>
@@ -47,7 +74,35 @@ footer{margin:1.3rem 0;border-top:1px solid #c9cdc2;padding-top:9px;font-size:.8
 <input type="radio" id="vol" name="basis" checked>
 <input type="radio" id="kg" name="basis">
 <div class="wrap"><nav><b>OCEAN-7 &nbsp; / &nbsp; CNY</b><div class="seg"><label for="cn">中文</label><label for="en">English</label></div></nav>
-<main><h1><span lang="zh-CN">同一票货，为什么单件成本差了 25 元？</span><span lang="en">Same shipment. Why does one unit cost ¥25 more?</span></h1>
+<main><h1><span lang="zh-CN">头程运费分摊，算清每件货分到多少</span><span lang="en">Split freight costs by volume or weight</span></h1>
+<section id="freight-split" aria-labelledby="freight-title">
+<h2 id="freight-title"><span lang="zh-CN">单票头程运费分摊计算器</span><span lang="en">Freight allocation calculator</span></h2>
+<p class="fine"><span lang="zh-CN">一票货、一笔人民币运费、2–8 行。填各行的总方数或总重量，按约定分摊。只算运费，不含货值和其他费用。</span><span lang="en">One shipment, one CNY freight bill and 2–8 lines. Enter total volume or weight for each line. Excludes goods and all other charges.</span></p>
+<noscript><span lang="zh-CN">请启用 JavaScript 进行本机计算。下方固定示例仍可切换。</span><span lang="en">Enable JavaScript for local calculation. The fixed example below still works.</span></noscript>
+<div id="fa-workspace" data-choice="vol">
+<div class="fa-top">
+<label><span lang="zh-CN">整票运费（元）</span><span lang="en">Freight bill (CNY)</span><input id="fa-fee" type="text" inputmode="decimal" placeholder="500.00" autocomplete="off"></label>
+<div class="fa-tools"><button id="fa-vol" type="button" aria-pressed="true"><span lang="zh-CN">按体积分</span><span lang="en">By volume</span></button><button id="fa-kg" type="button" aria-pressed="false"><span lang="zh-CN">按重量分</span><span lang="en">By weight</span></button></div>
+</div>
+<p class="fine"><span lang="zh-CN">件数填正整数。体积和重量填整行合计，不要填单件值。切换时保留两组输入，按当前选中的一组计算。</span><span lang="en">Use whole units and positive totals for the entire row, not per item. Switching retains both sets of inputs and uses the selected one.</span></p>
+<template id="fa-row-template"><fieldset><legend></legend><div class="fa-grid">
+<label><span lang="zh-CN">货号（可选）</span><span lang="en">ID (optional)</span><input type="text" class="key" autocomplete="off" spellcheck="false"></label>
+<label><span lang="zh-CN">件数</span><span lang="en">Units</span><input type="text" class="qty" inputmode="numeric" autocomplete="off"></label>
+<label class="fa-vol"><span lang="zh-CN">整行体积 m³</span><span lang="en">Total m³</span><input type="text" class="volume" inputmode="decimal" autocomplete="off"></label>
+<label class="fa-kg"><span lang="zh-CN">整行重量 kg</span><span lang="en">Total kg</span><input type="text" class="weight" inputmode="decimal" autocomplete="off"></label>
+<button type="button" class="fa-soft"><span lang="zh-CN">移除</span><span lang="en">Remove</span></button></div></fieldset></template>
+<div id="fa-items"></div>
+<div class="fa-tools"><button id="fa-run" type="button"><span lang="zh-CN">计算分摊</span><span lang="en">Calculate</span></button><button id="fa-add" type="button" class="fa-soft"><span lang="zh-CN">添加一行</span><span lang="en">Add row</span></button><button id="fa-example" type="button" class="fa-soft"><span lang="zh-CN">填入示例并计算</span><span lang="en">Load example</span></button><button id="fa-clear" type="button" class="fa-soft"><span lang="zh-CN">清空</span><span lang="en">Clear</span></button></div>
+<output id="fa-info" aria-live="polite"></output>
+<template id="fa-result-template"><article><div class="fa-line"><strong></strong><span class="fa-rate"></span></div>
+<div class="fa-split"><span><span lang="zh-CN">行运费</span><span lang="en">Freight</span><b class="fa-share"></b></span><span><span lang="zh-CN">件均运费</span><span lang="en">Per unit</span><b class="fa-each"></b></span></div>
+<small><span lang="zh-CN">行额已含尾差补 1 分</span><span lang="en">Includes one residual cent</span></small></article></template>
+<div id="fa-output" hidden><div aria-live="polite" id="fa-total"></div><div id="fa-lines"></div><a id="fa-save" download><span lang="zh-CN">下载分摊表 XLSX</span><span lang="en">Download XLSX</span></a>
+<p class="fine"><span lang="zh-CN">行运费先取整分，余下按小数余数从大到小每行补 1 分，余数相同按输入顺序。件均运费四舍五入到 4 位，仅供参考。对平请用行运费，别再加补分。</span><span lang="en">Whole cents first. Leftover cents go to the largest remainders, ties in input order. Averages are rounded to four decimals. Reconcile using line totals, which already include residual cents.</span></p></div>
+</div>
+<p class="fine"><span lang="zh-CN">新版 Chrome 或 Edge 本机计算，不上传或保存输入。体积、重量最多 6 位小数，运费最多 2 位小数。仅作内部试算，不推算承运商计费重，不做报关、换汇或入账。</span><span lang="en">Use recent Chrome or Edge. No input uploads or storage. Up to 6 decimals for measurements and 2 for CNY. Estimates only, not carrier chargeable weight, customs declarations, FX or accounting.</span></p>
+</section>
+<h2 id="fixed-example"><span lang="zh-CN">海运案例：同一票货，为什么单件成本差了 25 元？</span><span lang="en">Worked example · Why does one unit cost ¥25 more?</span></h2>
 <p class="intro"><span lang="zh-CN">两种货拼一个柜。调一下下面的分摊方式，看看 500 元头程运费分别落在哪一行。</span><span lang="en">Two products share a container. Switch how the ¥500 freight bill is split to see which item carries more cost.</span></p>
 <section><div class="line"><strong><span lang="zh-CN">分摊运费 ¥500</span><span lang="en">Freight · ¥500</span></strong><div class="seg"><label for="vol"><span lang="zh-CN">按体积</span><span lang="en">By volume</span></label><label for="kg"><span lang="zh-CN">按重量</span><span lang="en">By weight</span></label></div></div>
 <div class="bar vol"><b class="left" style="width:30%">30%</b><b class="right" style="width:70%">70%</b></div><div class="bar kg"><b class="left" style="width:80%">80%</b><b class="right" style="width:20%">20%</b></div>
@@ -55,5 +110,209 @@ footer{margin:1.3rem 0;border-top:1px solid #c9cdc2;padding-top:9px;font-size:.8
 <div class="note"><div class="vol"><span lang="zh-CN">按体积，BOX-01 占 30%，分走 150 元。切换到重量，看看同一货号的变化。</span><span lang="en">By volume, BOX-01 takes 30% of the load and ¥150 of freight. Try weight to see the difference.</span></div><div class="kg"><span lang="zh-CN">按重量，BOX-01 占 80%，多分 250 元。10 件货每件多 25 元。STAND-09 则每件少 12.50 元。</span><span lang="en">By weight, BOX-01 takes 80% of the load, shifting ¥250 to its 10 units. That adds ¥25 per unit while each STAND-09 drops by ¥12.50.</span></div></div>
 </section>
 <h2><span lang="zh-CN">运费换了分法，整批成本没变</span><span lang="en">Same batch total under both methods</span></h2><p class="fine"><span lang="zh-CN">货值分别为 1,000 元、1,500 元。保险 25 元按货值分，搬运 20 元按重量分。两份方案的整批到仓成本均为 3,045 元。分摊口径应依据实际业务约定，换口径不会省下运费。</span><span lang="en">Goods cost ¥1,000 and ¥1,500 respectively. Insurance of ¥25 follows value and handling of ¥20 follows weight. Both methods give a landed batch total of ¥3,045. Choose the basis agreed for the shipment. Changing it does not save freight.</span></p>
-<h2><span lang="zh-CN">需要处理自己的批次？</span><span lang="en">Working with your own shipments?</span></h2><p class="fine"><span lang="zh-CN">免费示例只展示两次预先算好的虚构结果，无需输入或上传数据。独立工具「头程运费分摊与到仓成本表」每次按一套费用规则读取同币种的两张 UTF-8 CSV，可交三张明细表、打印页和摘要。可更换规则后另行计算。需 Python 3.9 或以上，最多 1,000 行货品、100 行费用。仅作内部试算，不换汇、不入账。</span><span lang="en">This free example shows two precomputed scenarios with fictional data. No uploads or data entry. The separate Freight Allocation and Landed Unit Costs tool reads two UTF-8 CSVs in one currency and exports three tables, a print view and a summary. Run each scenario separately with Python 3.9+ and up to 1,000 product rows and 100 charges. Internal estimates only, without FX or accounting entries.</span></p>
-<aside class="sp-next"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/">← 工具目录 / Tools</a><a rel="noreferrer noopener" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/freight-allocation-practice-v1.0.0">26 秒实录和完整双批样例 / Full example</a></div></aside><div lang="zh-CN"><aside class="sp-next"><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">整票运费按方数还是重量分？</strong><span class="sp-copy">先看海运批次的两种分法，总成本都是 3,045 元。正式版按已确认规则读取货品和费用两表，按批次分摊并交回单价、明细和对平表。全例含空运共 3,346 元。只处理同币种，最多 1,000 行货品、100 行费用。</span><small>头程运费分摊与到仓成本表 · Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">支付宝 ¥29.90 ↗</a></div></div><small>请核对本地脚本与文件读写权限。原商品页列出运行要求和当前权益。</small></aside></div><div lang="en"><aside class="sp-next"><span class="sp-kicker">Optional paid tools · one-time purchase</span><div class="sp-row"><strong class="sp-head">Volume or weight for freight?</strong><span class="sp-copy">Both splits total 3,045 for the sea shipment. The two-shipment example totals 3,346. Use one currency, up to 1,000 item rows and 100 charge rows for allocations and unit costs.</span><small>Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">Alipay ¥29.90 ↗</a></div></div><small>A local runtime and file access are required. Confirm the terms on the listing.</small></aside></div><footer><span lang="zh-CN">原创合成案例 · 可保存离线查看 · 切换不联网，点击外链将访问相应网站 · 非客户订单</span><span lang="en">Original synthetic example · Save for offline viewing · Offline switching, external links open other sites · No customer orders</span></footer></main></div></body></html>
+<h2><span lang="zh-CN">需要处理自己的批次？</span><span lang="en">Working with your own shipments?</span></h2><p class="fine"><span lang="zh-CN">上方自填区只分一笔运费；海运案例另用两组预先算好的虚构结果。独立工具「头程运费分摊与到仓成本表」每次按一套费用规则读取同币种的两张 UTF-8 CSV，可交三张明细表、打印页和摘要。可更换规则后另行计算。需 Python 3.9 或以上，最多 1,000 行货品、100 行费用。仅作内部试算，不换汇、不入账。</span><span lang="en">The calculator splits one freight bill. The separate sea shipment example shows two precomputed fictional scenarios. The separate Freight Allocation and Landed Unit Costs tool reads two UTF-8 CSVs in one currency and exports three tables, a print view and a summary. Run each scenario separately with Python 3.9+ and up to 1,000 product rows and 100 charges. Internal estimates only, without FX or accounting entries.</span></p>
+<aside class="sp-next"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/">← 工具目录 / Tools</a><a rel="noreferrer noopener" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/freight-allocation-practice-v1.0.0">26 秒实录和完整双批样例 / Full example</a></div></aside><div lang="zh-CN"><aside class="sp-next"><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">整票运费按方数还是重量分？</strong><span class="sp-copy">先看海运批次的两种分法，总成本都是 3,045 元。正式版按已确认规则读取货品和费用两表，按批次分摊并交回单价、明细和对平表。全例含空运共 3,346 元。只处理同币种，最多 1,000 行货品、100 行费用。</span><small>头程运费分摊与到仓成本表 · Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">支付宝 ¥29.90 ↗</a></div></div><small>请核对本地脚本与文件读写权限。原商品页列出运行要求和当前权益。</small></aside></div><div lang="en"><aside class="sp-next"><span class="sp-kicker">Optional paid tools · one-time purchase</span><div class="sp-row"><strong class="sp-head">Volume or weight for freight?</strong><span class="sp-copy">Both splits total 3,045 for the sea shipment. The two-shipment example totals 3,346. Use one currency, up to 1,000 item rows and 100 charge rows for allocations and unit costs.</span><small>Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">Alipay ¥29.90 ↗</a></div></div><small>A local runtime and file access are required. Confirm the terms on the listing.</small></aside></div><footer><span lang="zh-CN">原创合成案例 · 可保存离线查看 · 切换不联网，点击外链将访问相应网站 · 非客户订单</span><span lang="en">Original synthetic example · Save for offline viewing · Offline switching, external links open other sites · No customer orders</span></footer><aside style="display:block;clear:both;grid-column:1/-1;margin:26px 0 12px;padding:18px 20px;background:#eff5ee;color:#183d32;border-left:4px solid #26614b;border-radius:4px;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left"><strong style="display:block;font-size:1.08em;margin-bottom:6px">从每票到每件 · Check the unit cost</strong><a href="https://github.com/dapetpet/skillpay-free-tools/releases/download/freight-allocation-practice-v1.0.0/freight-guide.html" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">下载图文教程与三份 Excel 样例 · Download illustrated guide</a>　<a href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/freight-allocation-practice-v1.0.0" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">视频演示与正式版两票结果 · Video &amp; two-batch example</a></aside></main></div><script>
+(() => {
+'use strict';
+const enc = new TextEncoder();
+const xml = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit=0; bit<8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function header(length, fields) {
+  const bytes = new Uint8Array(length);
+  const view = new DataView(bytes.buffer);
+  for (const [offset,width,value] of fields) {
+    if (width===4) view.setUint32(offset,value,true);
+    else view.setUint16(offset,value,true);
+  }
+  return bytes;
+}
+function officePackage(entries, mime) {
+  const files=[], directory=[];
+  let cursor=0, directoryBytes=0;
+  for (const [path,text] of Object.entries(entries)) {
+    const name=enc.encode(path), body=enc.encode(text), crc=crc32(body);
+    const local=header(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,crc],[18,4,body.length],[22,4,body.length],[26,2,name.length]]);
+    const central=header(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,crc],[20,4,body.length],[24,4,body.length],[28,2,name.length],[42,4,cursor]]);
+    files.push(local,name,body); directory.push(central,name);
+    directoryBytes += central.length+name.length; cursor += local.length+name.length+body.length;
+  }
+  const count=Object.keys(entries).length;
+  return new Blob([...files,...directory,header(22,[[0,4,0x06054b50],[8,2,count],[10,2,count],[12,4,directoryBytes],[16,4,cursor]])],{type:mime});
+}
+const relbase='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const pkgrel='http://schemas.openxmlformats.org/package/2006/relationships';
+function relationships(tuples) {
+  return '<Relationships xmlns="'+pkgrel+'">'+tuples.map(([id,type,path])=>'<Relationship Id="'+id+'" Type="'+relbase+type+'" Target="'+path+'"/>').join('')+'</Relationships>';
+}
+function types(overrides) {
+  return '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+overrides.map(([name,type])=>'<Override PartName="/'+name+'" ContentType="application/vnd.openxmlformats-officedocument.'+type+'+xml"/>').join('')+'</Types>';
+}
+// One bill in CNY. Money calculations use exact minor units.
+const id=x=>document.getElementById('fa-'+x);
+const holder=id('items'),fee=id('fee'),feedback=id('info'),output=id('output'),save=id('save');
+let basis='vol',current=null;
+const en=()=>document.getElementById('en').checked;
+const tr=(cn,eng)=>en()?eng:cn;
+const blank=()=>['','','',''];
+const demo=[['BOX-01','10','0.6','80'],['STAND-09','20','1.4','20']];
+function fail(condition,message,el){
+  if(!condition){const err=new Error(message);err.local=true;err.focus=el;throw err;}
+}
+function units(el,n,label){
+  const txt=el.value.trim();
+  const rule=n?new RegExp('^[0-9]{1,8}(?:\\.[0-9]{1,'+n+'})?$'):/^[0-9]{1,8}$/;
+  fail(rule.test(txt)&&BigInt(txt.replace('.',''))>0n,label,el);
+  const [whole,part='']=txt.split('.');
+  return BigInt(whole+part.padEnd(n,'0'));
+}
+function money(v,n=2){
+  const s=String(v).padStart(n+1,'0');
+  return s.slice(0,-n)+'.'+s.slice(-n);
+}
+function readItems(){
+  const names=new Set();
+  return Array.from(holder.children,(line,index)=>{
+    const [key,qty,vol,kg]=line.querySelectorAll('input');
+    const label=key.value.trim()||'ITEM-'+(index+1);
+    const unique=label.normalize('NFKC').toUpperCase();
+    const prefix=tr('第 '+(index+1)+' 行，','Row '+(index+1)+' · ');
+    fail(/^[\p{L}\p{N}][\p{L}\p{N} ._/-]{0,39}$/u.test(label)&&!/_x[0-9a-f]{4}_/i.test(label),prefix+tr('货号须以文字或数字开头，最长 40 字，另可用空格、点、横线、斜线、下划线。','Use up to 40 letters, numbers, spaces or . _ / - . Start with a letter or number.'),key);
+    fail(!names.has(unique),prefix+tr('货号重复，请用不同的行标识。','Use a unique row ID.'),key);
+    names.add(unique);
+    const count=units(qty,0,prefix+tr('件数需为 1–8 位正整数。','Use a positive quantity of 1–8 digits.'));
+    const size=units(basis==='vol'?vol:kg,6,prefix+(basis==='vol'?tr('请填整行总体积，','Enter total m³, '):tr('请填整行总重量，','Enter total kg, '))+tr('正数，最多 8 位整数和 6 位小数。','positive with up to 8 digits plus 6 decimals.'));
+    return {label,index,count,size};
+  });
+}
+function split(amount,rows){
+  const sum=rows.reduce((v,r)=>v+r.size,0n);
+  let left=amount;
+  for(const row of rows){
+    const exact=amount*row.size;
+    row.cents=exact/sum;row.remainder=exact%sum;row.extra=0n;
+    left-=row.cents;
+  }
+  const order=[...rows].sort((a,b)=>a.remainder===b.remainder?a.index-b.index:(a.remainder>b.remainder?-1:1));
+  for(let i=0;i<Number(left);i++){
+    order[i].cents+=1n;order[i].extra=1n;
+  }
+  for(const row of rows){
+    row.rate=(row.size*10000n+sum/2n)/sum;
+    row.average=(row.cents*100n+row.count/2n)/row.count;
+  }
+  const check=rows.reduce((v,r)=>v+r.cents,0n);
+  fail(check===amount,tr('对平失败，请检查数据。','Totals did not reconcile.'));
+  return {amount,rows,check,left,basis};
+}
+function reset(){
+  if(current)URL.revokeObjectURL(current);
+  current=null;
+  save.removeAttribute('href');
+  output.hidden=true;
+  id('lines').replaceChildren();
+  id('total').replaceChildren();
+  feedback.removeAttribute('data-error');
+  feedback.textContent='';
+  for(const x of document.querySelectorAll('#freight-split [aria-invalid]'))x.removeAttribute('aria-invalid');
+}
+function changed(){
+  const had=current!==null;
+  reset();
+  if(had)feedback.textContent=tr('输入已改变，请重新分摊。','Inputs changed. Calculate again.');
+}
+function mark(){
+  const all=Array.from(holder.children);
+  all.forEach((r,index)=>{
+    r.querySelector('legend').textContent=tr('第 '+(index+1)+' 行','Row '+(index+1));
+    r.querySelector('input').placeholder='ITEM-'+(index+1);
+    r.querySelector('button').disabled=all.length<=2;
+    r.querySelector('button').onclick=()=>{changed();r.remove();mark();};
+  });
+  id('add').disabled=all.length>=8;
+}
+function add(vals){
+  const line=id('row-template').content.firstElementChild.cloneNode(true);
+  line.querySelectorAll('input').forEach((el,i)=>el.value=vals[i]);
+  holder.append(line);mark();
+}
+function replace(amount,items){
+  reset();fee.value=amount;holder.replaceChildren();items.forEach(add);
+}
+function basisFor(b){
+  const rerun=current!==null;basis=b;
+  id('workspace').dataset.choice=basis;
+  for(const name of ['vol','kg'])id(name).setAttribute('aria-pressed',String(name===basis));
+  reset();
+  if(rerun)calculate();
+}
+function workbook(s){
+  const vol=s.basis==='vol';
+  const lines=[en()?['Item ID','Units',vol?'Total m³':'Total kg','Freight CNY','Avg CNY per unit','Remainder cent included','Shipment freight CNY']:
+    ['货号','件数',vol?'整行体积 m³':'整行重量 kg','行运费 CNY','件均运费 CNY','已计入的补分数','整票运费 CNY']];
+  for(const r of s.rows)lines.push([r.label,r.count,{raw:money(r.size,6)},{raw:money(r.cents)},{raw:money(r.average,4)},r.extra,r.index===0?{raw:money(s.amount)}:null]);
+  lines.push([tr('合计','Total'),s.rows.reduce((v,r)=>v+r.count,0n),{raw:money(s.rows.reduce((v,r)=>v+r.size,0n),6)},{raw:money(s.check)},null,s.left,null]);
+  const data=lines.map((line,i)=>'<row r="'+(i+1)+'">'+line.map((v,j)=>{
+    if(v===null)return '';
+    const c='<c r="'+String.fromCharCode(65+j)+(i+1)+'"';
+    if(typeof v==='string')return c+' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
+    return c+' t="n"><v>'+(typeof v==='object'?v.raw:v)+'</v></c>';
+  }).join('')+'</row>').join('');
+  const widths=[32,13,22,22,24,31,26].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('');
+  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  return officePackage({
+    '[Content_Types].xml':types([['xl/workbook.xml','spreadsheetml.sheet.main'],['xl/worksheets/sheet1.xml','spreadsheetml.worksheet']]),
+    '_rels/.rels':relationships([['rId1','officeDocument','xl/workbook.xml']]),
+    'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+relbase.slice(0,-1)+'"><sheets><sheet name="Freight" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':relationships([['rId1','worksheet','worksheets/sheet1.xml']]),
+    'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><cols>'+widths+'</cols><sheetData>'+data+'</sheetData></worksheet>'
+  },'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function calculate(){
+  reset();
+  try{
+    const amount=units(fee,2,tr('请填写大于 0 的运费，最多 8 位整数和 2 位小数。','Enter positive freight, up to 8 digits plus 2 decimals.'));
+    const s=split(amount,readItems());
+    id('total').textContent=tr('分摊合计 ','Allocated ')+'¥'+money(s.check)+' · '+tr('差额 ','Difference ')+'¥'+money(s.amount-s.check);
+    for(const r of s.rows){
+      const item=id('result-template').content.firstElementChild.cloneNode(true);
+      item.querySelector('strong').textContent=r.label;
+      item.querySelector('.fa-rate').textContent=String(r.count)+' '+tr('件','units')+' · '+money(r.rate)+'%';
+      item.querySelector('.fa-share').textContent='¥'+money(r.cents);
+      item.querySelector('.fa-each').textContent='¥'+money(r.average,4);
+      item.querySelector('small').hidden=!r.extra;
+      id('lines').append(item);
+    }
+    current=URL.createObjectURL(workbook(s));
+    save.href=current;save.download='freight-'+(basis==='vol'?'volume':'weight')+'.xlsx';
+    output.hidden=false;
+  }catch(e){
+    reset();feedback.dataset.error='true';
+    feedback.textContent=e.local?e.message:tr('无法生成结果，请用新版 Chrome 或 Edge 重试。','Unable to export. Please try a recent Chrome or Edge.');
+    if(e.local&&e.focus){e.focus.setAttribute('aria-invalid','true');e.focus.focus();}
+  }
+}
+holder.addEventListener('input',changed);fee.addEventListener('input',changed);
+id('vol').onclick=()=>basisFor('vol');
+id('kg').onclick=()=>basisFor('kg');
+id('add').onclick=()=>{if(holder.children.length<8){changed();add(blank());holder.lastElementChild.querySelector('input').focus();}};
+id('clear').onclick=()=>{replace('',[blank(),blank()]);fee.focus();};
+id('run').onclick=calculate;
+id('example').onclick=()=>{
+  if(fee.value||Array.from(holder.querySelectorAll('input')).some(e=>e.value)){
+    if(!window.confirm(tr('用示例替换所有当前输入？','Replace all current input with the example?')))return;
+  }
+  replace('500.00',demo);calculate();
+};
+for(const name of ['cn','en'])document.getElementById(name).addEventListener('change',()=>{mark();if(current)calculate();else reset();});
+replace('',[blank(),blank()]);
+
+})();
+</script></body></html>

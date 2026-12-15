@@ -1,3 +1,7 @@
+# 在本机处理自有文件 · Local file tools
+
+[Excel 合并](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) 支持 2–4 个字段一致的单表文件。[图片压缩](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html#local) 每次处理一张静态 JPG 或 PNG。文件留在浏览器。下列整包实操使用合成案例。
+
 # Excel 合并、图片压缩和会议纪要 · 合成实操
 
 整包解压后，用 Chrome 或 Edge 双击打开 index.html。可更换领用表范围、图片宽度和纪要内容，生成真正的 XLSX、JPEG、DOCX。页面仅在本机读取案例。打开表格或文字文档可用兼容 Office 的阅读器。
@@ -14,9 +18,9 @@ full-results 下的九个文件，来自三款已登记商品 1.0.0 在本机处
 
 ## 对应商品
 
-- Excel 合并。WorkBuddy 原号 os_6277ddec308d75be。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=x9GJu8LH5iAQciHLExE97x&sig=fBd3ALKt4zRNRKUV)
-- 图片压缩。WorkBuddy 原号 os_7718d321f37878f0。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215824945&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=yGNV6TfnqF62u3KlSHIZrX&sig=XjPAxZTVZVC1dMEf)
-- 会议纪要。WorkBuddy 原号 os_13ac4eb3c5fc18b5。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215814811&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=sefsxtY7EfHoA2cwdHPA1C&sig=OYfP11DqjnX-wnW-)
+- Excel 合并。WorkBuddy 原号 os_6277ddec308d75be。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=FA8ttqvwUctGH5vcjSeEyE&sig=dI1ubmNbUCGrlxtH)
+- 图片压缩。WorkBuddy 原号 os_7718d321f37878f0。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215824945&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=fWqW9OKpWMsRxVLSSaswGb&sig=cHNVtcMY-CHk5WVm)
+- 会议纪要。WorkBuddy 原号 os_13ac4eb3c5fc18b5。[支付宝原商品](https://skillpay.alipay.com/shelf/product?productId=P0806000215814811&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=aQSlyqDpYnJpdmnosqAgMp&sig=K38swBf02SyTke5F)
 
 网页演练无需登录、模型 API、服务器或本地 Python。正式商品需相应宿主与本地运行条件，平台账户、模型用量及买家权益以各原号的实际条款为准。图片练习限单张合成 PNG，不涉及视频。会议练习从文字开始，不支持录音转写。商品当前售价及买家权益见各平台原号详情。inputs 内数据为合成案例。公开包采用 SkillPay Free Tools Public Use License 1.0 的免费自用与机构内部业务使用条款，适用于本案例页、合成材料及输出。可在个人或业务中使用生成结果，复制时保留许可。转售和额外分发需另获许可。见随附 LICENSE.txt。
 

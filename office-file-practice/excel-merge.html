@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html"><meta name="description" content="用合成样例免费练习，无需上传文件。两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。"><title>Excel 合并后，怎样知道每一行来自哪张表？｜免费文件练习</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html"><meta name="description" content="免费合并 2–4 个同表头 Excel 文件，列序可不同。浏览器本地处理并下载带来源文件、工作表、行号的 XLSX。含模板，无需上传。Merge Excel files offline with source rows."><meta name="referrer" content="no-referrer"><title>Excel 合并多个表格到一张总表，免费保留来源行｜Merge XLSX locally</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f4f6f0;color:#152b23;font:16px/1.6 system-ui,sans-serif}main{max-width:910px;margin:auto;padding:36px 18px 64px}h1{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.15;margin:.5em 0}h2{margin:0 0 8px;font-size:1.45rem}section{border-top:2px solid #315c45;background:#fff;margin:20px 0;padding:20px}p{margin:6px 0 16px}label{display:inline-block}button,select{font:inherit;border-radius:5px;padding:8px 12px}button{border:1px solid #234933;background:#234933;color:white;cursor:pointer}select{border:1px solid #89998d;background:white;color:#152b23}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e07e12}a{color:#174d37}img{max-width:120px;display:block;margin-bottom:12px}output{display:block;min-height:1.6em;margin:8px 0}small{color:#365146}footer{font-size:.9rem} @media(max-width:550px){button{display:block;margin-top:12px}}
 .sp-next{font:normal 15px/1.65 system-ui,sans-serif;display:block;clear:both;text-align:left;grid-column:1/-1;box-sizing:border-box;max-width:100%;margin:28px auto 12px;padding:21px 0 8px;border-top:1px solid #85989980;overflow-wrap:anywhere}
 .sp-next .sp-row{padding:6px 0 12px;max-width:78ch}.sp-next .sp-kicker{font-size:13px;letter-spacing:.04em;font-weight:650}
@@ -8,12 +8,51 @@
 .sp-next .sp-links a,.sp-next a{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:620;min-width:0;padding:6px 0;background:transparent;line-height:1.55}
 .sp-next .sp-links a:hover,.sp-next a:hover{color:#087e79}.sp-next a:focus-visible{outline:3px solid #128984;outline-offset:2px}
 @media print{.sp-next{display:none!important}}
+
+[hidden]{display:none!important}
+.lite{border:1px solid #becfc3;border-top:4px solid #23583f;border-radius:7px;box-shadow:0 6px 17px #315c4509;overflow-wrap:anywhere}
+.lite h2{font-size:1.24rem;margin:0 0 .35em}.lite .mode{font-size:.9rem;color:#345b47;font-weight:620;letter-spacing:.025em}
+.lite .controls,.lite .buttons,.lite .choices,.lite .templates{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.lite input[type=file]{font:inherit;font-size:.95rem;width:100%;min-width:0;max-width:100%;display:block;background:#f4f7f3;padding:.75rem;border-radius:5px;border:1px dashed #88a592;color:#264631}
+.lite input::file-selector-button{border:1px solid #819e8a;padding:.42em .68em;color:#163f2c;background:white;border-radius:4px;cursor:pointer;margin-right:.5rem}
+.lite input:focus-visible,.lite summary:focus-visible{outline:3px solid #ca6d00;outline-offset:2px}
+.lite .quiet,.lite .templates button{color:#174d37;background:white;border:1px solid #a9b9ac}
+.lite button{margin:0;line-height:1.4}.lite button:disabled{opacity:.65;cursor:progress}
+.lite button:not(:disabled):hover{background:#12392b;color:white}.lite .templates{font-size:.9rem}
+.lite output{margin:0;min-height:0}.lite output:not(:empty){background:#ecf4ea;padding:12px;border-left:3px solid #4b735a;font-weight:600;margin-top:12px}
+.lite output[data-error]{color:#792813;background:#fff2e9;border-color:#943c20}
+.lite ul:empty{display:none}.lite ul{padding-left:22px;font-size:.92rem}
+.lite .save{display:inline-block;background:#ffda86;padding:10px 15px;font-weight:650;line-height:1.35;color:#233325;border-radius:5px;margin:12px 0 4px}
+.lite small,.lite details{font-size:.93rem;display:block;line-height:1.6;color:#354f42}.lite summary{font-weight:600;cursor:pointer;color:#194833}
+.lite details{border-top:1px solid #dce5dc;margin-top:15px;padding-top:11px}
+.lite .choices label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.94rem}
+.lite .choices select{max-width:100%}.lite .choices input{max-width:100%;accent-color:#295c41}
+.lite img{max-width:100%;max-height:220px;object-fit:contain;background:repeating-conic-gradient(#f2f2ed 0% 25%,#fff 0% 50%) 0/20px 20px;margin-top:12px;border:1px solid #dce5dc}
+@media (max-width:480px){.lite{padding:15px}.lite .buttons{gap:10px}.lite input[type=file]{padding:10px 6px}.lite .templates{gap:8px}.lite .templates button{padding:8px}.lite button,.lite .save{font-size:15px}main{padding-top:20px}}
 </style>
-<main><nav aria-label="演练目录"><a href="excel-merge.html">Excel 合并</a> · <a href="image-compress.html">图片压缩</a> · <a href="minutes-to-word.html">会议纪要转 Word</a></nav><header><h1>Excel 合并｜两份表合成带来源的总表</h1><p>用合成样本直接演练，页面在本机生成文件。</p></header>
-<section><h2>Excel 合并到一张总表</h2><p>晨班和晚班领用表使用不同的表头。选择演练范围，按示例映射生成带来源的明细表，保留文本单号与隐藏行。</p><label>合并范围 <select id="scope"><option value="all">两份领用表</option><option value="north">只看晨班</option><option value="west">只看晚班</option></select></label> <button id="excel">生成 Excel 总表</button><output id="row-info"></output><a href="full-results/excel/merged.xlsx">完整结果 XLSX</a> · <a href="full-results/excel/audit.json">列映射及行数记录</a></section>
+<main><noscript>需启用 JavaScript 才能本机处理文件。 / Enable JavaScript for local processing.</noscript><nav aria-label="演练目录"><a href="excel-merge.html">Excel 合并</a> · <a href="image-compress.html">图片压缩</a> · <a href="minutes-to-word.html">会议纪要转 Word</a></nav><header><h1>Excel 合并多个表格，保留每行来源</h1><p>两家门店的报表，列序不同也能拼成一张。<br><small lang="en">Merge Excel files in your browser. No upload.</small></p></header>
+<section class="lite" id="local" aria-labelledby="local-head">
+<div class="mode">免费轻量版 · 本机处理 · Free</div>
+<h2 id="local-head">选择自己的 Excel 文件</h2>
+<p>一次选 2–4 份单工作表 .xlsx，每份最多 2 MiB，合计最多 1000 条数据、20 列。第一行从 A1 起，列名须完全一致且不能重复，列序可不同。</p>
+<label for="lite-files">选取表格 / Select workbooks</label>
+<input id="lite-files" type="file" multiple accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<div class="buttons"><button id="lite-run">合并表格 · Merge</button><button id="lite-clear" class="quiet">清空 · Clear</button></div>
+<output id="lite-info" aria-live="polite"></output><ul id="lite-summary"></ul>
+<a class="save" id="lite-download" hidden download="merged-local.xlsx">下载总表 · Download XLSX</a>
+<small>只合并单元格值，保留重复行，忽略全空行。<strong>隐藏及筛掉的数据也会显示。</strong>分享前请核对文件名、工作表名和全部行。只在本机处理，原件不变。</small>
+<div class="templates"><span>试用模板 / Samples</span><button id="template-a">南店 store-a.xlsx</button><button id="template-b">北店 store-b.xlsx</button></div>
+<small>下载两份模板，再一起选中。预期 5 行、36 件，订单号 0017–0021。导出的“来源行”指原表行号。</small>
+<details><summary>表格准备与限制 / Instructions in English</summary>
+<p>使用新版 Chrome 或 Edge。每份文件只含一个可见工作表。表头不要留空、加首尾空格或使用“来源文件”“来源工作表”“来源行”。输出沿用第一份的列序。公式先粘贴为值；日期、百分数和带前导零的编号请先转成所需文本。</p>
+<p>仅适合普通明细清单，排版、批注、链接、图表和图片不随表复制。请使用不含密码、宏、合并单元格及外部引用的普通工作簿。过长文本或结构复杂的文件请先拆分。遇到错误不会输出部分结果。</p>
+<p lang="en">In recent Chrome or Edge, choose 2–4 single-sheet XLSX files together, up to 2 MiB each, 1,000 total data rows and 20 columns. Start at A1 with the same unique text headers in every file. Order may vary. No formulas, merged cells or custom number formats. Store dates and codes as text.</p>
+<p lang="en">Click Merge, review the counts and download the new workbook. Only non-empty rows of cell values are copied. Duplicates and hidden rows are visible. The final columns identify the source file, sheet and row. Check these before sharing. Download both sample workbooks for a five-row example. The separate practice below uses fixed mappings. The optional paid script supports confirmed column mapping for different headers.</p></details>
+</section>
+<section id="practice"><h2>练习案例：不同表头的领用表</h2><p>晨班和晚班领用表使用不同的表头。选择演练范围，按示例映射生成带来源的明细表，保留文本单号与隐藏行。</p><label>合并范围 <select id="scope"><option value="all">两份领用表</option><option value="north">只看晨班</option><option value="west">只看晚班</option></select></label> <button id="excel">生成 Excel 总表</button><output id="row-info"></output><a href="full-results/excel/merged.xlsx">完整结果 XLSX</a> · <a href="full-results/excel/audit.json">列映射及行数记录</a></section>
 
 
-<p><a href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/office-file-practice-v1.0.0.zip">下载完整离线案例</a></p><aside class="sp-next"><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">Excel 合并后，怎样知道每一行来自哪张表？</strong><span class="sp-copy">两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。</span><small>Excel合并多表并保留来源 · Python 3.11+</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&amp;merchantCode=office-trade-tools">支付宝 ¥9.90 ↗</a><a rel="noreferrer noopener" href="https://www.workbuddy.cn/share/asset?shareCode=x9GJu8LH5iAQciHLExE97x&amp;sig=fBd3ALKt4zRNRKUV">WorkBuddy ¥9 ↗</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside><footer><a href="index.html">返回办公练习目录</a> · 本页只使用内置合成演练材料。<a href="README.md">完整文件说明和使用许可</a></footer></main><script>const INPUTS=[{"key": "north", "file": "晨班领用.xlsx", "sheet": "晨班明细", "mapping": {"领用号": "编号", "物料": "物料名称", "件数": "数量", "说明": "用途"}, "rows": [[2, {"编号": "0017", "物料名称": "蓝色标签", "数量": 12, "用途": "演练"}], [3, {"编号": "0018", "物料名称": "绿色卡纸", "数量": 5, "用途": "待登记"}]]}, {"key": "west", "file": "晚班领用.xlsx", "sheet": "晚班明细", "mapping": {"领用号": "领料号", "物料": "品名", "件数": "领用件数", "说明": "用途说明"}, "rows": [[3, {"领料号": "0019", "品名": "绿色卡纸", "领用件数": 9, "用途说明": "样张"}], [4, {"领料号": "0020", "品名": "灰色贴纸", "领用件数": 4, "用途说明": "存档"}], [5, {"领料号": "0021", "品名": "蓝色标签", "领用件数": 6, "用途说明": null}]]}];
+<p><a href="https://dapetpet.github.io/skillpay-free-tools/office-file-practice/office-file-practice-v1.0.0.zip">下载完整离线案例</a></p><aside class="sp-next"><span class="sp-kicker">可选买断工具 · Optional paid script</span><div class="sp-row"><strong class="sp-head">表头不同，需要确认列映射？</strong><span class="sp-copy">免费轻量版合并同表头的单表文件。下方商品支持确认列映射后再合并，交付总表和来源记录。上方的晨晚班练习只演示预设映射。</span><small>Excel合并多表并保留来源 · Python 3.11+</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&amp;merchantCode=office-trade-tools">支付宝 ¥9.90 ↗</a><a rel="noreferrer noopener" href="https://www.workbuddy.cn/share/asset?shareCode=makbWu05W9Th9LzV8NG1G6&amp;sig=gIB30y77iRAT8lyJ">WorkBuddy ¥9 ↗</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside><footer><a href="index.html">返回办公练习目录</a> · 本机处理自有文件，练习另用合成材料。<a href="README.md">完整文件说明和使用许可</a></footer><aside style="display:block;clear:both;grid-column:1/-1;margin:26px 0 12px;padding:18px 20px;background:#eff5ee;color:#183d32;border-left:4px solid #26614b;border-radius:4px;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left"><strong style="display:block;font-size:1.08em;margin-bottom:6px">合并后怎么知道有没有少行？ · Check the merge</strong>南店 2 行，北店 3 行。合并后应有 5 行、36 件，单号 0017 的两个前导零要保留。用来源文件、工作表和行号回查。<br>2 + 3 rows, 36 units. Trace each row to the original sheet.<br><a href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">看 25 秒演示和完整结果 · Video &amp; files</a>　<a href="https://github.com/dapetpet/skillpay-free-tools/releases/download/excel-merge-practice-2026-12/excel-merge-guide.html" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">下载离线图解 · Guide</a></aside></main><script>const INPUTS=[{"key": "north", "file": "晨班领用.xlsx", "sheet": "晨班明细", "mapping": {"领用号": "编号", "物料": "物料名称", "件数": "数量", "说明": "用途"}, "rows": [[2, {"编号": "0017", "物料名称": "蓝色标签", "数量": 12, "用途": "演练"}], [3, {"编号": "0018", "物料名称": "绿色卡纸", "数量": 5, "用途": "待登记"}]]}, {"key": "west", "file": "晚班领用.xlsx", "sheet": "晚班明细", "mapping": {"领用号": "领料号", "物料": "品名", "件数": "领用件数", "说明": "用途说明"}, "rows": [[3, {"领料号": "0019", "品名": "绿色卡纸", "领用件数": 9, "用途说明": "样张"}], [4, {"领料号": "0020", "品名": "灰色贴纸", "领用件数": 4, "用途说明": "存档"}], [5, {"领料号": "0021", "品名": "蓝色标签", "领用件数": 6, "用途说明": null}]]}];
 const COLUMNS=["领用号", "物料", "件数", "说明"];
 const MEETING={"title": "展板样张交接演练", "meeting_date": "2026-12-09", "audience": "展务演练小组", "snapshot": "0f5dfc7d60b51af92450fcbdd11e86be0bcb44e0d39b84c2dc348f07a5a823b9", "decisions": [{"id": "D1", "ref": "N1", "text": "本轮只制作竖版导览展板，横版另行排期。"}], "actions": [{"id": "A1", "ref": "N2", "text": "排版岗在 2026-12-11 前导出两款竖版样张。", "owner": "排版岗", "due": "2026-12-11", "followup": "待执行"}, {"id": "A2", "ref": "N3", "text": "器材岗整理三脚架清单，截止日期待确认。", "owner": "器材岗", "due": null, "followup": "待定日期"}], "questions": [{"id": "Q1", "ref": "N4", "text": "展架底座采用灰色还是白色，需现场看样确认。"}], "human_approval": "UNKNOWN"};
 const byId = id => document.getElementById(id);
@@ -112,4 +151,249 @@ function makeMinutes() {
 }
 if(byId('scope')){byId('scope').onchange=excelInfo;byId('excel').onclick=makeExcel;excelInfo();} if(byId('jpeg'))byId('jpeg').onclick=makeJpeg;if(byId('minutes'))byId('minutes').onclick=makeMinutes;
 
-if(byId('tracker'))byId('tracker').onclick=()=>{const rows=[['行动','负责岗位','截止日','出处'],...MEETING.actions.map(a=>[a.text,a.owner,a.due||'待确认',a.ref])];const txt=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff',txt,'\r\n'],{type:'text/csv;charset=utf-8'}),'sample-actions.csv');};</script></html>
+if(byId('tracker'))byId('tracker').onclick=()=>{const rows=[['行动','负责岗位','截止日','出处'],...MEETING.actions.map(a=>[a.text,a.owner,a.due||'待确认',a.ref])];const txt=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff',txt,'\r\n'],{type:'text/csv;charset=utf-8'}),'sample-actions.csv');};</script><script>
+// Pure local spreadsheet reader and writer. The existing practice provides XML and ZIP writers.
+(() => {
+'use strict';
+const $ = byId;
+const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const trace = ['来源文件','来源工作表','来源行'];
+const headers = ['门店','订单号','件数','备注'];
+const examples = [
+  [headers,['南店','0017',12,'蓝色标签'],['南店','0018',5,'待登记']],
+  [['件数','订单号','门店','备注'],[9,'0019','北店','样张'],[4,'0020','北店','存档'],[6,'0021','北店','']]
+];
+function book(rows,title) {
+  const cells=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{
+    if (v==null) return '';
+    const c='<c r="'+String.fromCharCode(65+j)+(i+1)+'"';
+    if(typeof v==='number') return c+'><v>'+v+'</v></c>';
+    if(typeof v==='object') return c+' t="'+v.kind+'"><v>'+v.raw+'</v></c>';
+    return c+' t="inlineStr"><is><t xml:space="preserve">'+xml(v).replaceAll('\r','&#13;')+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  const width=rows[0].map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(i===rows[0].length-3?28:19)+'" customWidth="1"/>').join('');
+  return officePackage({
+    '[Content_Types].xml':types([['xl/workbook.xml','spreadsheetml.sheet.main'],['xl/worksheets/sheet1.xml','spreadsheetml.worksheet']]),
+    '_rels/.rels':relationships([['rId1','officeDocument','xl/workbook.xml']]),
+    'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+relbase.slice(0,-1)+'"><sheets><sheet name="'+title+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':relationships([['rId1','worksheet','worksheets/sheet1.xml']]),
+    'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+width+'</cols><sheetData>'+cells+'</sheetData></worksheet>'
+  },mime);
+}
+$('template-a').onclick=()=>download(book(examples[0],'领用'),'store-a.xlsx');
+$('template-b').onclick=()=>download(book(examples[1],'领用'),'store-b.xlsx');
+
+const format='文件不完整或格式不支持，请用 Excel 另存普通 .xlsx。 / Invalid or unsupported workbook.';
+const sizeError='表太大或结构过于复杂，请拆分后重试。 / Workbook too large or complex.';
+const plain='请将复杂内容粘贴为普通值。日期、百分数、格式化单号请转为要保留的文本。 / Use plain values, store dates and formatted numbers as text.';
+const guard=(test,message=format)=>{if(!test) throw new Error(message);};
+const decode=data=>new TextDecoder('utf-8',{fatal:true}).decode(data);
+function plainText(s) {
+  guard(s.length<=32767 && !/_x[0-9a-f]{4}_|[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/i.test(s),'文本过长或包含不支持的转义序列。 / Long or escaped text.');
+  return s;
+}
+// Read only the required OOXML members. Cap both actual expanded bytes and declared sizes.
+async function archive(file) {
+  guard(/\.xlsx$/i.test(file.name)&&file.size<=2097152&&file.size>=22,'仅支持每份不超过 2 MiB 的 .xlsx。 / Each .xlsx must be at most 2 MiB.');
+  const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);
+  const u16=p=>view.getUint16(p,true), u32=p=>view.getUint32(p,true);
+  const e=bytes.length-22;
+  guard(u32(e)===0x06054b50 && !u16(e+20) && !u32(e+4) && u16(e+8)===u16(e+10));
+  const count=u16(e+10), dir=u32(e+16), entries=new Map();
+  guard(count>0&&count<=128&&dir+u32(e+12)===e,sizeError);
+  let cursor=dir, expanded=0;
+  for(let k=0;k<count;k++) {
+    const p=cursor;
+    guard(p+46<=e && u32(p)===0x02014b50);
+    const method=u16(p+10), packed=u32(p+20), size=u32(p+24), length=u16(p+28), loc=u32(p+42);
+    cursor+=46+length+u16(p+30)+u16(p+32);
+    guard(cursor<=e && !u16(p+34) && !(u16(p+8)&1) && [0,8].includes(method));
+    const name=decode(bytes.subarray(p+46,p+46+length));
+    guard(!entries.has(name)&&!/(^\/|\\|(?:^|\/)\.\.(?:\/|$))/.test(name));
+    guard(loc+30<=dir && u32(loc)===0x04034b50 && !(u16(loc+6)&1) && u16(loc+8)===method);
+    const start=loc+30+u16(loc+26)+u16(loc+28);
+    guard(start+packed<=dir && decode(bytes.subarray(loc+30,loc+30+u16(loc+26)))===name);
+    expanded+=size;
+    guard(expanded<=16*1024*1024 && size<=6*1024*1024,sizeError);
+    guard(!/vbaProject|(?:^|\/)(?:externalLinks|embeddings|activeX)\//i.test(name),'不处理宏、外链工作簿或嵌入对象。 / Macros, linked workbooks and embedded objects are not supported.');
+    entries.set(name,{method,packed,size,start,crc:u32(p+16)});
+  }
+  guard(cursor===e);
+  const cache=new Map();
+  return async (path,required=true)=>{
+    if(cache.has(path)) return cache.get(path);
+    const record=entries.get(path);
+    if(!record&&!required)return null;
+    guard(record);
+    const {method,packed,size,start,crc}=record;
+    const input=bytes.subarray(start,start+packed);
+    let data=input;
+    if(method===8) {
+      guard(typeof DecompressionStream==='function','请换用新版 Chrome 或 Edge。 / Use a recent Chrome or Edge.');
+      const reader=new Blob([input]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      data=new Uint8Array(size);
+      let used=0;
+      for(;;) {
+        const {done,value}=await reader.read();
+        if(done)break;
+        if(used+value.length>size){await reader.cancel();guard(false,sizeError);}
+        data.set(value,used); used+=value.length;
+      }
+      guard(used===size);
+    }
+    guard(data.length===size&&crc32(data)===crc);
+    const src=decode(data);
+    guard(!/<!(?:DOCTYPE|ENTITY)|<\?xml-stylesheet/i.test(src));
+    guard(src.split('<',150001).length<=150000,sizeError);
+    const doc=new DOMParser().parseFromString(src,'application/xml');
+    guard(!doc.querySelector('parsererror'));
+    const el=doc.documentElement;
+    guard(el.namespaceURI===(path.endsWith('.rels')?pkgrel:ns));
+    cache.set(path,el);
+    return el;
+  };
+}
+const kids=(el,tag)=>Array.from(el.children).filter(c=>c.namespaceURI===ns&&c.localName===tag);
+const one=(el,name)=>{const matches=kids(el,name);guard(matches.length===1);return matches[0];};
+const integer=(s)=>{guard(/^(?:0|[1-9]\d*)$/.test(s||'')&&Number.isSafeInteger(Number(s)));return Number(s);};
+function rich(el){
+  const parts=Array.from(el.children).map(c=>{
+    guard(c.namespaceURI===ns,plain);
+    if(c.localName==='t')return c.textContent;
+    guard(c.localName==='r',plain);
+    return one(c,'t').textContent;
+  });
+  return plainText(parts.join(''));
+}
+function value(c,strings,formats,rowNo) {
+  const t=c.getAttribute('t')||'n';
+  guard(!kids(c,'f').length,'第 '+rowNo+' 行包含公式，请先粘贴为值。 / Formula in row '+rowNo+'.');
+  if(t==='inlineStr') {
+    if(!c.children.length){guard(!c.textContent.trim());return null;}
+    return rich(one(c,'is'));
+  }
+  guard(['s','b','n'].includes(t),plain);
+  const vals=kids(c,'v');
+  guard(vals.length<=1);
+  const s=vals[0]?.textContent;
+  if(s==null||s===''){guard(t==='n');return null;}
+  if(t==='s') {
+    const index=integer(s);
+    guard(index<strings.length);
+    return strings[index];
+  }
+  if(t==='b'){guard(s==='0'||s==='1');return {kind:'b',raw:s};}
+  const style=integer(c.getAttribute('s')||'0');
+  guard(t==='n' && formats[style]===0,plain);
+  guard(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(s)&&Number.isFinite(Number(s))&&s.length<64,plain);
+  guard(Math.abs(Number(s))<1e15,'长编号需按文本保存。 / Store long identifiers as text.');
+  return {kind:'n',raw:s};
+}
+async function read(file,budget) {
+  plainText(file.name);
+  const load=await archive(file), wb=await load('xl/workbook.xml'), rel=await load('xl/_rels/workbook.xml.rels');
+  const tabs=kids(one(wb,'sheets'),'sheet');
+  guard(tabs.length===1 && (tabs[0].getAttribute('state')||'visible')==='visible','请先将目标工作表单独另存为一份可见单表。 / Save each visible sheet in its own workbook.');
+  const tabName=plainText(tabs[0].getAttribute('name')||'');
+  guard(tabName);
+  const rid=tabs[0].getAttributeNS(relbase.slice(0,-1),'id');
+  const links=Array.from(rel.children).filter(x=>x.getAttribute('Id')===rid);
+  guard(rid && links.length===1 && links[0].getAttribute('Type')===relbase+'worksheet' && !links[0].hasAttribute('TargetMode'));
+  const target=links[0].getAttribute('Target')||'';
+  guard(/^\/?xl\/worksheets\/[^/]+\.xml$/.test(target)||/^worksheets\/[^/]+\.xml$/.test(target));
+  const sheet=await load(target.startsWith('/')?target.slice(1):target.startsWith('xl/')?target:'xl/'+target);
+  guard(!sheet.getElementsByTagNameNS(ns,'mergeCells').length,'含合并单元格，请拆分并填全后再试。 / Unmerge and fill cells first.');
+  const styles=await load('xl/styles.xml',false);
+  const formats=styles?kids(one(styles,'cellXfs'),'xf').map(x=>integer(x.getAttribute('numFmtId')||'0')):[0];
+  const shared=await load('xl/sharedStrings.xml',false);
+  const strings=shared?kids(shared,'si').map(rich):[];
+  const grid=one(sheet,'sheetData');
+  const rows=kids(grid,'row');
+  guard(rows.length===grid.children.length && !grid.getElementsByTagNameNS('*','AlternateContent').length,plain);
+  guard(rows.length<=5000,sizeError);
+  const data=[];
+  let previous=0,cols=null,hidden=0;
+  for (const row of rows){
+    const n=integer(row.getAttribute('r'));
+    guard(n>previous && n<=1048576);
+    previous=n;
+    let last=-1;
+    const line=[];
+    const cells=kids(row,'c');
+    guard(cells.length===row.children.length,plain);
+    for(const c of cells){
+      guard(Array.from(c.children).every(item=>item.namespaceURI===ns && ['v','is','f'].includes(item.localName)),plain);
+      guard(!kids(c,'is').length || (c.getAttribute('t')==='inlineStr'&&!kids(c,'v').length),plain);
+      const ref=/^([A-Z]{1,3})([1-9]\d*)$/.exec(c.getAttribute('r')||'');
+      guard(ref && +ref[2]===n);
+      const j=ref[1].split('').reduce((v,char)=>26*v+char.charCodeAt(0)-64,0)-1;
+      guard(j>last);last=j;
+      const val=value(c,strings,formats,n);
+      if(val===null||val==='')continue;
+      guard(j<20,'数据限 A–T 列。 / Use columns A–T only.');
+      if(typeof val==='string') {budget.text+=val.length;guard(budget.text<=1000000,sizeError);}
+      line[j]=val;
+    }
+    if(!line.length)continue;
+    if(!cols){
+      const reserved=trace.map(s=>s.normalize('NFKC').toLowerCase());
+      cols=Array.from(line);
+      const valid=cols.every(v=>typeof v==='string'&&!!v.trim()&&v.trim()===v);
+      const keys=valid?cols.map(s=>s.normalize('NFKC').toLowerCase()):[];
+      guard(n===1&&valid&&new Set(keys).size===cols.length&&!keys.some(k=>reserved.includes(k)),'首行从 A 列开始，每列用唯一的文本表头，不留空、不带首尾空格，避开来源文件、来源工作表、来源行。 / Use unique text headers from A1, no gaps or reserved names.');
+      continue;
+    }
+    guard(line.length<=cols.length,'第 '+n+' 行超出表头。 / Values outside headers in row '+n+'.');
+    guard(++budget.lines<=1000,'合计最多 1000 行数据。 / Up to 1,000 data rows in total.');
+    if(['1','true'].includes(row.getAttribute('hidden')))hidden++;
+    data.push({n,line});
+  }
+  guard(cols&&data.length,'没有可合并的数据行。 / No data rows.');
+  return {name:file.name,tabName,cols,hidden,data};
+}
+let current=null;
+function reset(){
+  const a=$('lite-download');
+  if(current)URL.revokeObjectURL(current);
+  current=null; a.removeAttribute('href'); a.hidden=true;
+  $('lite-summary').replaceChildren();
+  $('lite-info').removeAttribute('data-error');
+}
+const files=$('lite-files'), go=$('lite-run'), msg=$('lite-info');
+files.onchange=()=>{reset();msg.textContent=files.files.length+' 个文件已选 / files selected';};
+$('lite-clear').onclick=()=>{reset();files.value='';msg.textContent='已清空 / Cleared';};
+go.onclick=async()=>{
+  reset();
+  msg.textContent='正在本机合并… / Merging locally…';
+  go.disabled=files.disabled=$('lite-clear').disabled=true;
+  let pos=0;
+  try {
+    const picks=Array.from(files.files);
+    guard(picks.length>=2&&picks.length<=4,'请一次选 2–4 份 .xlsx。 / Select 2–4 .xlsx files at once.');
+    guard(new Set(picks.map(x=>x.name.normalize('NFKC').toLowerCase())).size===picks.length,'文件名相同，先改名以区分来源。 / Give files distinct names.');
+    const all=[],budget={lines:0,text:0},list=[];
+    let fields=null,hidden=0;
+    for(const f of picks){
+      pos++;
+      const rec=await read(f,budget);
+      if(!fields){fields=rec.cols;all.push([...fields,...trace]);}
+      const order=fields.map(k=>rec.cols.indexOf(k));
+      guard(order.length===rec.cols.length&&!order.includes(-1),'表头不匹配。请核对列名、空格及大小写。 / Column names must match exactly.');
+      for(const {n,line}of rec.data)all.push([...order.map(j=>line[j]),rec.name,rec.tabName,n]);
+      hidden+=rec.hidden;
+      list.push([rec.name,rec.tabName,rec.data.length+' 行 / rows'].join(' · '));
+    }
+    const result=book(all,'合并总表');
+    current=URL.createObjectURL(result);
+    for(const item of list){const li=document.createElement('li');li.textContent=item;$('lite-summary').append(li);}
+    msg.textContent='已合并 '+budget.lines+' 行，其中隐藏行 '+hidden+' 条，结果全部可见。 / '+budget.lines+' rows, including '+hidden+' hidden. All visible in result.';
+    $('lite-download').href=current; $('lite-download').hidden=false;
+  } catch(e) {
+    reset();msg.dataset.error='true';
+    msg.textContent=(pos?'文件 / File '+pos+' · ':'')+((e.constructor===Error&&e.message.includes(' / '))?e.message:format);
+  } finally {go.disabled=files.disabled=$('lite-clear').disabled=false;}
+};
+})();
+
+</script></html>
