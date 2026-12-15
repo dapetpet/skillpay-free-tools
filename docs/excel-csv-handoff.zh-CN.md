@@ -22,6 +22,13 @@
 
 ## 如果要处理自己的文件
 
-**Excel合并多表并保留来源**　两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。 Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=x9GJu8LH5iAQciHLExE97x&sig=fBd3ALKt4zRNRKUV)
+**Excel合并多表并保留来源**　两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。 Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=6tuNmcWQKxWgY1F8XLDMMd&sig=4gQWbBZFurgNIk4f)
 
 付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。
+
+
+## 两张周报怎么合并，单号不丢零？
+
+[本机合并 Excel](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [模板、完整结果与视频](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12)。先用两份模板试算，2 + 3 行应得到 5 行、36 件。换成自己的表格时，首行各列须同名，列序可以不同。订单号请保留为文本。
+
+[压缩一张商品图](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html#local) · [按体积或重量分运费](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split)。文件不上传。

@@ -2,7 +2,13 @@
 
 [English](README.md)
 
-合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。十七款工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
+## 两张周报怎么合并，单号不丢零？
+
+[本机合并 Excel](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [模板、完整结果与视频](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12)。先用两份模板试算，2 + 3 行应得到 5 行、36 件。换成自己的表格时，首行各列须同名，列序可以不同。订单号请保留为文本。
+
+[压缩一张商品图](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html#local) · [按体积或重量分运费](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split)。文件不上传。
+
+合并 Excel 之前，先检查两份导出的列名是否对得上。安排新人入职时，把到岗日和岗位模板展开成一张可交班的 Excel。免费工具可直接在网页使用，十一款有独立的 Skill，随包附有合成示例。
 
 | 工具 | 提供什么 | 得到什么 |
 | --- | --- | --- |
@@ -12,12 +18,12 @@
 | [供应商报价表头检查](skills/supplier-quote-header-check/SKILL.md) | Excel 或 CSV 报价表的首行 | 汇总比价前缺少或需要确认的字段 |
 | [网站改版网址映射检查](skills/url-mapping-check-lite/SKILL.md) | 旧新地址 CSV、TSV 或粘贴表格 | 报告重复旧地址、缺目标及待确认行 |
 
-[在浏览器试用三款工具](https://dapetpet.github.io/skillpay-free-tools/)。输入仅在当前页面处理。
+[打开浏览器工具目录](https://dapetpet.github.io/skillpay-free-tools/)。输入仅在当前页面处理。
 
 
 ## 先用合成文件，看交付结果
 
-练习不必登录。先看样例能否解决你的问题，需要处理自有文件时，再看对应页的条件和原商品。
+练习免登录。少量自有文件也能在下列轻量页本地处理，批量任务请先核对正式工具的输入和运行条件。
 
 [Excel 合并](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html) · [商品图压缩](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html) · [会议纪要](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html) · [头程运费两种分法](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/) · [仓库分货和测试失败清单](https://github.com/dapetpet/skillpay-free-tools/releases/tag/shelf-life-and-playwright-practice-v1.0.0) · [按组导出 MCP 工程](https://github.com/dapetpet/skillpay-free-tools/releases/tag/handoff-data-and-mcp-practice-v1.0.0)
 

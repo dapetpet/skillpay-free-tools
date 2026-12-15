@@ -2,7 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-Seventeen free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
+## Merge store reports without losing leading zeroes
+
+[Merge Excel locally](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [Templates, finished workbook and video](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12). Check for 5 rows and 36 units. Keep IDs as text. Columns can move if their names match.
+
+[Compress an image](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html#local) · [Split an inbound freight charge](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split). Files stay in your browser.
+
+Free browser tools and eleven installable skills for office work, sourcing, store operations and website handovers. Each has synthetic examples. Compare column names before merging Excel exports, or turn new-hire start dates and role templates into an Excel onboarding checklist and a handover page.
 
 | Free skill | Input | Output |
 | --- | --- | --- |
@@ -12,7 +18,7 @@ Seventeen free browser tools and eleven installable skills for office work, sour
 | [Supplier quote header check](skills/supplier-quote-header-check/SKILL.md) | Header row from an Excel or CSV supplier quote | Missing and ambiguous fields before comparison |
 | [Website migration URL mapping check](skills/url-mapping-check-lite/SKILL.md) | Old and new URLs as CSV, TSV or pasted rows | Duplicate source paths, missing targets and manual-review rows |
 
-[Use the three checks in your browser](https://dapetpet.github.io/skillpay-free-tools/). Input stays in the page.
+[Explore the free browser tools](https://dapetpet.github.io/skillpay-free-tools/). Input stays in the page.
 
 
 ## Choose a free practice file

@@ -22,6 +22,13 @@ The free comparison tool gives you an editable mapping CSV. Once the mapping is 
 
 ## Working with your own files
 
-**Trace every merged row**　The two sample sheets give five rows, including one hidden row. With your own XLSX files, confirm column mapping first. Duplicates stay. The output includes a source trail. Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=x9GJu8LH5iAQciHLExE97x&sig=fBd3ALKt4zRNRKUV)
+**Trace every merged row**　The two sample sheets give five rows, including one hidden row. With your own XLSX files, confirm column mapping first. Duplicates stay. The output includes a source trail. Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=9Eg7KfPrJMvEC9ALm22Khl&sig=YlmXqnJTPlTFBuK7)
 
 Paid tools are optional. Each store sells its own license. Check local file access, runtime and host support first. WorkBuddy opens a share page for its desktop app. No inputs transfer from this page.
+
+
+## Merge store reports without losing leading zeroes
+
+[Merge Excel locally](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [Templates, finished workbook and video](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12). Check for 5 rows and 36 units. Keep IDs as text. Columns can move if their names match.
+
+[Compress an image](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html#local) · [Split an inbound freight charge](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split). Files stay in your browser.
