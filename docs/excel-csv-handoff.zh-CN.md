@@ -20,9 +20,9 @@
 [先用两张领用表试跑，普通合表会保留重复行](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html)
 
 
-## 如果要处理自己的文件
+## 自己的表，先看列名是否一致
 
-**Excel合并多表并保留来源**　两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。 Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=6tuNmcWQKxWgY1F8XLDMMd&sig=4gQWbBZFurgNIk4f)
+**Excel合并多表并保留来源**　晨晚班固定示例合出 5 行，含 1 条隐藏行。免费轻量版可以合并自己的 2–4 份单工作表 XLSX，首行列名须相同，列序可不同。列名不一致时，买断工具可按确认的列映射合并，保留重复行，输出总表和来源记录。 Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=6tuNmcWQKxWgY1F8XLDMMd&sig=4gQWbBZFurgNIk4f)
 
 付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。
 

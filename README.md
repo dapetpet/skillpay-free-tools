@@ -2,6 +2,12 @@
 
 [简体中文](README.zh-CN.md)
 
+## Is a CNY 139 sale still profitable after freight?
+
+[Try the same shipment by volume and by weight](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#lot) · [Alternative host and offline copy](https://dapetpet.itch.io/seller-cost-lab) · [Video and worked files](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-cost-lab-v1.0.0)
+
+Enter **line totals**, not unit weight or volume. Allocating CNY 150 or 400 to ten units changes the contribution by CNY 25 per item. Use your own agreed basis. The free page takes local inputs for one item and lot. Do not add amounts already included in your purchase basis.
+
 ## Merge store reports without losing leading zeroes
 
 [Merge Excel locally](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [Templates, finished workbook and video](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12). Check for 5 rows and 36 units. Keep IDs as text. Columns can move if their names match.
@@ -23,7 +29,7 @@ Free browser tools and eleven installable skills for office work, sourcing, stor
 
 ## Choose a free practice file
 
-No store login is required to try a sample. For new files check the local prerequisites and optional store links on the matching page.
+No login required. Merge 2–4 of your own single-sheet XLSX files with matching headers or resize one still JPG or PNG locally. The meeting minutes demo uses fixed text. Check the prerequisites for any optional paid tools.
 
 [Merge workbooks](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html) · [Resize images](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html) · [Meeting minutes](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html) · [Compare freight allocation](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/) · [Stock picking and test reruns](https://github.com/dapetpet/skillpay-free-tools/releases/tag/shelf-life-and-playwright-practice-v1.0.0) · [MCP group export](https://github.com/dapetpet/skillpay-free-tools/releases/tag/handoff-data-and-mcp-practice-v1.0.0)
 

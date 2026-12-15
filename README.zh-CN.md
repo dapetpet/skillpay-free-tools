@@ -2,6 +2,12 @@
 
 [English](README.md)
 
+## 头程运费变了，卖 139 元还赚多少？
+
+[按体积或重量试算](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#lot) · [独立备用页与离线版](https://dapetpet.itch.io/seller-cost-lab) · [完整演示与模板](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-cost-lab-v1.0.0)
+
+同一票货，给第一款分 150 元或 400 元，10 件的单件成本相差 25 元。把**整行**体积和重量填入，按账单约定选择口径。免费页支持自填人民币金额，按整行到分结转，单批单品可导出表格。演示把除头程外的已确认费用并入基础金额，若在专业表中分项列出，别算两次。
+
 ## 两张周报怎么合并，单号不丢零？
 
 [本机合并 Excel](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html#local) · [模板、完整结果与视频](https://github.com/dapetpet/skillpay-free-tools/releases/tag/excel-merge-practice-2026-12)。先用两份模板试算，2 + 3 行应得到 5 行、36 件。换成自己的表格时，首行各列须同名，列序可以不同。订单号请保留为文本。
@@ -23,7 +29,7 @@
 
 ## 先用合成文件，看交付结果
 
-练习免登录。少量自有文件也能在下列轻量页本地处理，批量任务请先核对正式工具的输入和运行条件。
+免登录。自有文件可在浏览器本机合并 2–4 份同表头单表 XLSX，或处理一张静态 JPG / PNG。会议纪要仅用固定文字练习。批量任务请先核对正式工具的运行条件。
 
 [Excel 合并](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html) · [商品图压缩](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html) · [会议纪要](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html) · [头程运费两种分法](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/) · [仓库分货和测试失败清单](https://github.com/dapetpet/skillpay-free-tools/releases/tag/shelf-life-and-playwright-practice-v1.0.0) · [按组导出 MCP 工程](https://github.com/dapetpet/skillpay-free-tools/releases/tag/handoff-data-and-mcp-practice-v1.0.0)
 

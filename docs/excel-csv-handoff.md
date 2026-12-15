@@ -20,9 +20,9 @@ The free comparison tool gives you an editable mapping CSV. Once the mapping is 
 [Try two workbooks first](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html)
 
 
-## Working with your own files
+## Do the column names match?
 
-**Trace every merged row**　The two sample sheets give five rows, including one hidden row. With your own XLSX files, confirm column mapping first. Duplicates stay. The output includes a source trail. Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=9Eg7KfPrJMvEC9ALm22Khl&sig=YlmXqnJTPlTFBuK7)
+**Trace every merged row**　The fixed shift example yields five rows, including one hidden row. The free browser tool also merges 2–4 of your own single-sheet XLSX files with matching headers in any order. When headers differ, the optional paid tool uses a confirmed column map, retains duplicates and traces each row to its source. Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=9Eg7KfPrJMvEC9ALm22Khl&sig=YlmXqnJTPlTFBuK7)
 
 Paid tools are optional. Each store sells its own license. Check local file access, runtime and host support first. WorkBuddy opens a share page for its desktop app. No inputs transfer from this page.
 
