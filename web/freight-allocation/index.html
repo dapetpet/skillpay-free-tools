@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/"><title>头程运费怎么分？按体积和重量对比 · Freight allocation by volume or weight</title>
+<meta name="description" content="拼柜运费500元，按重量和体积分到每件货差多少？离线切换合成样例。Compare landed unit costs with a two-item freight split.">
+<style>
+*{box-sizing:border-box}
+:root{color:#103433;background:#f6f3eb;font-family:system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}body{margin:0}
+.wrap{max-width:860px;padding:3vh 20px;margin:auto}
+input{position:absolute;opacity:.01;width:1px;height:1px;margin:0}
+#cn:checked~.wrap [lang=en],#en:checked~.wrap [lang=zh-CN],#vol:checked~.wrap .kg,#kg:checked~.wrap .vol{display:none}
+nav,.line,.prices{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav{border-bottom:1px solid #c9cdc2;padding-bottom:12px}nav b{letter-spacing:.08em;font-size:.78rem}
+.seg{display:flex;padding:4px;background:#e4e6db;border-radius:12px;flex-shrink:0}
+label{padding:10px 16px;cursor:pointer;font-size:.94rem;font-weight:600;border-radius:9px}nav label{font-size:.82rem;padding:9px 13px}
+#cn:checked~.wrap [for=cn],#en:checked~.wrap [for=en],#vol:checked~.wrap [for=vol],#kg:checked~.wrap [for=kg]{background:#103433;color:white}
+#cn:focus-visible~.wrap [for=cn],#en:focus-visible~.wrap [for=en],#vol:focus-visible~.wrap [for=vol],#kg:focus-visible~.wrap [for=kg]{outline:3px solid #bf4600;outline-offset:2px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;letter-spacing:-.035em;margin:1.45rem 0 .8rem}
+p{line-height:1.65;margin:.55rem 0}
+.intro{color:#3c5550;max-width:730px}
+section{background:#fff;margin:1.4rem 0 1rem;border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 6px 25px #32412808}
+.line{flex-wrap:wrap;margin-bottom:1.15rem}.line strong{font-size:1.35rem;font-weight:780}
+.bar{display:flex;gap:3px;overflow:hidden;border-radius:8px;margin-bottom:8px} .bar b{line-height:42px;font-size:1.1rem;text-align:center;color:white}
+.left{background:#086961}.right{background:#ae470f}
+.prices{align-items:stretch;gap:20px;margin:1.2rem 0}.prices article{width:50%;line-height:1.55}
+article b{font-size:1rem}.dot{width:.75rem;height:.75rem;display:inline-block;border-radius:50%;margin-right:7px}
+article p,.fine{font-size:.9rem;color:#52635d}.price{font-size:clamp(1.6rem,5vw,2.25rem);font-weight:750;letter-spacing:-.04em}
+.unit{display:block;font-weight:600;font-size:.84rem}
+.note{background:#edf5ec;border-radius:10px;padding:12px 15px;line-height:1.6}
+h2{font-size:1.1rem;margin:.95rem 0 .3rem}
+footer{margin:1.3rem 0;border-top:1px solid #c9cdc2;padding-top:9px;font-size:.82rem;color:#45615b}
+@media(max-width:520px){.wrap{padding:14px}nav b{max-width:130px;font-size:.68rem}section{padding:14px}.prices{gap:10px}article b{font-size:.88rem}article p,.fine{font-size:.83rem}.bar b{font-size:.9rem}.line{gap:12px}.line .seg{width:100%}.line label{width:50%;text-align:center;padding:11px 7px}}
+@media print{.wrap{max-width:none}.seg{display:none}section{border:1px solid #888}.bar b{color:#111}} 
+
+.sp-next{font:normal 15px/1.65 system-ui,sans-serif;display:block;clear:both;text-align:left;grid-column:1/-1;box-sizing:border-box;max-width:100%;margin:28px auto 12px;padding:21px 0 8px;border-top:1px solid #85989980;overflow-wrap:anywhere}
+.sp-next .sp-row{padding:6px 0 12px;max-width:78ch}.sp-next .sp-kicker{font-size:13px;letter-spacing:.04em;font-weight:650}
+.sp-next .sp-head{display:block;margin:7px 0 4px;line-height:1.4;font-size:18px;font-weight:720}
+.sp-next .sp-copy{display:block;margin:0 0 6px;line-height:1.65}.sp-next small{display:block;font:normal 13px/1.6 system-ui,sans-serif}
+.sp-next .sp-links{display:flex;gap:8px 20px;align-items:baseline;flex-wrap:wrap;margin:6px 0}
+.sp-next .sp-links a,.sp-next a{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:620;min-width:0;padding:6px 0;background:transparent;line-height:1.55}
+.sp-next .sp-links a:hover,.sp-next a:hover{color:#087e79}.sp-next a:focus-visible{outline:3px solid #128984;outline-offset:2px}
+@media print{.sp-next{display:none!important}}
+</style>
+<body>
+<input type="radio" id="cn" name="language" checked>
+<input type="radio" id="en" name="language">
+<input type="radio" id="vol" name="basis" checked>
+<input type="radio" id="kg" name="basis">
+<div class="wrap"><nav><b>OCEAN-7 &nbsp; / &nbsp; CNY</b><div class="seg"><label for="cn">中文</label><label for="en">English</label></div></nav>
+<main><h1><span lang="zh-CN">同一票货，为什么单件成本差了 25 元？</span><span lang="en">Same shipment. Why does one unit cost ¥25 more?</span></h1>
+<p class="intro"><span lang="zh-CN">两种货拼一个柜。调一下下面的分摊方式，看看 500 元头程运费分别落在哪一行。</span><span lang="en">Two products share a container. Switch how the ¥500 freight bill is split to see which item carries more cost.</span></p>
+<section><div class="line"><strong><span lang="zh-CN">分摊运费 ¥500</span><span lang="en">Freight · ¥500</span></strong><div class="seg"><label for="vol"><span lang="zh-CN">按体积</span><span lang="en">By volume</span></label><label for="kg"><span lang="zh-CN">按重量</span><span lang="en">By weight</span></label></div></div>
+<div class="bar vol"><b class="left" style="width:30%">30%</b><b class="right" style="width:70%">70%</b></div><div class="bar kg"><b class="left" style="width:80%">80%</b><b class="right" style="width:20%">20%</b></div>
+<div class="prices"><article><b><span class="dot left"></span>BOX-01</b><p><span lang="zh-CN">10 件</span><span lang="en">10 units</span> · 80 kg · 0.6 m³</p><div class="vol"><span lang="zh-CN">运费 ¥150</span><span lang="en">Freight ¥150</span><div class="price">¥117.60</div><span class="unit"><span lang="zh-CN">单件到仓成本</span><span lang="en">Landed cost per unit</span></span></div><div class="kg"><span lang="zh-CN">运费 ¥400</span><span lang="en">Freight ¥400</span><div class="price">¥142.60</div><span class="unit"><span lang="zh-CN">单件到仓成本</span><span lang="en">Landed cost per unit</span></span></div></article><article><b><span class="dot right"></span>STAND-09</b><p><span lang="zh-CN">20 件</span><span lang="en">20 units</span> · 20 kg · 1.4 m³</p><div class="vol"><span lang="zh-CN">运费 ¥350</span><span lang="en">Freight ¥350</span><div class="price">¥93.45</div><span class="unit"><span lang="zh-CN">单件到仓成本</span><span lang="en">Landed cost per unit</span></span></div><div class="kg"><span lang="zh-CN">运费 ¥100</span><span lang="en">Freight ¥100</span><div class="price">¥80.95</div><span class="unit"><span lang="zh-CN">单件到仓成本</span><span lang="en">Landed cost per unit</span></span></div></article></div>
+<div class="note"><div class="vol"><span lang="zh-CN">按体积，BOX-01 占 30%，分走 150 元。切换到重量，看看同一货号的变化。</span><span lang="en">By volume, BOX-01 takes 30% of the load and ¥150 of freight. Try weight to see the difference.</span></div><div class="kg"><span lang="zh-CN">按重量，BOX-01 占 80%，多分 250 元。10 件货每件多 25 元。STAND-09 则每件少 12.50 元。</span><span lang="en">By weight, BOX-01 takes 80% of the load, shifting ¥250 to its 10 units. That adds ¥25 per unit while each STAND-09 drops by ¥12.50.</span></div></div>
+</section>
+<h2><span lang="zh-CN">运费换了分法，整批成本没变</span><span lang="en">Same batch total under both methods</span></h2><p class="fine"><span lang="zh-CN">货值分别为 1,000 元、1,500 元。保险 25 元按货值分，搬运 20 元按重量分。两份方案的整批到仓成本均为 3,045 元。分摊口径应依据实际业务约定，换口径不会省下运费。</span><span lang="en">Goods cost ¥1,000 and ¥1,500 respectively. Insurance of ¥25 follows value and handling of ¥20 follows weight. Both methods give a landed batch total of ¥3,045. Choose the basis agreed for the shipment. Changing it does not save freight.</span></p>
+<h2><span lang="zh-CN">需要处理自己的批次？</span><span lang="en">Working with your own shipments?</span></h2><p class="fine"><span lang="zh-CN">免费示例只展示两次预先算好的虚构结果，无需输入或上传数据。独立工具「头程运费分摊与到仓成本表」每次按一套费用规则读取同币种的两张 UTF-8 CSV，可交三张明细表、打印页和摘要。可更换规则后另行计算。需 Python 3.9 或以上，最多 1,000 行货品、100 行费用。仅作内部试算，不换汇、不入账。</span><span lang="en">This free example shows two precomputed scenarios with fictional data. No uploads or data entry. The separate Freight Allocation and Landed Unit Costs tool reads two UTF-8 CSVs in one currency and exports three tables, a print view and a summary. Run each scenario separately with Python 3.9+ and up to 1,000 product rows and 100 charges. Internal estimates only, without FX or accounting entries.</span></p>
+<aside class="sp-next"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/">← 工具目录 / Tools</a><a rel="noreferrer noopener" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/freight-allocation-practice-v1.0.0">26 秒实录和完整双批样例 / Full example</a></div></aside><div lang="zh-CN"><aside class="sp-next"><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">整票运费按方数还是重量分？</strong><span class="sp-copy">先看海运批次的两种分法，总成本都是 3,045 元。正式版按已确认规则读取货品和费用两表，按批次分摊并交回单价、明细和对平表。全例含空运共 3,346 元。只处理同币种，最多 1,000 行货品、100 行费用。</span><small>头程运费分摊与到仓成本表 · Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">支付宝 ¥29.90 ↗</a></div></div><small>请核对本地脚本与文件读写权限。原商品页列出运行要求和当前权益。</small></aside></div><div lang="en"><aside class="sp-next"><span class="sp-kicker">Optional paid tools · one-time purchase</span><div class="sp-row"><strong class="sp-head">Volume or weight for freight?</strong><span class="sp-copy">Both splits total 3,045 for the sea shipment. The two-shipment example totals 3,346. Use one currency, up to 1,000 item rows and 100 charge rows for allocations and unit costs.</span><small>Python 3.9+ · CSV</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000217866633&amp;merchantCode=office-trade-tools">Alipay ¥29.90 ↗</a></div></div><small>A local runtime and file access are required. Confirm the terms on the listing.</small></aside></div><footer><span lang="zh-CN">原创合成案例 · 可保存离线查看 · 切换不联网，点击外链将访问相应网站 · 非客户订单</span><span lang="en">Original synthetic example · Save for offline viewing · Offline switching, external links open other sites · No customer orders</span></footer></main></div></body></html>

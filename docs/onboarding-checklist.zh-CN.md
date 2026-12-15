@@ -12,4 +12,4 @@
 
 ![实际入职交接输出，数据为合成示例](onboarding-result.png)
 
-使用内部代号和最少必要字段，交接结果只发给获准的经办人。人员到岗后若需核对缺卡和跨夜工时，可使用独立的考勤复核工具。[考勤工时复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+使用内部代号和最少必要字段，交接结果只发给获准的经办人。人员到岗后若需核对缺卡和跨夜工时，可使用独立的考勤复核工具。[考勤工时复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantCode=office-trade-tools)

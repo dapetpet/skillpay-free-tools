@@ -14,6 +14,15 @@ Seventeen free browser tools and eleven installable skills for office work, sour
 
 [Use the three checks in your browser](https://dapetpet.github.io/skillpay-free-tools/). Input stays in the page.
 
+
+## Choose a free practice file
+
+No store login is required to try a sample. For new files check the local prerequisites and optional store links on the matching page.
+
+[Merge workbooks](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html) · [Resize images](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html) · [Meeting minutes](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html) · [Compare freight allocation](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/) · [Stock picking and test reruns](https://github.com/dapetpet/skillpay-free-tools/releases/tag/shelf-life-and-playwright-practice-v1.0.0) · [MCP group export](https://github.com/dapetpet/skillpay-free-tools/releases/tag/handoff-data-and-mcp-practice-v1.0.0)
+
+[Requests and quotes](https://dapetpet.github.io/skillpay-free-tools/en/export-quote/) · [Order margin](https://dapetpet.github.io/skillpay-free-tools/en/commerce-profit/)
+
 ## Calculators and browser downloads
 
 [English browser directory](https://dapetpet.github.io/skillpay-free-tools/en/) · [Worked office, pricing and quotation examples](docs/p14-worked-examples.md)
@@ -69,7 +78,7 @@ Create header-only copies of sensitive tabular files before attaching them. Use 
 
 ## Related professional workflows
 
-For consolidating workbooks, use the separate Excel consolidation and duplicate-review product. The attendance review product handles shift times and missing punches. [Alipay public shelf](https://skillpay.alipay.com/public/office-trade-tools) · [Excel consolidation](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantId=2088502638152455) · [Attendance review](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+For consolidating workbooks, use the separate Excel consolidation and duplicate-review product. The attendance review product handles shift times and missing punches. [Alipay public shelf](https://skillpay.alipay.com/public/office-trade-tools) · [Excel consolidation](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantCode=office-trade-tools) · [Attendance review](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantCode=office-trade-tools)
 
 ## Worked handoffs for store and export teams
 

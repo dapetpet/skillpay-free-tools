@@ -14,6 +14,15 @@
 
 [在浏览器试用三款工具](https://dapetpet.github.io/skillpay-free-tools/)。输入仅在当前页面处理。
 
+
+## 先用合成文件，看交付结果
+
+练习不必登录。先看样例能否解决你的问题，需要处理自有文件时，再看对应页的条件和原商品。
+
+[Excel 合并](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html) · [商品图压缩](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/image-compress.html) · [会议纪要](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/minutes-to-word.html) · [头程运费两种分法](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/) · [仓库分货和测试失败清单](https://github.com/dapetpet/skillpay-free-tools/releases/tag/shelf-life-and-playwright-practice-v1.0.0) · [按组导出 MCP 工程](https://github.com/dapetpet/skillpay-free-tools/releases/tag/handoff-data-and-mcp-practice-v1.0.0)
+
+[从来询到报价单](https://dapetpet.github.io/skillpay-free-tools/export-quote/) · [退款后的单笔贡献](https://dapetpet.github.io/skillpay-free-tools/commerce-profit/)
+
 ## 试算与浏览器下载
 
 [中文工具目录](https://dapetpet.github.io/skillpay-free-tools/) · [表格、定价和报价的实跑教程](docs/p14-worked-examples.zh-CN.md)
@@ -67,7 +76,7 @@ npx skills add dapetpet/skillpay-free-tools
 
 ## 关联专业工具
 
-实际合并工作簿并逐行查重，可选 Excel 合表工具。需要核对缺卡与跨夜工时，可选考勤复核。[支付宝公开货架](https://skillpay.alipay.com/public/office-trade-tools) · [Excel 合表查重](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantId=2088502638152455) · [考勤工时复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+实际合并工作簿并逐行查重，可选 Excel 合表工具。需要核对缺卡与跨夜工时，可选考勤复核。[支付宝公开货架](https://skillpay.alipay.com/public/office-trade-tools) · [Excel 合表查重](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantCode=office-trade-tools) · [考勤工时复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantCode=office-trade-tools)
 
 ## 电商与外贸交班案例
 

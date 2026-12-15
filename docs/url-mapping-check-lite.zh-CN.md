@@ -11,4 +11,4 @@
 
 每次最多 2,000 条、1 MiB、32 列。存在 CSV 结构错误时，先修好再检查。工具只研究映射表本身，不访问站点、检查状态码、计算搜索流量或配置线上跳转。
 
-若还需核对实际去向，请另备经授权的 HTTP 响应导出。已公开的独立付费工具可用逐跳记录生成上线复核表。[网站改版跳转复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215848573&merchantId=2088502638152455)
+若还需核对实际去向，请另备经授权的 HTTP 响应导出。已公开的独立付费工具可用逐跳记录生成上线复核表。[网站改版跳转复核](https://skillpay.alipay.com/shelf/product?productId=P0806000215848573&merchantCode=office-trade-tools)

@@ -11,4 +11,4 @@ The check normalizes scheme and hostname case, default ports and the empty root 
 
 Limits are 2,000 mappings, 1 MiB and 32 columns. The tool neither opens URLs nor evaluates HTTP response codes, redirect chains, indexing or traffic. An unflagged mapping is not evidence of a working redirect.
 
-If you have a separate authorized HTTP response export, the published paid migration tool can review the observed destinations and produce a launch handoff. [Website migration redirect review](https://skillpay.alipay.com/shelf/product?productId=P0806000215848573&merchantId=2088502638152455)
+If you have a separate authorized HTTP response export, the published paid migration tool can review the observed destinations and produce a launch handoff. [Website migration redirect review](https://skillpay.alipay.com/shelf/product?productId=P0806000215848573&merchantCode=office-trade-tools)

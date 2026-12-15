@@ -12,4 +12,4 @@ A useful onboarding handover tells the next coordinator who owns each task, when
 
 ![Actual handover from the two-person synthetic example](onboarding-result.png)
 
-Use aliases or internal IDs, and share the workbook with authorized coordinators. The separate attendance tool is for missing punches and overnight work hours after staff are onboarded. [Attendance review product](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantId=2088502638152455)
+Use aliases or internal IDs, and share the workbook with authorized coordinators. The separate attendance tool is for missing punches and overnight work hours after staff are onboarded. [Attendance review product](https://skillpay.alipay.com/shelf/product?productId=P0806000215838374&merchantCode=office-trade-tools)

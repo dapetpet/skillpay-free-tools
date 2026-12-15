@@ -14,4 +14,14 @@
 
 ![CSV 两份合成表头的实跑结果](csv-result.png)
 
-表头对照交付可编辑的映射 CSV。完成业务映射后，需实际合并多份获准的工作簿、定位重复和漏项时，可使用独立的专业工具。[Excel 合表查重](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantId=2088502638152455)
+表头对照交付可编辑的映射 CSV。完成业务映射后，需实际合并多份获准的工作簿、定位重复和漏项时，可使用独立的专业工具。[Excel 合表查重](https://skillpay.alipay.com/shelf/product?productId=P0806000215835118&merchantCode=office-trade-tools)
+
+
+[先用两张领用表试跑，普通合表会保留重复行](https://dapetpet.github.io/skillpay-free-tools/office-file-practice/excel-merge.html)
+
+
+## 如果要处理自己的文件
+
+**Excel合并多表并保留来源**　两张领用表实跑合出 5 行，含 1 条隐藏行。练习用固定数据。正式版按确认的列映射合并普通 XLSX，保留重复行，输出总表和来源记录。 Python 3.11+　[支付宝 ¥9.90](https://skillpay.alipay.com/shelf/product?productId=P0806000215820281&merchantCode=office-trade-tools) · [WorkBuddy ¥9](https://www.workbuddy.cn/share/asset?shareCode=x9GJu8LH5iAQciHLExE97x&sig=fBd3ALKt4zRNRKUV)
+
+付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。
