@@ -2,6 +2,12 @@
 
 [English](README.md)
 
+## 同样退款 110 元，为什么回库比报损多 93.45 元？
+
+[核对退货前、可售回库与报损的三份完整九表](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/) · [免费整理自己的 Excel 表头并下载三表](https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/) · [演示与离线模板](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0)
+
+用合成订单 O02 复算批次成本，分清贡献利润与实际收款。免费整理器仅做本机数据准备，支持人民币纯值 XLSX。
+
 ## 头程运费变了，卖 139 元还赚多少？
 
 [按体积或重量试算](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#lot) · [独立备用页与离线版](https://dapetpet.itch.io/seller-cost-lab) · [完整演示与模板](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-cost-lab-v1.0.0)

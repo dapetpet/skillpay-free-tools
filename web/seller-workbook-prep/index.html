@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>卖家 Excel 三表整理器｜货品、头程费用、订单流水字段匹配与预检</title>
+<meta name="description" content="把采购入库、物流账单和销售退货流水整理成统一的三表 Excel。表头别名识别、手动对列、退款与入库预检，确认后下载纯值 XLSX。免费免登录，工作簿只在浏览器本地处理。">
+<style>
+:root{--paper:#f3f4ef;--navy:#162c31;--ink:#182b2e;--soft:#4d6061;--green:#095948;--line:#d4dfd9;--foam:#def1e7;--muted:#f5f8f6;--ember:#ad451d;--red:#922c1f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.66 system-ui,"Microsoft YaHei",sans-serif}button,select,input{font:inherit}main{max-width:1140px;margin:auto;padding:0 24px 40px}nav,header,.row,.toolbar,.cardhead,.steps,.labelbar,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,header,.cardhead,.steps,.labelbar,footer{justify-content:space-between}nav{padding:17px 0 10px}nav strong{font-size:15px;letter-spacing:.05em}nav svg{color:var(--green)}.private{color:var(--green);font-size:14px}header{margin:20px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,40px);line-height:1.25;letter-spacing:-.025em}header p{font-size:17px;margin:10px 0 0}p,li,small{color:var(--soft)}small{font-size:14px;display:block}.steps{list-style:none;margin:0 0 18px;padding:0;border-bottom:1px solid var(--line);gap:0} .steps li{flex:1;padding:8px 0 12px;border-bottom:3px solid transparent;font-weight:650;font-size:15px}.steps b{font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-right:6px}.steps li.now{color:var(--green);border-color:var(--green)}
+section,.card,.instructions{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}h2{font-size:21px}h3{font-size:18px}a{color:var(--green)}button,.file{display:inline-flex;gap:7px;align-items:center;justify-content:center;line-height:1.35;border:1px solid var(--green);background:var(--green);color:white;border-radius:8px;min-height:44px;padding:10px 18px;font-weight:650;cursor:pointer;vertical-align:middle}button:hover:not(:disabled),.file:hover{filter:brightness(.91)}button:disabled{opacity:.48;cursor:not-allowed}.ghost{background:#fff;color:var(--green);border-color:#b0c7bd}.plain{color:var(--green);background:transparent;border:0;text-decoration:underline;padding:6px 0;font-size:15px}.small{padding:6px 11px;min-height:38px;font-size:14px}button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d47519;outline-offset:3px}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:22px}.pick{padding:32px 16px;border:1.5px dashed #75a797;border-radius:10px;text-align:center;background:#f3faf6}.pick.over{background:#d3f0e2}.pick>svg{color:var(--green);display:block;margin:0 auto 12px}.pick p{margin:6px 0 16px}.pick small{margin:12px auto 0;max-width:500px}.pick .row{justify-content:center}.matrix{display:grid;gap:0}.source{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.source span{display:block;background:#f3f5f0;padding:6px 12px;font-weight:700;border-radius:6px}.source strong{display:block} .labelbar{font-size:15px;gap:8px;padding:12px 0 0}
+.msg{padding:12px 16px;border-radius:8px;background:var(--foam);margin:12px 0;color:var(--green);overflow-wrap:anywhere}.msg.err{background:#fff1e8;color:var(--red)}.msg:empty{display:none}#mapping{padding:0;border:0;background:none;margin-top:12px}.card{padding:15px;margin:0;min-width:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cardhead{margin-bottom:12px}.badge{border-radius:5px;padding:2px 8px;font-size:14px;color:var(--green);background:var(--foam)}.pending{color:#863f19;background:#ffeedb}select{font-size:15px;min-width:0;width:100%;background:white;display:block;border:1px solid #9bb3aa;border-radius:6px;padding:8px 22px 8px 8px;text-overflow:ellipsis;color:var(--ink)}.sourcepick{font-weight:650;color:var(--green);background:#f4faf6;border-color:#77a798}.field{display:grid;grid-template-columns:minmax(80px,37%) minmax(0,1fr);gap:2px 6px;font-size:15px;align-items:center;margin-top:10px;padding:8px 0 0;border-top:1px solid #e6ece5}.field small{grid-column:1/-1;overflow-wrap:anywhere;font-size:13px}.pending select{border-color:#c9763e}.field select.missing{border:1px solid #cc7246;background:#fff6ec}.extra{overflow-wrap:anywhere;margin-top:10px;color:var(--ember)}.help{margin:8px 0 12px;font-size:15px}.toolbar{margin:14px 0 0}.notice{font-size:15px}#issues,#preview{scroll-margin-top:15px}#issues{border-left:5px solid var(--ember)}#issueList{padding-left:21px;max-height:304px;overflow:auto}#issueList li{color:var(--red);margin:6px 0;overflow-wrap:anywhere}.soft{background:var(--muted);border-radius:8px;padding:10px 12px;margin:8px 0}.grid{overflow:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:7px;max-height:290px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:7px 12px}th{position:sticky;top:0;background:var(--green);color:white}tbody tr:nth-child(even){background:var(--muted)}.tick{display:flex;gap:9px;align-items:flex-start;margin:12px 0;cursor:pointer}.tick input{width:20px;height:20px;accent-color:var(--green);flex:none}.instructions{padding:14px 20px}.instructions details+details{border-top:1px solid var(--line)}summary{padding:12px 0;font-weight:700;cursor:pointer;color:var(--navy)}.instructions details p{margin-bottom:10px}.instructions details p,.instructions details li{font-size:15px}.instructions ul{margin:0 0 10px;padding-left:22px}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}footer small{font-size:13px}code{font:14px/1.6 Consolas,monospace;word-break:break-word}.steps li{text-wrap:nowrap}[hidden]{display:none!important}
+@media(max-width:960px){.cards{grid-template-columns:1fr}.field{grid-template-columns:35% minmax(0,1fr)}}
+@media(max-width:730px){main{padding:0 14px 24px}.intro{grid-template-columns:1fr;gap:12px}.pick{padding:18px 10px}section,.instructions{padding:14px}.steps li{font-size:14px}header p{font-size:15px}.steps b{margin-right:2px}header{margin:13px 0}.private{font-size:13px}h2{font-size:19px}.source{padding:8px 0}.cardhead{gap:5px}.toolbar button{flex-grow:1}.steps li:nth-child(2){text-align:center}.steps li:nth-child(3){text-align:right}}
+</style>
+<link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/"></head>
+<body>
+<main>
+<nav aria-label="工具信息"><div class="row"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M2 9l14-7 14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg><strong>卖家工作台</strong></div><span class="private">本机处理 · 免登录</span></nav>
+<header><div><h1>把三张 Excel 表整理成对账底稿</h1><p>列名不同、顺序不一？先对列，查批次和退货记录，再下载一份规范工作簿。</p></div></header>
+<ol class="steps" aria-label="操作进度"><li class="now"><b>01</b> 选文件</li><li><b>02</b> 核对字段</li><li><b>03</b> 确认下载</li></ol>
+<noscript>请在支持本机脚本的新版 Chrome 或 Edge 中打开。</noscript>
+<section id="picker">
+<div class="intro">
+<div class="pick" id="zone">
+<svg aria-hidden="true" viewBox="0 0 68 59" width="64" height="56" fill="none"><rect x="12" y="3" width="40" height="48" rx="5" fill="#fcfffe" stroke="currentColor" stroke-width="2"/><path d="M20 14h24M20 23h24M20 32h15M20 41h12M29 14v27" stroke="#79ae9e" stroke-width="2"/><path d="M42 24h18a4 4 0 014 4v22a4 4 0 01-4 4H42a4 4 0 01-4-4V28a4 4 0 014-4Z" fill="currentColor"/><path d="M45 39l6-6 6 6M51 33v14" stroke="#fff" stroke-width="2.6"/></svg>
+<h2>把文件拖到这里</h2>
+<p>一份含三表的 XLSX，或同时选多份，共三张表</p>
+<div class="row"><button id="selectFiles">选择 Excel 文件</button><button class="ghost" id="demo">试用合成样例</button></div>
+<input id="files" type="file" multiple accept=".xlsx" hidden>
+<small>只选有权处理的副本。文件合计不超过 4 MB。<br>表头从 A1 开始。不留空行、公式、外链、隐藏行列或合并格。</small>
+</div>
+<div class="matrix">
+<div class="source"><span>货品</span><div><strong>按批次和行号定位进货</strong><small>整行货值、数量、总重和总体积 · ≤ 500 行</small></div></div>
+<div class="source"><span>费用</span><div><strong>每笔头程费用只记一次</strong><small>核对费用编号、金额和分摊方式 · ≤ 100 行</small></div></div>
+<div class="source"><span>流水</span><div><strong>销售、退货、报损按时间排</strong><small>退货要能找到原销售流水 · ≤ 2,000 行</small></div></div>
+<div class="labelbar"><button id="sample" class="plain">下载带别名的样例</button><button id="blank" class="plain">下载空白三表模板</button></div>
+</div>
+</div>
+<div class="labelbar"><small>新版 Chrome / Edge 可用。仅支持人民币。预检和整理免费，无需 Python，不计算利润。</small></div>
+</section>
+<div id="status" class="msg" role="status" aria-live="polite"></div>
+<section id="mapping" hidden>
+<div class="cardhead"><h2>核对三张表与每一列</h2><button class="ghost small" id="clear">清空重来</button></div>
+<p class="help">左边是目标字段，右边选原表的列。表名和列名仅为匹配建议，逐项核对下方第一行样本。未选列不导出。修改后需重新预检。</p>
+<div class="cards" id="cards"></div>
+<div class="toolbar"><button id="validate">预检并预览</button><span class="notice">缺少的事实须回原表补录，不能用空白代替 0。</span></div>
+</section>
+<section id="issues" hidden><h2 id="issueTitle" tabindex="-1"></h2><ol id="issueList"></ol><button class="ghost small" id="report">下载问题说明 TXT</button></section>
+<section id="preview" hidden>
+<h2 id="previewTitle" tabindex="-1">预检通过，请核实预览</h2><p class="help">逐行按源顺序保留，不自动去重。横向滑动看完整字段。行次为原表行号，不写入底稿。</p>
+<div id="tables"></div>
+<div class="soft" id="exclusions"></div>
+<label class="tick"><input type="checkbox" id="confirmMap" autocomplete="off"><span>我核对了表名、字段、预览、未导出列和整列填值。编号与货号保持原样，日期先后和币种准确。</span></label>
+<label class="tick"><input type="checkbox" id="confirmBasis" autocomplete="off"><span>行货值未包含所列费用，分摊约定、回库情况、逐行收退款及返费均已核实，未将同笔运费或整单金额重复入账。</span></label>
+<div class="toolbar"><button id="save" disabled>下载整理好的 XLSX</button><small>浏览器会保存新文件，不改原件。该文件含业务数据，请妥善保管。</small></div>
+</section>
+<div class="instructions">
+<details id="help"><summary>拿自己的进货、费用和订单表，怎样准备？</summary>
+<ul><li>选择同一业务范围内的三张纯值表，删掉其他表和无关敏感列。先另存副本，再粘贴为值。首行用不重复的文本列名，范围 A 至 AF。金额、件数、重量、体积用常规数字或数字文本；不接受日期、百分数及科学计数法。每格 1–48 字。若读不到日期、百分比、布尔值或其他复杂格式列，请在副本里先移出。</li>
+<li>所有编号及 SKU 先在源数据中按文本导入，保留 001 等前导零。若已被 Excel 改成数字，请从原始订单重新核对并导入，改显示格式无法找回被去掉的零。</li>
+<li>行货值、重量 kg、体积 m³ 填整行合计，不填单件数。人民币金额最多两位小数，重量、体积最多六位。每批至少一笔费用，适用于该批全部货品，分摊方式填体积、重量、货值或数量。没有拆出运费的含运总价请先核实。</li>
+<li>表内单位必须逐行核对，列名识别不能证明实际单位。货品末列和费用末列经核实后填「是」。销售的原销售流水填「无」。退回入库、退回报损、仅退款需填原销售流水号，并保持订单、批次、行号、货号一致。仅退款填 0 件。物流指本次卖家物流，不含头程。退回渠道费只填实际返还金额。</li>
+<li>同一订单跨多个货号时，实收、退款、物流和平台费按对应行分别列示，不能每行写整单总额。每个流水号唯一。同一订单同一批次行只允许一笔销售。按事实填 0，金额不能为负，不能自动猜测货币或返费。</li>
+<li>三个上限另须同时满足：入库总量 20 万件、出入总量 40 万件、费用分摊明细 1 万行。单个内部文件解压上限 6 MiB，解压合计不超过 16 MiB，整理结果控制在 4 MB 内。若超限，只可将互不关联的完整批次分开核算。</li></ul></details>
+<details><summary>免费预检做了什么？专业版另需什么？</summary>
+<p>免费版将三张工作表对齐为纯值 XLSX，检查常见格式、重号、跨表引用、可售件数和退款越界等问题。不判断单据真伪，不选择分摊口径，不保证检出全部重复收费，也不计算成本、库存金额或利润。若业务口径仍不清楚，请先核实。</p>
+<p>专业版「到仓成本与订单利润对账」1.0.0 另购，适合追查同货号跨批成本、原单退回再售与订单贡献。需要能运行本地 Python 3.9+、读写工作簿的环境，程序只用标准库。把整理好的文件交给已安装该商品的桌面助手，指定全新输出目录，回收九表工作簿、打印摘要及结构化结果。网页不会代你安装或发送数据。</p></details>
+<details><summary>数据怎样处理？</summary>
+<p>脚本不上传文件、不联网计算、不写入本机持久存储。清空或关闭页面可结束本次预览。你主动下载的文件由浏览器保留，问题说明不含交易明细。只在本机处理有权使用的数据，使用在线页面时托管平台可记录正常网页访问。</p></details>
+</div>
+<div id="seller59" style="background:#f3faf7;color:#17383a;border-left:4px solid #08796b;border-radius:9px;text-align:left;padding:16px;margin:18px auto;max-width:1040px;box-sizing:border-box;line-height:1.75;overflow-wrap:anywhere;font-size:15px;grid-column:1/-1">
+<strong style="font-size:18px">三张表已整理，下一步看哪些结果？</strong><br><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../return-cost-case/">看退货前后九表与输入</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../freight-allocation/#lot">试分头程</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../commerce-profit/#lot">算订单利润</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../break-even-price/#lot">算保本价</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.itch.io/seller-cost-lab">备用离线下载</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0">39 秒演示与空白模板</a>
+<div style="margin-top:7px">只算单笔或看样例，免费即可。多票头程分摊可选单项（WorkBuddy ¥29）。需要按批次追溯到仓成本、原单回库、报损和再销售，选「到仓成本与订单利润对账」，无需先买单项。两者分开购买。</div>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:#155a53">组合购买前看条件与原商品 · WorkBuddy ¥49 / 支付宝 ¥49.90</summary>
+<div>仅人民币，金额最多两位小数，货值与费用分开填。本机 Python 3.9+，按模板提供一个纯值 XLSX（≤4 MB），货品、费用、流水各限 500、100、2,000 行，入库共 ≤20 万件，解压后 ≤16 MiB，累计出入 ≤40 万件，分摊明细 ≤1 万行。导出九表工作簿和复核摘要。不接店铺，不代做平台结算，不含专家服务。按平台分别买断，任选一端即可。</div>
+<div><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/#seller59">在线查看两端商品说明</a></div><small>Free examples &amp; local preparation. Optional CNY batch reconciliation requires Python 3.9+ and one plain XLSX (4 MB, 16 MiB expanded). Goods / fees / events 500 / 100 / 2,000 rows. Inbound 200,000 units, movements 400,000, allocations 10,000 rows. Separate platform purchases.</small></details></div><!--P59_LINKS-->
+<footer><small>办公与经营神器库 · 卖家三表整理器 1.0.0</small><small>SkillPay Free Tools Public Use License 1.0 · 免费自用和机构内部业务使用，保留许可。转售和额外分发须另获许可。</small></footer>
+</main>
+<script>
+'use strict';
+// XLSX primitives from the project’s Excel merge lite page, P57.
+const byId = id => document.getElementById(id);
+const enc = new TextEncoder();
+const xml = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit=0; bit<8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function header(length, fields) {
+  const bytes = new Uint8Array(length);
+  const view = new DataView(bytes.buffer);
+  for (const [offset,width,value] of fields) {
+    if (width===4) view.setUint32(offset,value,true);
+    else view.setUint16(offset,value,true);
+  }
+  return bytes;
+}
+function officePackage(entries, mime) {
+  const files=[], directory=[];
+  let cursor=0, directoryBytes=0;
+  for (const [path,text] of Object.entries(entries)) {
+    const name=enc.encode(path), body=enc.encode(text), crc=crc32(body);
+    const local=header(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,crc],[18,4,body.length],[22,4,body.length],[26,2,name.length]]);
+    const central=header(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,crc],[20,4,body.length],[24,4,body.length],[28,2,name.length],[42,4,cursor]]);
+    files.push(local,name,body); directory.push(central,name);
+    directoryBytes += central.length+name.length; cursor += local.length+name.length+body.length;
+  }
+  const count=Object.keys(entries).length;
+  return new Blob([...files,...directory,header(22,[[0,4,0x06054b50],[8,2,count],[10,2,count],[12,4,directoryBytes],[16,4,cursor]])],{type:mime});
+}
+const relbase='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const pkgrel='http://schemas.openxmlformats.org/package/2006/relationships';
+function relationships(tuples) {
+  return '<Relationships xmlns="'+pkgrel+'">'+tuples.map(([id,type,path])=>'<Relationship Id="'+id+'" Type="'+relbase+type+'" Target="'+path+'"/>').join('')+'</Relationships>';
+}
+function types(overrides) {
+  return '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+overrides.map(([name,type])=>'<Override PartName="/'+name+'" ContentType="application/vnd.openxmlformats-officedocument.'+type+'+xml"/>').join('')+'</Types>';
+}
+function download(blob,filename) {
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+const $ = byId;
+const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+class UserIssue extends Error {}
+const format='工作簿结构不完整或格式不支持，请在 Excel 中把三表复制为值，另存为普通 XLSX。';
+const sizeError='表太大或结构过于复杂，请删除无关样式或按互不关联的完整批次拆分。';
+const plain='请在副本中粘贴为值，数字用常规格式，标识符用文本。日期、百分比或未使用的复杂列请先移出。';
+const guard=(test,message=format)=>{if(!test) throw new UserIssue(message);};
+const decode=data=>new TextDecoder('utf-8',{fatal:true}).decode(data);
+function plainText(s) {
+  guard(s.length<=32767 && !/_x[0-9a-f]{4}_|[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/i.test(s),'文本过长或包含不支持的转义序列。 / Long or escaped text.');
+  return s;
+}
+// Read only the required OOXML members. Cap both actual expanded bytes and declared sizes.
+async function archive(file,budget) {
+  guard(/\.xlsx$/i.test(file.name)&&file.size<=4000000&&file.size>=22,'仅支持合计不超过 4 MB 的 .xlsx。 / 4 MB total limit.');
+  const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);
+  const u16=p=>view.getUint16(p,true), u32=p=>view.getUint32(p,true);
+  const e=bytes.length-22;
+  guard(u32(e)===0x06054b50 && !u16(e+20) && !u32(e+4) && u16(e+8)===u16(e+10));
+  const count=u16(e+10), dir=u32(e+16), entries=new Map();
+  guard(count>0&&count<=128&&dir+u32(e+12)===e,sizeError);
+  let cursor=dir, expanded=0;
+  for(let k=0;k<count;k++) {
+    const p=cursor;
+    guard(p+46<=e && u32(p)===0x02014b50);
+    const method=u16(p+10), packed=u32(p+20), size=u32(p+24), length=u16(p+28), loc=u32(p+42);
+    cursor+=46+length+u16(p+30)+u16(p+32);
+    guard(cursor<=e && !u16(p+34) && !(u16(p+8)&1) && [0,8].includes(method));
+    const name=decode(bytes.subarray(p+46,p+46+length));
+    guard(!entries.has(name)&&!/(^\/|\\|(?:^|\/)\.\.(?:\/|$))/.test(name));
+    guard(loc+30<=dir && u32(loc)===0x04034b50 && !(u16(loc+6)&1) && u16(loc+8)===method);
+    const start=loc+30+u16(loc+26)+u16(loc+28);
+    guard(start+packed<=dir && decode(bytes.subarray(loc+30,loc+30+u16(loc+26)))===name);
+    expanded+=size;
+    guard((budget.unpacked+=size)<=16*1024*1024 && size<=6*1024*1024,sizeError);
+    guard(!/vbaProject|(?:^|\/)(?:externalLinks|embeddings|activeX)\//i.test(name),'不处理宏、外链工作簿或嵌入对象。 / Macros, linked workbooks and embedded objects are not supported.');
+    entries.set(name,{method,packed,size,start,crc:u32(p+16)});
+  }
+  guard(cursor===e);
+  const cache=new Map();
+  const load=async (path,required=true)=>{
+    if(cache.has(path)) return cache.get(path);
+    const record=entries.get(path);
+    if(!record&&!required)return null;
+    guard(record);
+    const {method,packed,size,start,crc}=record;
+    const input=bytes.subarray(start,start+packed);
+    let data=input;
+    if(method===8) {
+      guard(typeof DecompressionStream==='function','请换用新版 Chrome 或 Edge。 / Use a recent Chrome or Edge.');
+      const reader=new Blob([input]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      data=new Uint8Array(size);
+      let used=0;
+      for(;;) {
+        const {done,value}=await reader.read();
+        if(done)break;
+        if(used+value.length>size){await reader.cancel();guard(false,sizeError);}
+        data.set(value,used); used+=value.length;
+      }
+      guard(used===size);
+    }
+    guard(data.length===size&&crc32(data)===crc);
+    const src=decode(data);
+    guard(!/<!(?:DOCTYPE|ENTITY)|<\?xml-stylesheet/i.test(src));
+    guard(src.split('<',410001).length<=410000,sizeError);
+    guard(!/<\?[^x]|<\?x(?!ml(?:\s|$))/i.test(src));
+    const doc=new DOMParser().parseFromString(src,'application/xml');
+    guard(!doc.querySelector('parsererror'));
+    const el=doc.documentElement;
+    guard(el.namespaceURI===(path.endsWith('.rels')?pkgrel:ns));
+    cache.set(path,el);
+    return el;
+  };
+  const folded=new Set();
+  for (const path of entries.keys()) {
+    const lc=path.toLowerCase();
+    guard(!folded.has(lc));folded.add(lc);
+    guard(!/^(xl\/(connections|querytables|macrosheets|drawings|ctrlprops|dialogsheets|pivot)|customui)/i.test(path),'请移除外连查询、图片和透视表后另存。');
+    if (/\.rels$/i.test(path)) {
+      const rels=await load(path);
+      guard(rels.localName==='Relationships');
+      guard(!Array.from(rels.children).some(x=>x.hasAttribute('TargetMode') || !x.getAttribute('Target') || /:|\\|^\/\//.test(x.getAttribute('Target'))),'请移除超链接或外部引用，另存为纯值。');
+    }
+  }
+  return load;
+}
+const kids=(el,tag)=>Array.from(el.children).filter(c=>c.namespaceURI===ns&&c.localName===tag);
+const one=(el,name)=>{const matches=kids(el,name);guard(matches.length===1);return matches[0];};
+const integer=(s)=>{guard(/^(?:0|[1-9]\d*)$/.test(s||'')&&Number.isSafeInteger(Number(s)));return Number(s);};
+function rich(el){
+  const parts=Array.from(el.children).map(c=>{
+    guard(c.namespaceURI===ns,plain);
+    if(c.localName==='t')return c.textContent;
+    guard(c.localName==='r',plain);
+    return one(c,'t').textContent;
+  });
+  return plainText(parts.join(''));
+}
+function value(c,strings,formats,rowNo) {
+  const t=c.getAttribute('t')||'n';
+  guard(!kids(c,'f').length,'第 '+rowNo+' 行包含公式，请先粘贴为值。 / Formula in row '+rowNo+'.');
+  if(t==='inlineStr') {
+    if(!c.children.length){guard(!c.textContent.trim());return null;}
+    return rich(one(c,'is'));
+  }
+  guard(['s','n'].includes(t),plain);
+  const vals=kids(c,'v');
+  guard(vals.length<=1);
+  const s=vals[0]?.textContent;
+  if(s==null||s===''){guard(t==='n');return null;}
+  if(t==='s') {
+    const index=integer(s);
+    guard(index<strings.length);
+    return strings[index];
+  }
+
+  const style=integer(c.getAttribute('s')||'0');
+  guard(t==='n' && [0,1,2,3,4].includes(formats[style]),plain);
+  guard(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(s)&&Number.isFinite(Number(s))&&s.length<64,plain);
+  guard(Math.abs(Number(s))<1e15,'长编号需按文本保存。 / Store long identifiers as text.');
+  return {kind:'n',raw:s};
+}
+
+// Supply any column in a different order, then review the explicit mapping.
+const names=['货品','费用','流水'], maxLines=[500,100,2000];
+const heads=[
+ ['批次','行号','SKU','币种','数量','行货值','行重量kg','行体积m3','货值不含所列费用'],
+ ['批次','费用编号','费项','币种','金额','分摊方式','确认未重复'],
+ ['流水号','订单号','动作','原销售流水','批次','行号','SKU','币种','件数','实收或退款','本次卖家物流','本次渠道费','退回渠道费']
+];
+const aliases={
+ '批次':'批次号|入库批次|货运批次|采购批号|批号|批次编号|到货批次|入库批号|batch|batchid|batchno|lot|lotid|shipmentid',
+ '行号':'货品行号|入库行号|批次行号|货物行|批内行号|批内行|明细行号|货品行|line|lineid|lineno|batchline',
+ 'SKU':'货号|商品编码|商品编号|商品SKU|货品编码|产品货号|商家编码|sku编码|卖家SKU|sellerSKU|itemcode',
+ '币种':'货币|货币代码|币别|结算币种|currency|currencycode|ccy',
+ '数量':'件数|入库件数|采购数量|入库数量|到货数量|行件数|总件数|units|quantity|qty',
+ '行货值':'整行货值|货值合计|行货款|行采购总额|采购金额|整行采购额|行总货值|采购总额|行货值元|总货值|行采购金额|goodstotal|linetotal|goodscost',
+ '行重量kg':'总重量kg|整行重量kg|总重kg|行总重kg|行总重量kg|重量合计kg|行重kg|总重千克|行重量千克|totalweightkg|weightkg',
+ '行体积m3':'总体积m3|行总体积m3|体积合计m3|总体积立方米|整行体积m3|总方数m3|行体积立方米|cbmtotal|totalvolumem3|volumem3',
+ '货值不含所列费用':'采购额不含所列费用|货值未含费用|货值不含费用|货值不含分摊费|不含所列费用|未含费用|excludesfees',
+ '费用编号':'费用单号|费用ID|费用号|收费编号|费用流水号|费项编号|chargeid|costid|feeid',
+ '费项':'费用名称|费项名称|费用类型|费用项目|费用类别|收费项目|charge|feename|feeitem',
+ '金额':'费用金额|费用总额|本票金额|费用金额元|金额元|整笔费用|费用合计|amount|feeamount',
+ '分摊方式':'分摊依据|分摊口径|分摊规则|分配方式|分摊基准|分配依据|basis|allocationbasis|splitby',
+ '确认未重复':'确认未重复计费|费用未重复|未重复计费|确认未重计|已核无重复|norepeats',
+ '流水号':'流水编号|流水ID|交易流水|交易流水号|业务流水号|事件编号|eventid|txnid|transactionid',
+ '订单号':'订单编号|销售单号|订单ID|订单子号|平台订单号|order|orderid|orderno',
+ '动作':'交易类型|业务动作|事件类型|操作类型|流水类型|业务类型|交易动作|action|eventtype',
+ '原销售流水':'原销售流水号|原销售流水编号|原销售行ID|关联销售流水|originalsaleid|saleeventid',
+ '件数':'交易件数|变动件数|数量|交易数量|出入件数|流水件数|units|qty|quantity',
+ '实收或退款':'实收/退款|实收或退款金额|实收退款金额|本次实收或退款|本次收退款|实收或退款元|行实收或退款|paidOrRefund|receiptOrRefund',
+ '本次卖家物流':'本次物流费|卖家物流|本次卖家运费|本次卖家物流费|本次发退物流|商家承担物流|sellerShipping|sellersfreight',
+ '本次渠道费':'本次平台费|本次渠道费用|本次手续费|本次平台扣费|渠道费|平台费|channelfee|platformfee',
+ '退回渠道费':'退回平台费|实退渠道费|平台费返还|渠道费返还|退还渠道费|返还渠道费|已返平台费|feerebate|feerefund'
+};
+const enums={'币种':['CNY'],'货值不含所列费用':['是'],'确认未重复':['是'],'分摊方式':['货值','数量','重量','体积'],'动作':['销售','退回入库','退回报损','仅退款']};
+const ids=['批次','行号','SKU','费用编号','订单号','流水号','原销售流水'];
+const money=['行货值','金额','实收或退款','本次卖家物流','本次渠道费','退回渠道费'];
+const hints={'行货值':'该行采购总额，未含费用表的金额','行重量kg':'整行合计，单位千克','行体积m3':'整行合计，单位立方米','原销售流水':'销售填无，其他动作填原流水号','实收或退款':'对应本行，填写非负金额','本次卖家物流':'仅新增物流，不重复记头程','退回渠道费':'本次实际返还，销售填 0','行号':'与货品表一致的文本编号','订单号':'同单跨货号请拆开金额逐行填','货值不含所列费用':'核实后填「是」','确认未重复':'核实后填「是」'};
+const constants={'币种':'CNY','货值不含所列费用':'是','确认未重复':'是'};
+const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_()（）/\\\-·]/gu,'');
+const aliasMap=new Map(Object.entries(aliases).map(([key,s])=>[key,new Set([key,...s.split('|')].map(fold))]));
+function suggestions(headers,k){return headers.map((v,i)=>aliasMap.get(k).has(fold(v))?i:null).filter(i=>i!==null);}
+const sample=[
+ {label:'出库及退货',rows:[
+ ['订单编号','交易动作','流水编号','原销售流水号','批次号','货品行号','货号','数量','行实收或退款','本次平台费','退回平台费','本次物流费','币别','用途说明'],
+ ['SO-71','销售','P01','无','JX-8','001','MP-1',2,270,10,0,8,'CNY','合成练习'],
+ ['SO-71','退回入库','P02','P01','JX-8','001','MP-1',1,135,0,5,3,'CNY','合成练习'],
+ ['SO-72','销售','P03','无','JX-8','001','MP-1',2,272,11,0,10,'CNY','合成练习']]},
+ {label:'采购入库明细',rows:[
+ ['入库批次','货号','入库行号','采购数量','行采购总额','整行重量(kg)','总体积(m³)','货值不含费用','货币代码'],
+ ['JX-8','MP-1','001',3,300,2.4,0.12,'是','CNY'],
+ ['JX-8','MP-2','002',2,120,1.2,0.06,'是','CNY']]},
+ {label:'物流账单',rows:[
+ ['费用单号','费用项目','入库批次','费用总额','分摊口径','币别','确认未重复计费'],
+ ['INV-02','头程运费','JX-8',15,'重量','CNY','是']]}
+];
+function makeBook(groups){
+ const path=i=>'xl/worksheets/sheet'+(i+1)+'.xml', key=i=>'rId'+(i+1);
+ const files={
+  '[Content_Types].xml':types([['xl/workbook.xml','spreadsheetml.sheet.main'],...groups.map((g,i)=>[path(i),'spreadsheetml.worksheet'])]),
+  '_rels/.rels':relationships([['rId1','officeDocument','xl/workbook.xml']]),
+  'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+relbase.slice(0,-1)+'"><sheets>'+groups.map((g,i)=>'<sheet name="'+xml(g.label)+'" sheetId="'+(i+1)+'" r:id="'+key(i)+'"/>').join('')+'</sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':relationships(groups.map((g,i)=>[key(i),'worksheet',path(i).slice(3)]))
+ };
+ groups.forEach((g,i)=>{
+  const widths=g.rows[0].map((v,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+Math.max(17,v.length*2+6)+'" customWidth="1"/>').join('');
+  const body=g.rows.map((values,no)=>'<row r="'+(no+1)+'">'+values.map((v,j)=>{
+    const loc='<c r="'+String.fromCharCode(65+j)+(no+1)+'"';
+    return typeof v==='number'?loc+'><v>'+v+'</v></c>':loc+' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  files[path(i)]='<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>'+widths+'</cols><sheetData>'+body+'</sheetData></worksheet>';
+ });
+ return officePackage(files,mime);
+}
+function letter(i){return (i>=26?'A':'')+String.fromCharCode(65+i%26)}
+function visible(el,attr){return ['false','0'].includes(el.getAttribute(attr)||'0')}
+async function fromBook(file,budget){
+ const load=await archive(file,budget), wb=await load('xl/workbook.xml'), links=await load('xl/_rels/workbook.xml.rels');
+ const tabs=kids(one(wb,'sheets'),'sheet');
+ guard(tabs.length>=1&&tabs.length<=3,'每份工作簿限 1 至 3 张表。请把所需的三张表单独另存。');
+ guard(!kids(wb,'externalReferences').length,'请移除外部引用。');
+ const styles=await load('xl/styles.xml',false);
+ const fmts=styles?kids(one(styles,'cellXfs'),'xf').map(el=>integer(el.getAttribute('numFmtId')||'0')):[0];
+ const shared=await load('xl/sharedStrings.xml',false),strings=shared?kids(shared,'si').map(rich):[];
+ const groups=[],targets=new Set(),labels=new Set();
+ for(const item of tabs){
+   const label=plainText(item.getAttribute('name')||''),key=item.getAttributeNS(relbase.slice(0,-1),'id');
+   guard(label&&key&&!labels.has(fold(label)),'请检查工作表是否重名或缺少名称。');labels.add(fold(label));
+   guard((item.getAttribute('state')||'visible')==='visible','存在隐藏工作表，请取消隐藏并核实所有内容。');
+   const refs=Array.from(links.children).filter(x=>x.getAttribute('Id')===key);
+   guard(refs.length===1&&refs[0].getAttribute('Type')===relbase+'worksheet');
+   const path=refs[0].getAttribute('Target').replace(/^\/?xl\//,'');
+   guard(/^worksheets\/[\w-]+\.xml$/.test(path)&&!targets.has(path));targets.add(path);
+   const sheet=await load('xl/'+path);
+   guard(sheet.localName==='worksheet'&&!sheet.getElementsByTagNameNS('*','AlternateContent').length);
+   const all=tag=>Array.from(sheet.getElementsByTagNameNS(ns,tag));
+   const name='工作表 '+(groups.length+1)+' ';
+   guard(!all('mergeCell').length,name+'有合并单元格。先取消合并，逐行补全。');
+   guard(!all('hyperlink').length&&!all('oleObject').length,name+'含链接或对象，请另存纯值。');
+   guard(!all('f').length, name+'含公式'+(all('f')[0]?.parentNode.getAttribute('r')||'')+'，请在副本中选择性粘贴为值。');
+   guard(all('col').every(c=>visible(c,'hidden')&&Number(c.getAttribute('width')||1)>0)&&all('sheetFormatPr').every(c=>visible(c,'zeroHeight')&&Number(c.getAttribute('defaultRowHeight')||1)>0&&Number(c.getAttribute('defaultColWidth')||1)>0),name+'含隐藏列或默认隐藏行，请全部显示后核实。');
+   const grid=one(sheet,'sheetData'),rows=kids(grid,'row');
+   guard(rows.length===grid.children.length&&all('row').length===rows.length&&rows.length<=2001,name+'仅支持首行表头和最多 2,000 行明细。');
+   let headsHere=null,lines=[];
+   for (const [j,row] of rows.entries()){
+    guard(visible(row,'hidden')&&Number(row.getAttribute('ht')||1)>0,name+'有隐藏行，请显示所有行并清除筛选。');
+    const n=integer(row.getAttribute('r'));
+    guard(n===j+1,name+'第 '+(j+1)+' 行缺失或不连续，请移除空行，保留业务先后次序。');
+    const cells=kids(row,'c'),values=[];
+    guard(row.children.length===cells.length&&cells.length<=32,name+'每表最多 32 列（A 至 AF）。');
+    let end=-1;
+    for (const c of cells){
+      const addr=c.getAttribute('r')||'', ref=/^([A-Z]{1,2})([1-9][0-9]*)$/.exec(addr);guard(ref&&+ref[2]===n);
+      const col=Array.from(ref[1]).reduce((n,s)=>n*26+s.charCodeAt(0)-64,0)-1;
+      guard(col<32&&col>end,name+'请移除 AF 列以外的内容，每表最多 32 列。');end=col;
+      guard(Array.from(c.children).every(x=>x.namespaceURI===ns&&['v','is'].includes(x.localName)));
+      guard(!kids(c,'is').length||c.getAttribute('t')==='inlineStr'&&!kids(c,'v').length);
+      guard(c.getAttribute('t')!=='inlineStr'||!kids(c,'v').length);
+      let val;
+      try{val=value(c,strings,fmts,n);}catch(e){throw new UserIssue(name+' '+addr+' 的值或格式不能读取。请将数字改为常规格式，编号改为文本，移除不需要的日期、公式及布尔列。');}
+      if(val===null||val==='')continue;
+      if(typeof val==='string'){budget.text+=val.length;guard(budget.text<=1500000,sizeError)}
+      values[col]=val;
+    }
+    guard(values.length,name+'第 '+n+' 行为空，请移除空行。');
+    if(n===1){
+      headsHere=Array.from(values);
+      guard(headsHere.every(x=>typeof x==='string'&&x.trim()===x&&fold(x)&&x.length<=60&&!/\p{C}/u.test(x))&&new Set(headsHere.map(fold)).size===headsHere.length,name+'须从 A1 开始，连续填写不同的文本表头。检查是否为空、重复或有首尾空格。');
+    }else{
+      guard(values.length<=headsHere.length,name+'第 '+n+' 行有内容在表头以外。');
+      lines.push(values);
+    }
+   }
+   guard(headsHere&&lines.length>0,name+'需要表头及至少一行数据。');
+   groups.push({label,src:file.name,headers:headsHere,lines});
+ }
+ return groups;
+}
+
+function node(kind,text,cls=''){
+ const el=document.createElement(kind);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;
+}
+function message(text,error=false){$('status').textContent=text;$('status').className='msg'+(error?' err':'')}
+function step(index){document.querySelectorAll('.steps li').forEach((el,i)=>el.classList.toggle('now',i===index));}
+function choose(opts,selected,label,cls){
+ const el=node('select',undefined,cls);
+ el.setAttribute('aria-label',label); el.autocomplete='off';
+ for(const [val,title]of opts){const opt=node('option',title);opt.value=val;el.append(opt);}
+ el.value=selected;return el;
+}
+function position(el){el.scrollIntoView({block:'start',behavior:'instant'})}
+let loaded=[],cards=[],errors=[],preview=null,running=false,origin='';
+const str=v=>v && typeof v==='object'?v.raw:String(v??'');
+function invalidate(){
+ $('issues').hidden=true;$('preview').hidden=true;$('save').disabled=true;
+ $('confirmMap').checked=$('confirmBasis').checked=false;
+ $('tables').replaceChildren();$('issueList').replaceChildren();$('exclusions').textContent='';
+ preview=null;errors=[];step(loaded.length?1:0);
+}
+function reset(){
+ loaded=[];cards=[];origin='';$('files').value='';$('cards').replaceChildren();$('mapping').hidden=true;
+ invalidate();message('');
+}
+function showErrors(list){
+ errors=list;$('issues').hidden=false;
+ $('issueTitle').textContent='先修正 '+errors.length+' 项，再预检';
+ const li=$('issueList');li.replaceChildren();
+ for(const e of errors.slice(0,100))li.append(node('li',e));
+ if(errors.length>100)li.append(node('li','其余问题见完整 TXT。'));
+ $('issueTitle').focus();position($('issues'));
+}
+function chooseSheet(fields){
+ const score=loaded.map(sheet=>fields.filter(f=>suggestions(sheet.headers,f).length===1).length);
+ const best=Math.max(...score);
+ return score.filter(n=>n===best).length!==1||best<Math.ceil(fields.length/2)?'':String(score.indexOf(best));
+}
+function drawCard(i){
+ const name=names[i],fields=heads[i],card=node('div',undefined,'card'),line=node('div',undefined,'cardhead'),count=node('span','待选表','badge pending');
+ const menu=choose([['','选择工作表'],...loaded.map((s,j)=>[String(j),(j+1)+' · '+s.label+'（'+s.lines.length+' 行）'])],chooseSheet(fields),name+'表来源','sourcepick');
+ line.append(node('h3',name+'表'),count);
+ const area=node('div'),note=node('small',undefined,'extra');
+ card.append(line,menu,area,note);
+ const group={menu,columns:[]};
+ function reload(){
+  invalidate();
+  note.textContent='';area.replaceChildren();group.columns=[];
+  if(menu.value===''){count.textContent='待选表';count.className='badge pending';return;}
+  const sheet=loaded[Number(menu.value)];
+  area.append(node('small',sheet.src+' / '+sheet.label,'help'));
+  area.style.overflowWrap='anywhere';
+  function highlight(){
+    const vals=group.columns.map(el=>el.value);
+    const open=vals.filter(v=>v==='').length;
+    const actual=vals.filter(v=>v!==''&&v!=='const');
+    const excluded=sheet.headers.filter((_,j)=>!actual.includes(String(j)));
+    const dupes=actual.length!==new Set(actual).size;
+    const fill=vals.filter(v=>v==='const').length;
+    count.className='badge'+(dupes||open||fill?' pending':'');
+    count.textContent=dupes?'请检查重复列':open?open+' 列待选':fill?fill+' 列统一填值':'已选 '+vals.length+' 列';
+    note.textContent=excluded.length?'不会导出 '+excluded.join('、'):'';
+  }
+  fields.forEach((key,j)=>{
+   const opts=[['','请指定原列'],...sheet.headers.map((h,col)=>[String(col),letter(col)+' · '+h])];
+   const hits=suggestions(sheet.headers,key);
+   const risky=key==='货值不含所列费用'?/已含运|已含头程|包含运|是否含|含运输费|^含运|含头程吗/:key==='币种'?/币|货币|currency|usd|eur|美金|日元|港元|krw|jpy|hkd|澳元|外汇|[$€£]/i:key==='确认未重复'?/重复/ : null;
+   if(!hits.length&&constants[key]&&!sheet.headers.some(v=>risky&&risky.test(fold(v))))opts.push(['const','经核实整列填「'+constants[key]+'」']);
+   const el=choose(opts,hits.length===1?String(hits[0]):'',name+' / '+key,'');
+   el.id='col-'+i+'-'+j; group.columns.push(el);
+   const row=node('label',undefined,'field'), hint=node('small');
+   const explain=()=>{
+    const v=el.value;
+    el.classList.toggle('missing',v===''||v==='const');
+    hint.textContent=(v==='const'?'全列将填「'+constants[key]+'」，请核对每行。':v===''?hits.length>1?'多列相似，请人工区分。':'尚未选择。':'首行样本 '+(str(sheet.lines[0][Number(v)]).slice(0,56)||'（空）')+'。')+' '+(hints[key]||'');
+    el.title=el.selectedOptions[0]?.textContent||'';
+   };
+   explain();el.onchange=()=>{invalidate();explain();highlight()};
+   row.append(node('span',key),el,hint);area.append(row);
+  });
+  highlight();
+ }
+ menu.onchange=reload;reload();$('cards').append(card);return group;
+}
+async function ingest(list,demoMode=false){
+ if(running)return;
+ reset();running=true;
+ $('selectFiles').disabled=$('demo').disabled=true;
+ try{
+  message('正在本机读取工作表…');
+  guard(list.length>=1&&list.length<=3,'一次选取 1 至 3 个 XLSX 文件，共三张表。');
+  guard(list.reduce((s,f)=>s+f.size,0)<=4000000,'文件总计超过 4 MB，请另存精简的三表。');
+  guard(new Set(list.map(f=>fold(f.name))).size===list.length,'请先将同名文件改成可区分的名称。');
+  const budget={text:0,unpacked:0};
+  const imported=[];
+  for(const [i,file] of list.entries()){
+   try{imported.push(...await fromBook(file,budget))}
+   catch(err){throw new UserIssue('文件 '+(i+1)+' / '+(err instanceof UserIssue?err.message:format))}
+  }
+  guard(imported.length===3,'共读到 '+imported.length+' 张工作表。请选择货品、费用、流水各一张，可同时选择多个文件。');
+  loaded=imported;origin=demoMode?'合成样例':'本地文件';
+  cards=heads.map((_,i)=>drawCard(i));
+  $('mapping').hidden=false;message(origin+'已读取。'+loaded.map((s,i)=>'表 '+(i+1)+'「'+s.label+'」'+s.lines.length+' 行').join(' · '));
+  position($('status'));
+ }catch(e){
+  reset();message('没有生成结果。修正副本后再选一次。',true);
+  showErrors([e instanceof UserIssue?e.message:format]);
+ }finally{running=false;$('selectFiles').disabled=$('demo').disabled=false}
+}
+function incompatible(k,h){
+ const s=fold(h);
+ if(['行重量kg','行体积m3','行货值'].includes(k)&&/单件|每件|单位重量|单位体积|单价|件均|单重|单品单价|^unit(cost|weight|volume|price)/.test(s))
+   return '请改用整行合计，不能把单价、单件重量或体积当作整行。';
+ if(['数量','件数'].includes(k)&&/(?:箱|吨|斤|磅|kg|克|箱数|百件|千件|万件|箱量|托数|托盘数|pallets?|cartons?)$/.test(s))
+   return '按单件填写数量，请先核对箱规与单位。';
+ if(k==='行重量kg'&&(/(吨|磅|毫克|斤|(?<!千)克|(?<!k)g|ton|oz|lbs?|grams?|pounds?)$/.test(s)||/体积|件数|数量/.test(s)))
+   return '目标为整行千克，请先换算并核实原列单位。';
+ if(k==='行体积m3'&&(/(立方厘米|立方毫米|cm3|mm3|dm3|ft3|in3|升|毫升|litres?|liters?|ml|l)$/.test(s)||/重|件数|数量/.test(s)))
+   return '目标为整行立方米，请先换算并核实原列单位。';
+ if(money.includes(k)&&/(?:分|分币|角|厘|毫|块钱分|cents?|fen|jiao|fens|rmbcents?|penn(?:y|ies)|centimes?|千元|万元|亿元|w元|元万|元千|元件|元每件|元kg|元吨|元单|元箱|元个|元套)$|人民币分|美分|美元|美金|港元|日元|日币|欧元|澳元|韩元|英镑|泰铢|加元|港币|新币|卢布|林吉特|越南盾|新台币|USD|EUR|JPY|HKD|AUD|GBP|KRW|TWD|CAD|SGD|MXN|RUB|BRL|MYR|THB|VND|IDR|CHF|INR|[$¢€£₩]|单位[:：]?(?:分|角|cent|fen)/i.test(s))
+   return '请使用已核实的人民币元金额，不能直接填外币或分。工具不换汇。';
+ if(k==='货值不含所列费用'&&/(已含|包含|^含|含运费吗|是否含)/.test(s))return '该列含义可能相反。请在副本中单独核实并填写「货值不含所列费用」。';
+ if(k==='确认未重复'&&/已重复|是否重复|^重复/.test(s))return '请先核实是否存在重复，再在原表填写「确认未重复」。';
+ return '';
+}
+function checkCell(k,val){
+ const s=str(val);
+ if(!s)return '不能为空，已确认无费用请填 0。';
+ if(s.trim()!==s||[...s].length>48||/\p{C}/u.test(s)||/^[+\-=@]/.test(s.normalize('NFKC')))return '须为 1 至 48 字，无首尾空格、控制符或特殊起始符。';
+ if(ids.includes(k)&&typeof val!=='string')return '编号或货号须为文本，请核对原始单号与前导零后重新导入。';
+ if((k==='订单号'||k==='流水号')&&s==='无')return '不能填占位字「无」。';
+ if(enums[k]&&!enums[k].includes(s))return '只接受「'+enums[k].join('」「')+'」。请先核实实际口径。';
+ if(['数量','件数'].includes(k)&&!/^\d{1,9}$/.test(s))return '须为整件，最多 9 位。';
+ if(['行重量kg','行体积m3'].includes(k)&&!/^\d{1,9}(\.\d{1,6})?$/.test(s))return '请填整行的正数，整数最多 9 位，小数最多 6 位。';
+ if(money.includes(k)&&!/^\d{1,9}(\.\d{1,2})?$/.test(s))return '人民币填非负金额，整数最多 9 位、小数最多 2 位，不自动取整。';
+ if(['数量','行货值','行重量kg','行体积m3','金额'].includes(k)&&Number(s)<=0)return '须大于 0。';
+ return '';
+}
+const join=parts=>JSON.stringify(parts);
+const fen=s=>Number(s.split('.')[0])*100+Number(((s.split('.')[1]||'')+'00').slice(0,2));
+function matchRefs(data){
+ const issues=[], lots=new Map(), goods=new Map(),billed=new Set(),charged=new Set(),fees=new Set();
+ const sales=new Map(), salesByOrder=new Set(), seen=new Set();
+ let incoming=0,pairs=0,moves=0;
+ const err=(sheet,i,msg)=>issues.push(names[sheet]+'表第 '+(i+2)+' 行 / '+msg);
+ data[0].forEach(([lot,line,sku,,qty],i)=>{
+   const k=join([lot,line]);
+   if(goods.has(k))err(0,i,'同批次行号重复，请改用唯一行号。');
+   goods.set(k,{sku,stock:+qty});
+   incoming+=+qty;lots.set(lot,(lots.get(lot)||0)+1);
+ });
+ if(incoming>200000)issues.push('货品表 / 合计超过 20 万件。只可按互不关联的批次分开处理。');
+ data[1].forEach(([lot,id,type,,amount],i)=>{
+   if(!lots.has(lot))err(1,i,'批次在货品表中不存在。');
+   const idkey=join([lot,id]), amountKey=join([lot,type.normalize('NFKC').toUpperCase().toLowerCase(),fen(amount)]);
+   if(billed.has(idkey))err(1,i,'同批次费用编号重复。');
+   if(charged.has(amountKey))err(1,i,'同批、同费项、同金额。核实原票，两笔不同费用须在费项中注明独立单号。');
+   billed.add(idkey);charged.add(amountKey);fees.add(lot);
+   pairs+=lots.get(lot)||0;
+ });
+ if(pairs>10000)issues.push('费用表 / 分摊明细超过 1 万行，请按互不关联的完整批次拆分。');
+ const missing=new Set();
+ data[0].forEach(([lot],i)=>{if(!fees.has(lot)&&!missing.has(lot)){missing.add(lot);err(0,i,'该批次没有对应费用，请核对批次并补齐。')}});
+ data[2].forEach(([id,order,act,sale,lot,line,sku,,qty,amount,,charge,rebate],i)=>{
+   const bad=m=>err(2,i,m);
+   if(seen.has(id))return bad('流水号重复，请逐笔检查。');
+   seen.add(id);
+   const item=goods.get(join([lot,line])), n=Number(qty);
+   if(!item||item.sku!==sku)return bad('货品表中的批次、行号与 SKU 三项对不上。');
+   moves+=n;
+   if(act!=='仅退款'&&n<=0)return bad('销售或实物退回须填正件数。');
+   if(act==='销售'){
+    if(sale!=='无'||fen(rebate)!==0)return bad('销售时原销售流水填「无」，退回渠道费填 0。');
+    const k=join([order,lot,line]);
+    if(salesByOrder.has(k))return bad('同一订单的批次行重复销售，请检查独立发货子单与分行金额。');
+    if(item.stock<n)return bad('该批次行可售库存不足，核对出库顺序及回库时点。');
+    salesByOrder.add(k);item.stock-=n;
+    sales.set(id,{order,lot,line,sku,qty:n,paid:fen(amount),fees:fen(charge)});
+   }else{
+    const rec=sales.get(sale);
+    if(!rec||rec.order!==order||rec.lot!==lot||rec.line!==line||rec.sku!==sku)return bad('原销售尚未发生，或订单、批次、行号、SKU 不一致。');
+    if(act==='仅退款'&&(qty!=='0'||fen(amount)===0))return bad('仅退款应为 0 件且退款金额为正。');
+    if(n>rec.qty)return bad('退货件数超过该笔原销售尚可退货的数量。');
+    if(fen(amount)>rec.paid)return bad('累计退款超过该笔原销售实收。');
+    if(fen(rebate)>rec.fees)return bad('累计退回渠道费超过该笔原销售的渠道费。');
+    rec.qty-=n;rec.paid-=fen(amount);rec.fees-=fen(rebate);
+    if(act==='退回入库')item.stock+=n;
+   }
+ });
+ if(moves>400000)issues.push('流水表 / 出入合计超过 40 万件。');
+ return issues;
+}
+
+function pageTable(host,idx,rows,adj){
+ const box=node('div',undefined,'grid'),head=node('div',undefined,'labelbar');
+ head.append(node('h3',names[idx]+' · '+rows.length+' 行'));
+ const buttons=node('div',undefined,'row');
+ const prev=node('button','上页','ghost small'),next=node('button','下页','ghost small'),label=node('small');
+ let start=0;
+ function show(){
+   const table=node('table'),thead=node('thead'),tr=node('tr'),body=node('tbody');
+   ['行次',...heads[idx]].forEach(t=>tr.append(node('th',t)));thead.append(tr);
+   rows.slice(start,start+10).forEach((r,i)=>{
+     const t=node('tr');
+     [String(start+i+2),...r].forEach(v=>t.append(node('td',v)));
+     body.append(t);
+   });
+   table.append(thead,body);box.replaceChildren(table);
+   prev.disabled=start===0;next.disabled=start+10>=rows.length;
+   label.textContent=(start+1)+' – '+Math.min(rows.length,start+10)+' / '+rows.length;
+ }
+ prev.onclick=()=>{if(start>=10){start-=10;show()}};
+ next.onclick=()=>{if(start+10<rows.length){start+=10;show()}};
+ if(rows.length>10){buttons.append(prev,label,next);head.append(buttons)}
+ host.append(head,node('small',adj),box);show();
+}
+function snapshot(){return JSON.stringify(cards.map(x=>[x.menu.value,x.columns.map(y=>y.value)]))}
+function verify(){
+ invalidate();
+ const issues=[], used=new Set(), data=[],notes=[], sources=[];
+ for(const [i,card]of cards.entries()){
+   const id=card.menu.value;
+   if(id===''){issues.push(names[i]+'表 / 请选择工作表。');continue;}
+   if(used.has(id)){issues.push(names[i]+'表 / 这张工作表已用过，请更换。');continue;}
+   used.add(id);
+   const src=loaded[Number(id)], fields=heads[i], choices=card.columns.map(col=>col.value);
+   const cols=new Set();
+   sources[i]='来源 '+src.src+' / '+src.label;
+   if(!src.lines.length||src.lines.length>maxLines[i])issues.push(names[i]+'表 / 至少 1 行，最多 '+maxLines[i]+' 行。');
+   let ready=true;
+   for(const [j,value] of choices.entries()){
+    if(value===''){issues.push(names[i]+'表 / '+fields[j]+' 还没有选择原列。请匹配或在副本中补列。');ready=false;continue;}
+    if(value==='const'){
+      guard(constants[fields[j]]&&!suggestions(src.headers,fields[j]).length);
+      notes.push(names[i]+'表「'+fields[j]+'」统一填「'+constants[fields[j]]+'」');continue;
+    }
+    const k=Number(value);
+    const conflict=incompatible(fields[j],src.headers[k]);
+    if(conflict){issues.push(names[i]+'表 / '+letter(k)+' 列对应「'+fields[j]+'」。'+conflict);ready=false;}
+    if(cols.has(k)){issues.push(names[i]+'表 / '+letter(k)+' 列重复使用，逐项核对来源。');ready=false;}
+    cols.add(k);
+   }
+   const excluded=src.headers.filter((_,j)=>!cols.has(j));
+   if(excluded.length)notes.push(names[i]+'表不导出「'+excluded.join('、')+'」');
+   if(!ready)continue;
+   data[i]=src.lines.map((r,n)=>choices.map((key,j)=>{
+     const val=key==='const'?constants[fields[j]]:r[Number(key)];
+     const alert=checkCell(fields[j],val);
+     if(alert)issues.push(names[i]+'表 '+letter(Number(key))+(n+2)+' / '+fields[j]+'：'+alert);
+     return str(val);
+   }));
+ }
+ if(!issues.length)issues.push(...matchRefs(data));
+ if(issues.length){showErrors(issues);return;}
+ const file=makeBook(data.map((rows,i)=>({label:names[i],rows:[heads[i],...rows]})));
+ if(file.size>4000000){showErrors(['整理结果超过 4 MB，请按互不关联的完整批次拆分。']);return;}
+ data.forEach((rows,i)=>pageTable($('tables'),i,rows,sources[i]));
+ $('exclusions').textContent=notes.length?notes.join('。')+'。':'全部原列均会导出，没有整列填值。';
+ preview={file,state:snapshot()};$('preview').hidden=false;step(2);
+ $('previewTitle').focus();position($('preview'));
+}
+function readyToSave(){
+ return !running&&preview&&snapshot()===preview.state&&$('confirmMap').checked&&$('confirmBasis').checked;
+}
+$('save').onclick=()=>{
+ if(!readyToSave()){invalidate();return;}
+ download(preview.file,'seller-ready.xlsx');
+ $('save').textContent='再次下载 XLSX';
+};
+for(const id of ['confirmBasis','confirmMap'])$(id).onchange=()=>{$('save').disabled=!readyToSave()};
+$('validate').onclick=()=>{try{$('save').textContent='下载整理好的 XLSX';verify()}catch(e){invalidate();showErrors(['未能生成工作簿，请清空后用普通三表重新开始。'])}};
+$('clear').onclick=()=>{reset();position($('picker'))};
+$('files').onchange=e=>{const files=Array.from(e.target.files);if(files.length)ingest(files)};
+$('selectFiles').onclick=()=>$('files').click();
+$('demo').onclick=()=>ingest([new File([makeBook(sample)],'demo.xlsx')],true);
+$('sample').onclick=()=>download(makeBook(sample),'demo.xlsx');
+$('blank').onclick=()=>download(makeBook(names.map((label,i)=>({label,rows:[heads[i]]}))),'seller-blank.xlsx');
+$('report').onclick=()=>download(new Blob(['\ufeff卖家三表预检 · 请在副本中修正，修正后重新选取文件。\r\n',errors.join('\r\n')],{type:'text/plain;charset=utf-8'}),'seller-check.txt');
+for(const type of ['dragover','drop'])window.addEventListener(type,e=>e.preventDefault());
+$('zone').ondragover=e=>{e.preventDefault();$('zone').classList.add('over')};
+$('zone').ondragleave=()=>$('zone').classList.remove('over');
+$('zone').ondrop=e=>{e.preventDefault();$('zone').classList.remove('over');const files=Array.from(e.dataTransfer.files);if(files.length)ingest(files)};
+window.addEventListener('pagehide',reset);
+reset();
+
+</script>
+</body></html>

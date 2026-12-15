@@ -2,6 +2,12 @@
 
 [简体中文](README.zh-CN.md)
 
+## Why does the same CNY 110 refund change margin by CNY 93.45?
+
+[Explore the return and write-off workbooks](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/) · [Prepare three Excel sheets locally](https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/) · [Demo and offline examples](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0)
+
+Chinese practice materials with synthetic data. Map CNY workbook columns in your browser. This prepares data without calculating payouts.
+
 ## Is a CNY 139 sale still profitable after freight?
 
 [Try the same shipment by volume and by weight](https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#lot) · [Alternative host and offline copy](https://dapetpet.itch.io/seller-cost-lab) · [Video and worked files](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-cost-lab-v1.0.0)
