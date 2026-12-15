@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- SkillPay Free Tools Public Use License 1.0; Copyright (c) 2026 SkillPay Free Tools contributors. See skills/commerce-profit-lite/LICENSE in the source repository. -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vrUI3KmeXgsVW7TsOqc1HewJEwqidBnK5+9K5DugZBU=' 'sha256-DCfaqPOueC5N1aR0RI525Jrs7WWgD7V0bPTmLzIxU3I=' 'sha256-QO1pEv5tDS4d29wNU3c1JEmnDPglfIk/EeQHgn9QW8o='; base-uri 'none'; form-action 'none'">
 
 
 <style>
@@ -15,13 +15,109 @@
 .sp-next .sp-links a,.sp-next a{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:620;min-width:0;padding:6px 0;background:transparent;line-height:1.55}
 .sp-next .sp-links a:hover,.sp-next a:hover{color:#087e79}.sp-next a:focus-visible{outline:3px solid #128984;outline-offset:2px}
 @media print{.sp-next{display:none!important}}
+#lot,#lot *{box-sizing:border-box}
+#lot{background:#fff;color:#133532;font:16px/1.55 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;border:1px solid #c9d5ce;border-radius:18px;padding:clamp(14px,3.2vw,28px);margin:26px auto;max-width:890px;text-align:left;box-shadow:0 6px 24px #283c3007;scroll-margin-top:10px}
+#lot [hidden],#lot[data-lang="en"] .lc-zh,#lot[data-lang="zh"] .lc-en,.lcjump[data-lang="en"] .lc-zh,.lcjump[data-lang="zh"] .lc-en{display:none!important}
+#lot p{font:inherit;color:#3a554e;margin:8px 0}#lot h2{font-size:clamp(22px,3vw,32px);font-weight:720;line-height:1.26;margin:8px 0 13px;color:#133532}#lot h3{font-size:20px;font-weight:710;margin:18px 0 6px;border-top:1px solid #e3ebe4;padding-top:14px}
+#lot .lc-tag{font:700 13px/1.4 system-ui;letter-spacing:.09em;color:#0b7565}
+#lot .lc-strip{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:18px 0 12px;border-top:2px solid #0f685c;padding-top:14px}
+#lot .lc-strip b{font-size:18px}
+#lot .lc-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}
+#lot .lc-actions>a,#lot button,.lcjump a{border:1px solid #9bbab0;border-radius:10px;background:#f4f9f5;padding:10px 14px;color:#0a5d51;font:650 15px/1.4 system-ui,'Microsoft YaHei',sans-serif;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;cursor:pointer;max-width:100%;margin:0;width:auto;text-align:left}
+#lot button.green,#lot #lc-download,.lcjump .jump{background:#075b51;color:white;border-color:#075b51}
+#lot button:hover,#lot .lc-actions>a:hover,.lcjump a:hover{background:#13423e;color:#fff}
+#lot button[disabled]{opacity:.6;cursor:default}
+#lot summary{font-size:15px;cursor:pointer;color:#0a5d51;font-weight:670;line-height:1.5}
+#lot details{margin:14px 0 0;background:#f7f7f1;padding:12px 14px;border-radius:10px;border:0}
+#lot details input{font:14px/1.5 system-ui;max-width:100%;margin:10px 0;padding:8px}
+#lot .lc-grid,#lot .lc-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#lot .lc-grid label{display:grid;align-content:space-between;gap:5px;min-width:0;padding:0;margin:0;border:none;cursor:default;background:none;font:600 14px/1.4 system-ui;color:#284741}
+#lot .lc-grid input,#lot select{font-size:17px;padding:10px 12px;border:1px solid #9eb5ab;background:#fff;color:#12342f;border-radius:9px;min-height:46px;box-sizing:border-box;width:100%;min-width:0;margin:0}
+#lot :focus-visible,.lcjump a:focus-visible{outline:3px solid #c05a21;outline-offset:2px}
+#lot .lc-mini{font-size:14px;color:#365c53;align-self:end;padding:5px 0}
+#lot .lc-mini b{display:block;color:#084e43;font-size:19px}
+#lot .lc-highlight{border-left:4px solid #297564;background:#ecf7ef;padding:12px 14px;color:#155248;font-size:17px;font-weight:650}
+#lot .lc-highlight:empty,#lot .lc-error:empty{display:none}
+#lot .lc-error{color:#90271a;background:#fff2eb;font-weight:650;padding:12px;margin:8px 0;border-radius:8px}
+#lot .lc-note,#lot details p{color:#4b5e59;font-size:14px;line-height:1.65}
+#lot .lc-check{cursor:pointer;display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;background:#f7f5eb;border-radius:10px;padding:12px;margin:14px 0 0}
+#lot input[type="checkbox"]{flex:0 0 20px;margin:2px 0 0;width:20px;height:20px;accent-color:#075b51}
+#lot #lc-out{scroll-margin-top:16px}
+#lot .lc-kpi>div{background:#e8f3ed;padding:16px;border-radius:12px;color:#0e5346}
+#lot .lc-kpi>div+div{background:#f4f0e7;color:#654a21}
+#lot .lc-kpi .loss{background:#fcece4;color:#97330a}
+#lot .lc-kpi small{font-size:14px;font-weight:650}
+#lot .lc-kpi strong{font-size:clamp(22px,5vw,32px);line-height:1.2;display:block;margin-top:8px;letter-spacing:-.015em}
+#lot #lc-list>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:7px 0;border-bottom:1px solid #d9e5dd;font-size:15px;line-height:1.5}
+#lot #lc-eq{font-weight:650;color:#173e36}
+.lcjump{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0;max-width:100%;overflow-wrap:anywhere}
+#lc-old{display:flex;align-items:flex-start;margin:13px 0;gap:8px;background:#f5f5e8;border-radius:8px;padding:10px;font-size:14px;cursor:pointer;line-height:1.5}
+#lc-old input{width:21px;height:21px;flex:0 0 21px;margin:0}#lc-old[hidden]{display:none}
+@media(max-width:540px){#lot .lc-grid{grid-template-columns:minmax(0,1fr)}#lot .lc-actions{gap:6px}#lot .lc-actions>a,#lot button,.lcjump a{font-size:14px;padding:10px 9px}#lot .lc-kpi>div{padding:12px}#lot .lc-kpi{gap:7px}#lot .lc-strip{margin:15px 0 9px}#lot .lc-strip b{font-size:16px}}
+@media(max-width:370px){#lot .lc-kpi{grid-template-columns:minmax(0,1fr)}}
+
 </style><title>电商利润试算｜退款、物流与平台费怎么算</title><meta name="description" content="在本机用明确的收入和成本输入试算经营结果。"><link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/commerce-profit/"><link rel="alternate" hreflang="zh-CN" href="https://dapetpet.github.io/skillpay-free-tools/commerce-profit/"><link rel="alternate" hreflang="en" href="https://dapetpet.github.io/skillpay-free-tools/en/commerce-profit/"><link rel="alternate" hreflang="x-default" href="https://dapetpet.github.io/skillpay-free-tools/commerce-profit/"><style>:root{color-scheme:light;--p14-bg:#f5f2e9;--p14-ink:#1e302c;--p14-muted:#53605a;--p14-line:#bac4b4;--p14-card:#fcfbf4;--p14-accent:#d2ef76}body{margin:0;background:var(--p14-bg);color:var(--p14-ink);font-family:"Instrument Sans","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}.p14-nav,.p14-foot,.p14-main{width:min(1180px,calc(100% - 88px));margin:0 auto;box-sizing:border-box}.p14-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--p14-ink);line-height:1.5}.p14-nav a,.p14-foot a{color:var(--p14-ink);text-decoration:none}.p14-nav nav,.p14-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.p14-nav nav a:hover,.p14-foot a:hover,.p14-card a:hover,.p14-case a:hover{text-decoration:underline;text-underline-offset:4px}.p14-brand{font-weight:800;display:inline-flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.025em}.p14-brand:before{content:"";width:27px;height:27px;border-radius:5px;background:linear-gradient(107deg,#1e302c 0 30%,#d2ef76 31% 45%,#1e302c 46% 51%,#d2ef76 52% 65%,#1e302c 66%)}.p14-nav nav a{font-size:14px}.p14-lang{border:1px solid #788576;padding:4px 9px;border-radius:4px}.p14-foot{border-top:1px solid var(--p14-line);font-size:13px;padding:19px 0 30px;justify-content:space-between;margin-top:30px;color:var(--p14-muted)}.p14-main{line-height:1.6}.p14-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(225px,.6fr);align-items:center;gap:36px;padding:44px 0 30px}.p14-hero h1,.p14-heading h1{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.06em;color:var(--p14-ink);margin:0 0 14px;font-family:"Bricolage Grotesque","Microsoft YaHei UI",sans-serif}.p14-hero p,.p14-heading p{margin:0;color:var(--p14-muted);font-size:clamp(16px,1.55vw,20px);max-width:760px}.p14-feature{display:block;border-left:4px solid #587043;padding:14px 15px;color:var(--p14-ink);text-decoration:none;background:#e7ecda}.p14-feature strong{display:block;font-size:clamp(18px,2vw,25px);margin:4px 0}.p14-feature span{font-size:13px}.p14-title{margin:13px 0;font-size:22px}.p14-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 35px}.p14-card,.p14-case{border:1px solid var(--p14-line);border-radius:8px;background:var(--p14-card);padding:20px;min-width:0;box-sizing:border-box}.p14-card{border-top:6px solid var(--stripe,#a2bf81);display:flex;flex-direction:column}.p14-card h3,.p14-case h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;line-height:1.32;margin:5px 0 8px}.p14-card h3 a,.p14-case a{color:var(--p14-ink);text-decoration:none}.p14-card p,.p14-case p{margin:0 0 13px;color:var(--p14-muted)}.p14-k{font-size:12px;font-weight:700;color:#526248}.p14-link{font-size:14px;font-weight:700;margin-top:auto;color:var(--p14-ink);text-decoration:underline;text-underline-offset:3px}.p14-heading{padding:40px 0 18px}.p14-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 35px}.p14-case{border-left:4px solid var(--stripe,#a2bf81);scroll-margin-top:20px}.p14-case b{display:block;color:var(--p14-ink);font-size:13px}.p14-how{border-block:1px solid var(--p14-line);padding:12px 0 17px;margin:15px 0 10px}.p14-how p{margin:4px 0}.p14-nav a:focus-visible,.p14-foot a:focus-visible,.p14-main a:focus-visible{outline:3px solid #537943;outline-offset:3px}@media(max-width:780px){.p14-nav,.p14-foot,.p14-main{width:calc(100% - 36px)}.p14-nav{gap:12px;flex-wrap:wrap}.p14-nav nav{gap:10px}.p14-hero{grid-template-columns:1fr;gap:17px;padding:27px 0 15px}.p14-grid,.p14-cases{grid-template-columns:1fr}.p14-feature{padding:9px 12px}.p14-card,.p14-case{padding:16px}.p14-foot{gap:8px}.p14-heading{padding:30px 0 16px}}
 </style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#commerce-profit">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/commerce-profit/">English</a></nav></div>
 
-<main><section class="intro"><p class="kicker">电商单笔贡献利润计算器</p><h1>这单实际留下多少钱？</h1><p>填入一单同款商品的实收、退款、进货与履约成本，查看贡献利润和利润率。</p></section><div class="grid">
-<form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">已退货款总额<input name="refund" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">已恢复可售库存的件数<input name="restocked" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">单件商品成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向买家实收净运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家实际承担运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">实际净渠道费<input name="channelFee" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家承担的其他税费<input name="sellerTax" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">计算单笔利润</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
+<main><section class="intro"><p class="kicker">电商单笔贡献利润计算器</p><h1>这单实际留下多少钱？</h1><p>填入一单同款商品的实收、退款、进货与履约成本，查看贡献利润和利润率。</p></section><div class="lcjump" data-lang="zh"><a href="#lot" class="jump"><span class="lc-zh">按整行算到仓成本、利润与保本价 ↓</span><span class="lc-en">Use exact line cost and break-even ↓</span></a></div><div class="grid">
+<form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><p class="muted">件均数乘回件数可能差几分。已知整行金额时，请用<a href="#lot">整行核算</a>，不要填展示均价。</p><div class="formgrid"><label class="field">币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">已退货款总额<input name="refund" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">已恢复可售库存的件数<input name="restocked" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">单件商品成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向买家实收净运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家实际承担运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">实际净渠道费<input name="channelFee" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家承担的其他税费<input name="sellerTax" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><label id="lc-old" hidden><input type="checkbox" id="lc-old-rate">我确认这是原始人民币单价，并非四舍五入的件均数。仅整单取整一次。有回库或头程尾差请使用整行模式。</label><div class="actions"><button type="submit">计算单笔利润</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
 <aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div></aside></div>
-<div class="how"><section><h2>计算口径</h2><p>同款、同币种，一次算一条订单。单价不含代收税，退款只填货款。净运费另扣已退运费，渠道费扣除已退手续费。仅可再次出售的退货才减少商品成本。</p><p>商品净额＝折后单价 × 件数 − 已退货款。净收入＝商品净额＋实收净运费。耗用成本＝（件数 − 已恢复库存件数）× 单件成本。贡献利润＝净收入 − 耗用成本 − 卖家运费 − 渠道费 − 卖家税费。</p></section><section><h2>算一遍示例</h2><p>3 件各 40.00，退货款 20.00。1 件恢复库存，单件成本 12.50。加净运费 3.00 后收入 103.00；扣耗用成本 25.00、其他成本 14.00，留下 64.00，利润率 62.14%。</p><p>全退且净收入为零时利润率无分母，显示空值；亏损按负数显示。代收的销项税不计收入。未计广告、固定房租和跨期调整。某项未知时请先查订单或发票。</p></section></div><aside class="sp-next"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/">免费对比 · 拼柜运费按体积还是重量分？</a><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/store-settlement/">免费核对结算字段</a></div><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">全额退款，为什么这单还亏了 6 元？</strong><span class="sp-copy">免费页试算单行。示例里平台费与物流费没有退，整单仍亏 6 元。正式版用订单和成本表逐单、按 SKU 和币种汇总贡献利润。7 笔中 3 笔资料不足，另列待核。</span><small>订单贡献利润与SKU汇总 · Python 3.9+</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215846709&amp;merchantCode=office-trade-tools">支付宝 ¥29.90 ↗</a><a rel="noreferrer noopener" href="https://www.workbuddy.cn/share/asset?shareCode=BBiKasCtRoO6GTz0VNTb9V&amp;sig=g_jhzsBOv1DxE0yZ">WorkBuddy ¥29 ↗</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside><aside style="display:block;clear:both;grid-column:1/-1;margin:26px 0 12px;padding:18px 20px;background:#eff5ee;color:#183d32;border-left:4px solid #26614b;border-radius:4px;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left"><strong style="display:block;font-size:1.08em;margin-bottom:6px">报价和利润里漏算了运费吗？</strong>先拆分实际运费，把件均费用加入同币种成本。已含该费用的到仓价请勿重复计入。 <a href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">免费算件均头程</a>　<a href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">算外箱体积</a></aside></main>
+<section id="lot" data-lang="zh" aria-labelledby="lc-head">
+<div class="lc-tag">CNY　/　<span class="lc-zh">单批单品 · 免费本机试算</span><span class="lc-en">One lot · One item · Local</span></div>
+<h2 id="lc-head"><span class="lc-zh">头程算到单件，这一单赚多少？</span><span class="lc-en">From inbound freight to order profit</span></h2>
+<p><span class="lc-zh">先分运费，再带入整行金额。也可以载入示例，或打开之前保存的交接文件。</span><span class="lc-en">Split freight first. Use the entire line amount, load an example or open a local handoff file.</span></p>
+<div class="lc-actions"><button type="button" id="lc-v" class=""><span class="lc-zh">示例 · 按体积</span><span class="lc-en">Example · Volume</span></button><button type="button" id="lc-w" class=""><span class="lc-zh">示例 · 按重量</span><span class="lc-en">Example · Weight</span></button><button type="button" id="lc-odd" class=""><span class="lc-zh">试试 1 分尾差</span><span class="lc-en">Try a 1¢ split</span></button></div>
+<details id="lc-load"><summary><span class="lc-zh">打开本机交接文件（JSON）</span><span class="lc-en">Open a local handoff file (JSON)</span></summary>
+<p><span class="lc-zh">仅用本工具导出的交接文件，最大 32 KiB。打开后核对日期、批次及版本，文件可被编辑，核验不代表来源真实。</span><span class="lc-en">Use a file from this tool, up to 32 KiB. Check date, lot and version. Files can be edited. Validation cannot authenticate the source.</span></p>
+<input id="lc-file" type="file" accept=".json,application/json" aria-label="JSON"><p role="status" id="lc-preview"></p><button type="button" id="lc-apply" class="green"><span class="lc-zh">确认导入并替换试算</span><span class="lc-en">Confirm and replace trial</span></button></details>
+<div class="lc-error" id="lc-alert" role="alert"></div>
+<div id="lc-box" hidden>
+<div class="lc-strip"><b id="lc-mode"></b><span id="lc-amount"></span></div>
+<div class="lc-grid">
+<label><span class="lc-zh">选一个货号</span><span class="lc-en">Choose item</span><select id="lc-pick"></select></label>
+<div class="lc-mini"><span id="lc-label"></span><b id="lc-carry"></b></div>
+</div>
+<div class="lc-grid">
+<label><span class="lc-zh">整行成本是否含头程？</span><span class="lc-en">Is inbound freight included?</span><select id="lc-base"></select></label>
+<label><span class="lc-zh">整行进货金额（元）</span><span class="lc-en">Full line cost (CNY)</span><input id="lc-total" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+</div>
+<p class="lc-note" id="lc-how"></p>
+<div id="lc-land" class="lc-highlight"></div>
+<h3><span class="lc-zh">本次订单</span><span class="lc-en">This order</span></h3>
+<div class="lc-grid">
+<label><span class="lc-zh">此前连续出库件数</span><span class="lc-en">Earlier units issued</span><input id="lc-before" type="text" autocomplete="off" inputmode="numeric" value="" maxlength="16"></label>
+<label><span class="lc-zh">本单发货件数</span><span class="lc-en">Units shipped now</span><input id="lc-sold" type="text" autocomplete="off" inputmode="numeric" value="" maxlength="16"></label>
+<label><span class="lc-zh">折后单价（元）</span><span class="lc-en">Sale price per unit</span><input id="lc-price" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">本单卖家物流（不含头程）</span><span class="lc-en">Outbound shipping only</span><input id="lc-freight" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">本单净渠道费（固定金额）</span><span class="lc-en">Net channel fee, fixed</span><input id="lc-channel" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">本单其他净成本</span><span class="lc-en">Other net costs</span><input id="lc-extra" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">向买家实收净运费</span><span class="lc-en">Net freight collected</span><input id="lc-buyer" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">商品已退金额</span><span class="lc-en">Goods refunded (CNY)</span><input id="lc-refund" type="text" autocomplete="off" inputmode="decimal" value="" maxlength="16"></label>
+<label><span class="lc-zh">本单退回件数</span><span class="lc-en">Returned units</span><input id="lc-returned" type="text" autocomplete="off" inputmode="numeric" value="" maxlength="16"></label>
+<label><span class="lc-zh">其中恢复可售件数</span><span class="lc-en">Of which restocked</span><input id="lc-restock" type="text" autocomplete="off" inputmode="numeric" value="" maxlength="16"></label>
+</div>
+<p><span class="lc-zh">确认没有的费用请填 0。每笔费用只计一次。全包价不得再填头程。退款与回库分开填，未恢复可售的退件计入耗损。</span><span class="lc-en">Use 0 only when confirmed. Count each fee once. Do not add inbound freight twice. Enter refunds separately. Unsellable returns count as loss.</span></p>
+<label class="lc-check"><input type="checkbox" id="lc-confirm"><span class="lc-zh">我已核对这批货的行金额、计费口径和退回情况，本单费用没有重复。</span><span class="lc-en">I checked the line total, basis and returns. Costs are counted once.</span></label>
+<div class="lc-actions"><button type="button" id="lc-run" class="green"><span class="lc-zh">核算利润与保本价</span><span class="lc-en">Calculate profit and floor</span></button><button type="button" id="lc-clear" class=""><span class="lc-zh">清空试算</span><span class="lc-en">Clear trial</span></button></div>
+<div class="lc-error" id="lc-warn" role="alert"></div>
+<div id="lc-out" aria-live="polite" hidden>
+<div class="lc-strip"><b id="lc-name"></b><span id="lc-trace"></span></div>
+<div class="lc-kpi">
+<div><small><span class="lc-zh">贡献利润（元）</span><span class="lc-en">Contribution (CNY)</span></small><strong id="lc-profit"></strong></div>
+<div><small><span class="lc-zh">保本单价（元）</span><span class="lc-en">Break-even per unit</span></small><strong id="lc-floor"></strong></div></div>
+<p id="lc-eq"></p>
+<div id="lc-list"></div>
+<p class="lc-note" id="lc-test"></p>
+<div class="lc-actions"><a id="lc-download" download><span class="lc-zh">下载结果 XLSX</span><span class="lc-en">Download results · XLSX</span></a></div>
+</div>
+<div class="lc-actions"><button type="button" id="lc-export"><span class="lc-zh">保存交接文件 JSON</span><span class="lc-en">Save handoff · JSON</span></button><a href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#lot"><span class="lc-zh">头程分摊</span><span class="lc-en">Split freight</span> ↗</a><a href="https://dapetpet.github.io/skillpay-free-tools/break-even-price/#lot"><span class="lc-zh">保本价</span><span class="lc-en">Break-even price</span> ↗</a></div>
+<p class="lc-note"><span class="lc-zh">交接文件保存在本机，含本票各行数量、分摊及当前试算输入。跨页先保存，到下一页打开并确认。清空不删除已下载文件。</span><span class="lc-en">The local file includes shipment quantities, allocations and current inputs. Save it before changing pages, then open and confirm. Clearing does not erase downloads.</span></p>
+</div>
+<details><summary><span class="lc-zh">尾差、退回与保本价如何计算？</span><span class="lc-en">How cents, returns and break-even work</span></summary>
+<p><span class="lc-zh">仅人民币，金额按分。件均四舍五入到 4 位供查看，不用它乘回总额。第 n 件累计成本为整行分额 × n ÷ 件数，半分进位。前后累计相减得到本单成本。</span><span class="lc-en">CNY only. Use whole cents. Four decimals are for display only. Round cumulative cost at unit n to the nearest cent, half up. Subtract consecutive cumulative totals for this order.</span></p>
+<p><span class="lc-zh">假设同批按序连续出库。退件由本单末件向前回冲，先回库、余下计耗损。多次交错退回、跨批混发或货号不明请分批核对，不能在此续算。</span><span class="lc-en">Assumes sequential issues. Reverse the last shipped units first, sellable then damaged. Stop for non-contiguous returns, mixed lots or unknown items.</span></p>
+<p><span class="lc-zh">保本价按本单全部发货均售同价求最低分，保持已填费用和退款金额不变。若渠道费随价格变化或退款未确定，请另核费率与退款。未覆盖未填费用、固定开支、汇兑或税务处理。</span><span class="lc-en">Minimum price in cents assumes all units sold at one price with fixed costs and refund. Recheck variable fees or pending refunds separately. Excludes missing costs, overhead, FX and tax treatment.</span></p></details>
+</section><div class="how"><section><h2>计算口径</h2><p>同款、同币种，一次算一条订单。单价不含代收税，退款只填货款。净运费另扣已退运费，渠道费扣除已退手续费。仅可再次出售的退货才减少商品成本。</p><p>商品净额＝折后单价 × 件数 − 已退货款。净收入＝商品净额＋实收净运费。耗用成本＝（件数 − 已恢复库存件数）× 单件成本。贡献利润＝净收入 − 耗用成本 − 卖家运费 − 渠道费 − 卖家税费。</p></section><section><h2>算一遍示例</h2><p>3 件各 40.00，退货款 20.00。1 件恢复库存，单件成本 12.50。加净运费 3.00 后收入 103.00；扣耗用成本 25.00、其他成本 14.00，留下 64.00，利润率 62.14%。</p><p>全退且净收入为零时利润率无分母，显示空值；亏损按负数显示。代收的销项税不计收入。未计广告、固定房租和跨期调整。某项未知时请先查订单或发票。</p></section></div><aside class="sp-next"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/">免费对比 · 拼柜运费按体积还是重量分？</a><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/store-settlement/">免费核对结算字段</a></div><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">全额退款，为什么这单还亏了 6 元？</strong><span class="sp-copy">免费页试算单行。示例里平台费与物流费没有退，整单仍亏 6 元。正式版用订单和成本表逐单、按 SKU 和币种汇总贡献利润。7 笔中 3 笔资料不足，另列待核。</span><small>订单贡献利润与SKU汇总 · Python 3.9+</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000215846709&amp;merchantCode=office-trade-tools">支付宝 ¥29.90 ↗</a><a rel="noreferrer noopener" href="https://www.workbuddy.cn/share/asset?shareCode=BBiKasCtRoO6GTz0VNTb9V&amp;sig=g_jhzsBOv1DxE0yZ">WorkBuddy ¥29 ↗</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside><aside style="display:block;clear:both;grid-column:1/-1;margin:26px 0 12px;padding:18px 20px;background:#eff5ee;color:#183d32;border-left:4px solid #26614b;border-radius:4px;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left"><strong style="display:block;font-size:1.08em;margin-bottom:6px">报价和利润里漏算了运费吗？</strong>先拆分实际运费，把件均费用加入同币种成本。已含该费用的到仓价请勿重复计入。 <a href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/#freight-split" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">免费算件均头程</a>　<a href="https://dapetpet.github.io/skillpay-free-tools/carton-volume/" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">算外箱体积</a></aside></main>
 <footer>所有数值仅在当前页面计算。刷新或关闭后清空。</footer>
 <script>
 const SPEC={
@@ -154,7 +250,7 @@ function fixed(n,places){
   return sign+(places?s.slice(0,-places)+"."+s.slice(-places):s);
 }
 function nearest(n,d){if(n<0n)return -nearest(-n,d);return (2n*n+d)/(2n*d);}
-function calculate(input){
+function calculate(input,exactRate=false){
   if(!input || typeof input!=="object" || Array.isArray(input)) fail("input","需要一个对象","expected one record");
   for(const key of Object.keys(input)) if(!SPEC.fields.some(f=>f[0]===key))fail(key,"不认识此字段","unrecognized field");
   for(const f of SPEC.fields)if(!Object.hasOwn(input,f[0])||input[f[0]]===""||input[f[0]]===null)fail(f[0],"请填写，确认为零时填 0","required; use zero only if confirmed");
@@ -167,7 +263,12 @@ function calculate(input){
   const q=quantity("quantity"), price=amount("unitPrice"), refund=amount("refund"), restocked=count("restocked");
   if(refund>q*price)fail("refund","退货款超出商品原额","refund exceeds merchandise charged");
   if(restocked>q)fail("restocked","超过售出件数","restocked units exceed units sold");
-  const merchandise=q*price-refund, net=merchandise+amount("buyerFreight"), cost=(q-restocked)*amount("unitCost");
+  const merchandise=q*price-refund, net=merchandise+amount("buyerFreight"), cost=(()=>{
+    const exact=currency==='CNY'&&/^\d+\.\d{3,4}$/.test(String(input.unitCost).trim());
+    if(!exact)return (q-restocked)*amount("unitCost");
+    if(exactRate!==true || restocked!==0n)fail("unitCost","请确认原始单价。回库或已取整的件均值请用整行模式","Confirm the exact rate. Use line mode for restocks or rounded averages");
+    return nearest(q*decimal("unitCost",input.unitCost,4,9999999999999999n),100n);
+  })();
   const other=amount("sellerFreight")+amount("channelFee")+amount("sellerTax"), profit=net-cost-other;
   return {currency,contribution:money(profit),netReceipts:money(net),merchandiseNet:money(merchandise),recognizedCost:money(cost),otherCosts:money(other),marginPct:net?fixed(nearest(profit*10000n,net),2):null};
 }
@@ -180,7 +281,7 @@ function idle(){result.replaceChildren(node("p",language?"Enter values or run th
 function submitCalc(){
   const input=Object.fromEntries(SPEC.fields.map(f=>[f[0],form.elements.namedItem(f[0]).value]));
   try{
-    const out=calculate(input);error.textContent="";const dl=node("dl",undefined,"resultList"), head=SPEC.results[0];
+    const out=calculate(input,document.getElementById('lc-old-rate').checked);error.textContent="";const dl=node("dl",undefined,"resultList"), head=SPEC.results[0];
     result.replaceChildren(node("p",head[language+1]),node("p",out.currency+" "+out[head[0]],"heroNum"),dl);
     for(const f of SPEC.results.slice(1)){const row=node("div",undefined,"line"),v=out[f[0]];
       row.append(node("dt",f[language+1]),node("dd",v===null?(language?"Undefined":"无定义"):f[0]==="marginPct"?v+"%":out.currency+" "+v));dl.append(row);}
@@ -189,4 +290,338 @@ function submitCalc(){
 form.addEventListener("submit",e=>{e.preventDefault();submitCalc();});
 form.addEventListener("input",idle);form.addEventListener("change",idle);form.addEventListener("reset",idle);
 document.querySelector("#demo").addEventListener("click",()=>{for(const [k,v] of Object.entries(SPEC.example))form.elements.namedItem(k).value=v;submitCalc();});
-</script><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script></body></html>
+
+;(()=>{
+ const tick=document.getElementById('lc-old-rate'),box=document.getElementById('lc-old');
+ function show(e){
+   if(e&&e.target===tick)return;
+   tick.checked=false;box.hidden=!(form.elements.currency.value==='CNY'&&/^\d+\.\d{3,4}$/.test(form.elements.unitCost.value.trim()));
+ }
+ form.addEventListener('input',show);form.addEventListener('reset',()=>{box.hidden=true;tick.checked=false;});
+ document.querySelector('#demo').addEventListener('click',()=>show());
+})();
+</script><div class="p14-foot" role="contentinfo"><a href="../">← 返回免费工具目录</a><span>浏览器本地处理 · 无需账号</span></div><script>if(location.protocol==="file:"){for(const link of document.querySelectorAll("a[href]")){const ref=link.getAttribute("href");const [path,fragment]=ref.split("#");if(path.endsWith("/"))link.setAttribute("href",path+"index.html"+(fragment?"#"+fragment:""));}}</script><script>
+(()=>{
+"use strict";
+const enc = new TextEncoder();
+const xml = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit=0; bit<8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function header(length, fields) {
+  const bytes = new Uint8Array(length);
+  const view = new DataView(bytes.buffer);
+  for (const [offset,width,value] of fields) {
+    if (width===4) view.setUint32(offset,value,true);
+    else view.setUint16(offset,value,true);
+  }
+  return bytes;
+}
+function officePackage(entries, mime) {
+  const files=[], directory=[];
+  let cursor=0, directoryBytes=0;
+  for (const [path,text] of Object.entries(entries)) {
+    const name=enc.encode(path), body=enc.encode(text), crc=crc32(body);
+    const local=header(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,crc],[18,4,body.length],[22,4,body.length],[26,2,name.length]]);
+    const central=header(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,crc],[20,4,body.length],[24,4,body.length],[28,2,name.length],[42,4,cursor]]);
+    files.push(local,name,body); directory.push(central,name);
+    directoryBytes += central.length+name.length; cursor += local.length+name.length+body.length;
+  }
+  const count=Object.keys(entries).length;
+  return new Blob([...files,...directory,header(22,[[0,4,0x06054b50],[8,2,count],[10,2,count],[12,4,directoryBytes],[16,4,cursor]])],{type:mime});
+}
+const relbase='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+const pkgrel='http://schemas.openxmlformats.org/package/2006/relationships';
+function relationships(tuples) {
+  return '<Relationships xmlns="'+pkgrel+'">'+tuples.map(([id,type,path])=>'<Relationship Id="'+id+'" Type="'+relbase+type+'" Target="'+path+'"/>').join('')+'</Relationships>';
+}
+function types(overrides) {
+  return '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+overrides.map(([name,type])=>'<Override PartName="/'+name+'" ContentType="application/vnd.openxmlformats-officedocument.'+type+'+xml"/>').join('')+'</Types>';
+}
+const q=k=>document.getElementById('lc-'+k);
+const box=document.getElementById('lot');
+const lang=()=>box.dataset.lang==='en', tr=(zh,en)=>lang()?en:zh;
+const amt=(n,k=2)=>{
+  const s=String(n<0n?-n:n).padStart(k+1,'0');
+  return (n<0n?'-':'')+s.slice(0,-k)+'.'+s.slice(-k);
+};
+const yuan=n=>'¥'+amt(n);
+const half=(n,d)=>(2n*n+d)/(2n*d);
+const safe=(ok,c,e,field)=>{if(!ok){const err=Error(tr(c,e));err.local=true;err.field=field;throw err;}};
+const required=['total','before','sold','price','freight','channel','extra','buyer','refund','returned','restock'];
+const counts=['before','sold','returned','restock'];
+const fieldNames={total:['整行金额','Full line amount'],before:['此前出库','Prior issue'],sold:['本单发货','Units shipped'],returned:['退回数量','Returns'],restock:['恢复可售','Restocked'],price:['折后单价','Sale price'],freight:['卖家物流','Outbound shipping'],channel:['净渠道费','Channel fee'],extra:['其他成本','Other costs'],buyer:['实收运费','Shipping collected'],refund:['已退金额','Refund']};
+const numeric=(s,key)=>{
+  const whole=counts.includes(key),name=tr(...fieldNames[key]);
+  safe(typeof s==='string'&&(whole?/^\d{1,8}$/:/^\d{1,12}(\.\d{1,2})?$/).test(s),
+   name+(whole?'请填非负整数，最多 8 位。':'请填非负金额，最多 12 位整数和 2 位小数。'),
+   name+(whole?' must be a non-negative whole number up to 8 digits.':' must be non-negative with at most 12 digits and 2 decimals.'),key);
+  const [n,d='']=s.split('.');return whole?BigInt(n):BigInt(n+d.padEnd(2,'0'));
+};
+function exactShape(obj,keys){
+  safe(!!obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)),'交接文件字段不完整或有额外字段。','Missing or unknown fields in handoff.');
+}
+function verify(s){
+  exactShape(s,['schema','currency','basis','bill','rows']);
+  const chk=(yes)=>safe(yes,'交接文件格式、币种或分摊金额不符。请从头程页重新导出。','Invalid format, currency or allocation. Export again from the freight page.');
+  const digits=(v,max)=>typeof v==='string'&&/^(0|[1-9][0-9]*)$/.test(v)&&v.length<=max;
+  chk(s.schema==='freight/1'&&s.currency==='CNY'&&['vol','kg'].includes(s.basis)&&digits(s.bill,10)&&BigInt(s.bill)>0n&&Array.isArray(s.rows)&&s.rows.length>=2&&s.rows.length<=8);
+  const seen=new Set();
+  let sum=0n;
+  for(const r of s.rows){
+    exactShape(r,['name','count','measure','cents']);
+    chk(typeof r.name==='string'&&r.name===r.name.trim()&&/^[\p{L}\p{N}][\p{L}\p{N} ._/-]{0,39}$/u.test(r.name)&&!/_x[0-9a-f]{4}_/i.test(r.name));
+    const id=r.name.normalize('NFKC').toUpperCase();
+    chk(!seen.has(id));seen.add(id);
+    chk(digits(r.count,8)&&BigInt(r.count)>0n&&digits(r.measure,14)&&BigInt(r.measure)>0n&&digits(r.cents,10));
+    sum+=BigInt(r.measure);
+  }
+  const order=s.rows.map((r,i)=>{const x=BigInt(r.measure)*BigInt(s.bill);return {i,f:x/sum,r:x%sum};});
+  let extra=BigInt(s.bill)-order.reduce((a,x)=>a+x.f,0n);
+  order.sort((a,b)=>a.r===b.r?a.i-b.i:(a.r>b.r?-1:1));
+  for(const x of order)chk(x.f+(extra-->0n?1n:0n)===BigInt(s.rows[x.i].cents));
+  return s;
+}
+const handoff=s=>verify({schema:'freight/1',currency:'CNY',basis:s.basis,bill:String(s.amount),rows:s.rows.map(r=>({name:r.label,count:String(r.count),measure:String(r.size),cents:String(r.cents)}))});
+function settled(row,allIn,v){
+  const units=BigInt(row.count),share=BigInt(row.cents),line=v+(allIn?0n:share);
+  safe(!allIn||v>=share,'含头程金额低于分摊行运费，请核对口径。','The landed total is below allocated freight. Check the selected basis.','total');
+  return {units,share,line,avg:amt(half(line*100n,units),4),buy:line-share};
+}
+function simulate(row,order){
+  safe(['bare','landed'].includes(order.base),'请选择金额是否已经含头程。','Confirm whether inbound freight is included.','base');
+  const v=Object.fromEntries(required.map(k=>[k,numeric(order[k],k)]));
+  const {units,share,line,avg,buy}=settled(row,order.base==='landed',v.total);
+  const end=v.before+v.sold;
+  safe(v.sold>0n&&end<=units,'本单至少 1 件，此前出库与本单合计不能超过到货件数。','Ship at least one unit. Total issues cannot exceed this line.','sold');
+  safe(v.returned<=v.sold&&v.restock<=v.returned,'请核对发货、退回和回库件数。可售回库 ≤ 退回 ≤ 本单发货。','Restocked ≤ returned ≤ units shipped.','returned');
+  const gross=v.price*v.sold;
+  safe(v.refund<=gross,'商品退款不能超过商品实收额。退运费请从买家净运费扣除。','Merchandise refunds cannot exceed goods charged. Adjust shipping separately.','refund');
+  const prefix=n=>half(n*line,units);
+  const historical=prefix(v.before),shipped=prefix(end)-historical;
+  const restored=prefix(end)-prefix(end-v.restock),used=shipped-restored;
+  const damaged=prefix(end-v.restock)-prefix(end-v.returned),kept=used-damaged,remaining=line-historical-used;
+  const check=historical+kept+damaged+remaining-line;
+  safe(check===0n&&remaining>=0n&&kept>=0n&&damaged>=0n,'金额未对平，停止交付。','Reconciliation failed.');
+  const net=gross+v.buyer-v.refund,fees=v.freight+v.channel+v.extra,profit=net-used-fees;
+  const need=used+fees+v.refund-v.buyer;
+  const floor0=need>0n?(need+v.sold-1n)/v.sold:0n;
+  // A fixed posted refund must never exceed the hypothetical merchandise charged.
+  const refundMin=(v.refund+v.sold-1n)/v.sold;
+  const floor=refundMin>floor0?refundMin:floor0;
+  return {units,share,line,avg,buy,historical,shipped,restored,used,damaged,kept,remaining,check,count:units-end+v.restock,net,fees,profit,floor,lower:floor0<refundMin,buffer:floor*v.sold-need};
+}
+let source=null, active=null, pending=null, currentURL=null, revision=0;
+const selected=()=>active.s.rows[Number(q('pick').value)];
+const mode=s=>s.basis==='vol'?tr('按体积','Volume'):tr('按重量','Weight');
+function tell(err,place){
+ const e=q(place);e.textContent=err.local?err.message:tr('处理失败，请检查输入或改用新版 Chrome 或 Edge。','Could not process this file. Check inputs or use a recent desktop browser.');
+ if(err.field)q(err.field).focus();
+ e.scrollIntoView({block:'nearest'});
+}
+function clearOutput(){
+ if(currentURL)URL.revokeObjectURL(currentURL);
+ currentURL=null;q('out').hidden=true;q('download').removeAttribute('href');q('warn').textContent='';
+}
+function blank(){
+ clearOutput();q('confirm').checked=false;q('base').value='';
+ for(const k of required)q(k).value='';
+}
+function resetImport(){
+ revision++;pending=null;q('file').value='';q('preview').textContent='';q('apply').disabled=true;q('alert').textContent='';
+}
+function stop(){
+ active=null;blank();resetImport();q('box').hidden=true;
+ q('pick').replaceChildren();
+}
+function setBases(){
+ const prev=q('base').value;
+ q('base').replaceChildren(...[[tr('请选择…','Choose…'), ''],[tr('未含 · 加一次头程','Exclude freight · add once'),'bare'],[tr('已含 · 不再加运费','Already included · do not add'),'landed']].map(([s,v])=>new Option(s,v)));
+ q('base').value=prev;
+}
+function showLine(){
+ if(!active)return;
+ const r=selected(),s=active.s;
+ q('mode').textContent=(active.origin==='sample'?tr('合成案例','Sample'):active.origin==='file'?tr('已导入','Imported'):tr('本页分摊','From this page'))+' · '+mode(s);
+ q('amount').textContent=tr('整票运费 ','Shipment freight ')+yuan(BigInt(s.bill));
+ q('label').textContent=r.count+tr(' 件 · 本行头程',' units · Allocated freight');
+ q('carry').textContent=yuan(BigInt(r.cents));
+ preview();
+}
+function preview(){
+ q('land').textContent='';
+ if(!active)return;
+ const kind=q('base').value;
+ q('how').textContent=kind==='bare'?tr('填本行所有件的进货总价，将加上一次行运费。','Enter the goods total for all units on this line. Freight is added once.'):kind==='landed'?tr('请填已含同一笔头程的整行到仓总额，不再加运费。','Enter the full landed line total including this same freight. No further freight will be added.'):tr('请填写整行总额，不要把展示用的件均数乘回件数。','Use the line total, not a rounded average times units.');
+ if(!kind||!q('total').value)return;
+ try{
+  const v=settled(selected(),kind==='landed',numeric(q('total').value.trim(),'total'));
+  q('land').textContent=tr('整行到仓 ','Full landed cost ')+yuan(v.line)+' ÷ '+v.units+tr(' 件 · 件均约 ',' units · average ≈ ')+'¥'+v.avg;
+ }catch(e){q('land').textContent=e.local?e.message:'';}
+}
+function currentOrder(){return Object.fromEntries(['base',...required].map(k=>[k,q(k).value.trim()]));}
+function begin(s,index,order,origin){
+ stop();active={s:verify(s),origin};q('box').hidden=false;
+ q('pick').replaceChildren(...s.rows.map((r,i)=>new Option(r.name,String(i))));
+ q('pick').value=String(index);
+ if(order)for(const k of ['base',...required])q(k).value=order[k];
+ showLine();q('box').scrollIntoView({block:'start'});
+}
+function trial(kind){
+ if(active&&!window.confirm(tr('用合成示例替换下方当前试算？','Replace the current order example?')))return;
+ const odd=kind==='odd',weight=kind==='kg';
+ const demo={schema:'freight/1',currency:'CNY',basis:weight?'kg':'vol',bill:odd?'1500':'50000',rows:odd?
+ [{name:'SKU-A',count:'3',measure:'2000000',cents:'1000'},{name:'SKU-B',count:'1',measure:'1000000',cents:'500'}]:
+ [{name:'BOX-01',count:'10',measure:weight?'80000000':'600000',cents:weight?'40000':'15000'},{name:'STAND-09',count:'20',measure:weight?'20000000':'1400000',cents:weight?'10000':'35000'}]};
+ const order={base:'bare',total:odd?'300.00':'1026.00',price:'139.00',before:'0',sold:odd?'3':'1',freight:odd?'0':'6.00',channel:odd?'0':'5.00',extra:'0',buyer:'0',refund:'0',returned:'0',restock:'0'};
+ begin(demo,0,order,'sample');q('confirm').focus({preventScroll:true});
+}
+function download(s,name){
+ const u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');
+ a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);
+}
+function packet(s,index,order){
+ return JSON.stringify({format:'cost-bridge/1',saved:new Date().toISOString(),shipment:s,pick:index,order},null,2);
+}
+function checkPacket(d){
+ exactShape(d,['format','saved','shipment','pick','order']);const s=verify(d.shipment);
+ safe(d.format==='cost-bridge/1'&&typeof d.saved==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(d.saved)&&Number.isInteger(d.pick)&&d.pick>=0&&d.pick<s.rows.length,'不支持的文件版本、日期或货号。','Invalid version, date or item.');
+ if(d.order!==null){
+  exactShape(d.order,['base',...required]);simulate(s.rows[d.pick],d.order);
+ }
+ return d;
+}
+q('file').onchange=async()=>{
+ const rev=++revision;pending=null;q('apply').disabled=true;q('preview').textContent='';q('alert').textContent='';
+ const file=q('file').files[0];if(!file)return;
+ try{
+  safe(/\.json$/i.test(file.name)&&file.size<=32768,'请选不超过 32 KiB 的 JSON 文件。','Choose a JSON file no larger than 32 KiB.');
+  let data;
+  try{data=JSON.parse(await file.text());}catch{safe(false,'JSON 文件无法读取。','Cannot read JSON.');}
+  if(rev!==revision)return;
+  pending=checkPacket(data);
+  q('preview').textContent=data.saved.slice(0,10)+' UTC · '+mode(data.shipment)+' · '+yuan(BigInt(data.shipment.bill))+' · '+data.shipment.rows[data.pick].name+(data.order?tr(' · 包含订单输入',' · Order inputs included'):tr(' · 仅头程',' · Freight only'));
+  q('apply').disabled=false;
+ }catch(e){if(rev===revision){q('file').value='';tell(e,'alert');}}
+};
+q('apply').onclick=()=>{
+ if(!pending)return;
+ const d=pending;q('load').open=false;begin(d.shipment,d.pick,d.order,'file');
+};
+q('apply').disabled=true;
+q('export').onclick=()=>{
+ try{
+  const o=currentOrder(),initial=!Object.values(o).some(Boolean);
+  if(!initial)simulate(selected(),o);
+  download(packet(active.s,Number(q('pick').value),initial?null:o),'cost-bridge.json');
+ }catch(e){tell(e,'warn');}
+};
+function summary(r){
+ const item=selected();
+ return [
+  [tr('货号','Item'),item.name],[tr('分摊方式','Allocation'),mode(active.s)],
+  [tr('整票运费','Shipment freight'),amt(BigInt(active.s.bill))],[tr('到货件数','Units in lot'),item.count],
+  [tr('输入口径','Cost basis'),q('base').value==='landed'?tr('已含头程，不重复加','Freight included'):tr('未含头程，另计一次','Freight added once')],
+  [tr('进货总额','Line purchase'),amt(r.buy)],[tr('行运费','Allocated freight'),amt(r.share)],
+  [tr('整行到仓','Landed total'),amt(r.line)],[tr('查看用件均','Unit average for display'),r.avg],
+  ...required.slice(1).map(k=>[tr(...fieldNames[k]),q(k).value.trim()]),
+  [tr('本单发货成本','Shipped cost'),amt(r.shipped)],
+  [tr('恢复库存成本','Restored stock'),amt(r.restored)],
+  [tr('已耗成本（含耗损）','Order cost incl. loss'),amt(r.used)],
+  [tr('其中退件耗损','Damaged returns included'),amt(r.damaged)],
+  [tr('商品与运费净收','Net received'),amt(r.net)],
+  [tr('履约与其他费用','Outbound and fees'),amt(r.fees)],
+  [tr('贡献利润','Contribution'),amt(r.profit)],
+  [tr('保本单价','Break-even'),amt(r.floor)],
+  [tr('剩余可售件数','Available units'),String(r.count)],
+  [tr('此前出库成本','Prior cost'),amt(r.historical)],
+  [tr('期末库存成本','Remaining stock cost'),amt(r.remaining)],
+  [tr('整行对平差额','Cost difference'),amt(r.check)],
+  [tr('说明','Notes'),tr('CNY · 费用和退款固定，退件从本单末尾恢复，件均仅供参考','CNY · Fixed fees and refunds. Restock last shipped units first. Average for display only.')]
+ ];
+}
+function report(rows){
+ const cell=(v,i)=>{
+   const ok=i>1&&/^-?\d+(?:\.\d+)?$/.test(v)&&v.replace(/\D/g,'').length<=15;
+   return ok?'t="n"><v>'+v+'</v></c>':'t="inlineStr"><is><t>'+xml(v)+'</t></is></c>';
+ };
+ const body=rows.map(([a,b],i)=>'<row r="'+(i+1)+'"><c r="A'+(i+1)+'" t="inlineStr"><is><t>'+xml(a)+'</t></is></c><c r="B'+(i+1)+'" '+cell(b,i)+'</row>').join('');
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ return officePackage({
+  '[Content_Types].xml':types([['xl/workbook.xml','spreadsheetml.sheet.main'],['xl/worksheets/sheet1.xml','spreadsheetml.worksheet']]),
+  '_rels/.rels':relationships([['rId1','officeDocument','xl/workbook.xml']]),
+  'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+relbase.slice(0,-1)+'"><sheets><sheet name="Cost CNY" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':relationships([['rId1','worksheet','worksheets/sheet1.xml']]),
+  'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="37" customWidth="1"/><col min="2" max="2" width="84" customWidth="1"/></cols><sheetData>'+body+'</sheetData></worksheet>'
+ },'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function display(jump){
+ clearOutput();
+ try{
+  const r=simulate(selected(),currentOrder());
+  safe(q('confirm').checked,'请先确认计费口径，避免重复加运费。','Check the cost basis before continuing.','confirm');
+  const row=selected();
+  q('name').textContent=row.name+' · '+mode(active.s);
+  q('trace').textContent=tr('订单已耗 ','Order cost ')+yuan(r.used);
+  q('profit').textContent=amt(r.profit);q('profit').parentNode.classList.toggle('loss',r.profit<0n);
+  q('floor').textContent=amt(r.floor);
+  q('eq').textContent=tr('净收 ','Net ')+yuan(r.net)+tr(' − 成本 ',' − cost ')+yuan(r.used)+tr(' − 费用 ',' − fees ')+yuan(r.fees)+' = '+yuan(r.profit);
+  q('list').replaceChildren();
+  for(const [label,value]of [[tr('整行到仓 / 件均约','Landed line / avg.'),yuan(r.line)+' / ¥'+r.avg],[tr('此前出库成本','Prior cost'),yuan(r.historical)],[tr('发货成本 / 回库','Shipped / restocked'),yuan(r.shipped)+' / '+yuan(r.restored)],[tr('已耗中含退回耗损','Unsellable return loss included'),yuan(r.damaged)],[tr('期末库存','Closing stock'),r.count+tr(' 件 · ',' units · ')+yuan(r.remaining)],[tr('此前 + 本单已耗 + 期末 − 整行','Prior + used + stock − total'),yuan(r.check)]]){
+    const line=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');
+    a.textContent=label;b.textContent=value;line.append(a,b);q('list').append(line);
+  }
+  q('test').textContent=tr('保本价按分向上取整。保持本单费用和退款不变，按该价重算贡献利润 ','Rounded up to a cent. With unchanged fees and refunds, contribution at this price is ')+yuan(r.buffer)+(r.lower?tr('。单价受最低可退金额限制。',' (price constrained by the posted refund).'):'');
+  currentURL=URL.createObjectURL(report(summary(r)));q('download').href=currentURL;q('download').download='order-cost-cny.xlsx';
+  q('out').hidden=false;
+  if(jump)q('out').scrollIntoView({block:'start'});
+ }catch(e){tell(e,'warn');}
+}
+q('run').onclick=()=>display(true);
+q('clear').onclick=stop;
+q('v').onclick=()=>trial('vol');q('w').onclick=()=>trial('kg');q('odd').onclick=()=>trial('odd');
+q('pick').onchange=()=>{blank();showLine();};
+q('base').onchange=()=>{q('total').value='';q('confirm').checked=false;clearOutput();preview();};
+q('box').addEventListener('input',e=>{
+ if(e.target!==q('confirm'))q('confirm').checked=false;
+ clearOutput();if(e.target===q('total'))preview();
+});
+function syncLang(){
+ box.dataset.lang=document.getElementById('en').checked?'en':'zh';
+ for(const v of document.querySelectorAll('.lcjump'))v.dataset.lang=box.dataset.lang;
+ setBases();resetImport();q('warn').textContent='';if(active){showLine();if(!q('out').hidden)display(false);}
+}
+setBases();
+if(q('use')){
+ const capture=s=>{
+  if(s===null){
+   source=null;q('use').disabled=true;
+   if(active&&active.origin==='sheet'){
+    stop();q('alert').textContent=tr('头程输入已更改，请重新分摊并确认带入。','Freight changed. Reallocate and confirm again.');
+   }
+   return;
+  }
+  source=handoff(s);q('use').disabled=false;
+ };
+ const use=()=>{
+   if(!source)return;
+   if(active&&!window.confirm(tr('用当前分摊替换下方试算？','Replace current trial with this allocation?')))return;
+   begin(source,0,null,'sheet');
+ };
+ q('use').onclick=use;q('use').disabled=true;
+ q('next').onclick=use;
+ q('json').onclick=()=>{if(source)download(packet(source,0,null),'freight-handoff.json');};
+ document.addEventListener('shipment-change',e=>capture(e.detail));
+ for(const k of ['cn','en'])document.getElementById(k).addEventListener('change',syncLang);
+}
+
+
+})();
+</script>
+</body></html>
