@@ -6,6 +6,8 @@
 
 [核对退货前、可售回库与报损的三份完整九表](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/) · [免费整理自己的 Excel 表头并下载三表](https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/) · [演示与离线模板](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0)
 
+[下载 1.0.1 整理器](https://github.com/dapetpet/skillpay-free-tools/releases/download/seller-returns-v1.0.0/seller-workbook-prep-1.0.1.html)。旧文件 seller-workbook-prep.html 请停用。曾用旧版的，请从原始表复核每件与整行、分与元、货值是否含头程，再重新导出。在线示例还可下载两张 CSV，复算 93.45 元报损。
+
 用合成订单 O02 复算批次成本，分清贡献利润与实际收款。免费整理器仅做本机数据准备，支持人民币纯值 XLSX。
 
 ## 头程运费变了，卖 139 元还赚多少？
