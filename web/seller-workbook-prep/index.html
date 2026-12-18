@@ -15,13 +15,13 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
 .msg{padding:12px 16px;border-radius:8px;background:var(--foam);margin:12px 0;color:var(--green);overflow-wrap:anywhere}.msg.err{background:#fff1e8;color:var(--red)}.msg:empty{display:none}#mapping{padding:0;border:0;background:none;margin-top:12px}.card{padding:15px;margin:0;min-width:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cardhead{margin-bottom:12px}.badge{border-radius:5px;padding:2px 8px;font-size:14px;color:var(--green);background:var(--foam)}.pending{color:#863f19;background:#ffeedb}select{font-size:15px;min-width:0;width:100%;background:white;display:block;border:1px solid #9bb3aa;border-radius:6px;padding:8px 22px 8px 8px;text-overflow:ellipsis;color:var(--ink)}.sourcepick{font-weight:650;color:var(--green);background:#f4faf6;border-color:#77a798}.field{display:grid;grid-template-columns:minmax(80px,37%) minmax(0,1fr);gap:2px 6px;font-size:15px;align-items:center;margin-top:10px;padding:8px 0 0;border-top:1px solid #e6ece5}.field small{grid-column:1/-1;overflow-wrap:anywhere;font-size:13px}.pending select{border-color:#c9763e}.field select.missing{border:1px solid #cc7246;background:#fff6ec}.extra{overflow-wrap:anywhere;margin-top:10px;color:var(--ember)}.help{margin:8px 0 12px;font-size:15px}.toolbar{margin:14px 0 0}.notice{font-size:15px}#issues,#preview{scroll-margin-top:15px}#issues{border-left:5px solid var(--ember)}#issueList{padding-left:21px;max-height:304px;overflow:auto}#issueList li{color:var(--red);margin:6px 0;overflow-wrap:anywhere}.soft{background:var(--muted);border-radius:8px;padding:10px 12px;margin:8px 0}.grid{overflow:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:7px;max-height:290px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:7px 12px}th{position:sticky;top:0;background:var(--green);color:white}tbody tr:nth-child(even){background:var(--muted)}.tick{display:flex;gap:9px;align-items:flex-start;margin:12px 0;cursor:pointer}.tick input{width:20px;height:20px;accent-color:var(--green);flex:none}.instructions{padding:14px 20px}.instructions details+details{border-top:1px solid var(--line)}summary{padding:12px 0;font-weight:700;cursor:pointer;color:var(--navy)}.instructions details p{margin-bottom:10px}.instructions details p,.instructions details li{font-size:15px}.instructions ul{margin:0 0 10px;padding-left:22px}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}footer small{font-size:13px}code{font:14px/1.6 Consolas,monospace;word-break:break-word}.steps li{text-wrap:nowrap}[hidden]{display:none!important}
 @media(max-width:960px){.cards{grid-template-columns:1fr}.field{grid-template-columns:35% minmax(0,1fr)}}
 @media(max-width:730px){main{padding:0 14px 24px}.intro{grid-template-columns:1fr;gap:12px}.pick{padding:18px 10px}section,.instructions{padding:14px}.steps li{font-size:14px}header p{font-size:15px}.steps b{margin-right:2px}header{margin:13px 0}.private{font-size:13px}h2{font-size:19px}.source{padding:8px 0}.cardhead{gap:5px}.toolbar button{flex-grow:1}.steps li:nth-child(2){text-align:center}.steps li:nth-child(3){text-align:right}}
-</style>
+#reviewUnits label{display:block;padding:.5rem 0;overflow-wrap:anywhere}#reviewUnits[hidden]{display:none}</style>
 <link rel="canonical" href="https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/"></head>
 <body>
 <main>
 <nav aria-label="工具信息"><div class="row"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M2 9l14-7 14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg><strong>卖家工作台</strong></div><span class="private">本机处理 · 免登录</span></nav>
 <header><div><h1>把三张 Excel 表整理成对账底稿</h1><p>先对列，再查批次和退货记录。只在浏览器本地处理。</p></div></header>
-<p class="notice"><strong>1.0.1 · 单位核对</strong>　金额填人民币元，重量和体积填每行合计的 kg、m³。每件、每箱、分或角请先在副本里按原始依据换算，不能只改列名。货值须排除已列费用。单位未知时请先核实，工具不代换算。</p><ol class="steps" aria-label="操作进度"><li class="now"><b>01</b> 选文件</li><li><b>02</b> 核对字段</li><li><b>03</b> 确认下载</li></ol>
+<p class="notice"><strong>1.0.2 · 单位核对</strong>　金额填人民币元，重量和体积填每行合计的 kg、m³。每件、每箱、分或角请先在副本里按原始依据换算，不能只改列名。货值须排除已列费用。未识别的列要逐一核实再预检，工具不代换算。整理器 1.0.0、1.0.1 请停用。旧版可能把分当元或把单件当整行。请从原表核实金额、币种、单件和整行、货值是否包含头程后重新导出。</p><ol class="steps" aria-label="操作进度"><li class="now"><b>01</b> 选文件</li><li><b>02</b> 核对字段</li><li><b>03</b> 确认下载</li></ol>
 <noscript>请在支持本机脚本的新版 Chrome 或 Edge 中打开。</noscript>
 <section id="picker">
 <div class="intro">
@@ -47,7 +47,7 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
 <div class="cardhead"><h2>核对三张表与每一列</h2><button class="ghost small" id="clear">清空重来</button></div>
 <p class="help">左边是目标字段，右边选原表的列。表名和列名仅为匹配建议，逐项核对下方第一行样本。未选列不导出。修改后需重新预检。</p>
 <div class="cards" id="cards"></div>
-<div class="toolbar"><button id="validate">预检并预览</button><span class="notice">缺少的事实须回原表补录，不能用空白代替 0。</span></div>
+<div id="reviewUnits" hidden aria-live="polite" class="notice"></div><div class="toolbar"><button id="validate">预检并预览</button><span class="notice">缺少的事实须回原表补录，不能用空白代替 0。</span></div>
 </section>
 <section id="issues" hidden><h2 id="issueTitle" tabindex="-1"></h2><ol id="issueList"></ol><button class="ghost small" id="report">下载问题说明 TXT</button></section>
 <section id="preview" hidden>
@@ -73,7 +73,7 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
 <p>脚本不上传文件、不联网计算、不写入本机持久存储。清空或关闭页面可结束本次预览。你主动下载的文件由浏览器保留，问题说明不含交易明细。只在本机处理有权使用的数据，使用在线页面时托管平台可记录正常网页访问。</p></details>
 </div>
 <div id="seller59" style="background:#f3faf7;color:#17383a;border-left:4px solid #08796b;border-radius:9px;text-align:left;padding:16px;margin:18px auto;max-width:1040px;box-sizing:border-box;line-height:1.75;overflow-wrap:anywhere;font-size:15px;grid-column:1/-1">
-<strong style="font-size:18px">三张表已整理，下一步看哪些结果？</strong><br><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../return-cost-case/">看退货前后九表与输入</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../freight-allocation/#lot">试分头程</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../commerce-profit/#lot">算订单利润</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../break-even-price/#lot">算保本价</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.itch.io/seller-cost-lab">备用离线下载 · 整理器选 1.0.1</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0">39 秒演示与空白模板</a>
+<strong style="font-size:18px">三张表已整理，下一步看哪些结果？</strong><br><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../return-cost-case/">看退货前后九表与输入</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../freight-allocation/#lot">试分头程</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../commerce-profit/#lot">算订单利润</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../break-even-price/#lot">算保本价</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.itch.io/seller-cost-lab">备用离线下载 · 整理器选 1.0.2</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0">39 秒演示与空白模板</a>
 <div style="margin-top:7px">只算单笔或看样例，免费即可。多票头程分摊可选单项（WorkBuddy ¥29）。需要按批次追溯到仓成本、原单回库、报损和再销售，选「到仓成本与订单利润对账」，无需先买单项。两者分开购买。</div>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:#155a53">组合购买前看条件与原商品 · WorkBuddy ¥49 / 支付宝 ¥49.90</summary>
 <div>仅人民币，金额最多两位小数，货值与费用分开填。本机 Python 3.9+，按模板提供一个纯值 XLSX（≤4 MB），货品、费用、流水各限 500、100、2,000 行，入库共 ≤20 万件，解压后 ≤16 MiB，累计出入 ≤40 万件，分摊明细 ≤1 万行。导出九表工作簿和复核摘要。不接店铺，不代做平台结算，不含专家服务。按平台分别买断，任选一端即可。</div>
@@ -91,7 +91,7 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
  <p>先查运单计费依据，再复核 SKU 重量与体积。整批到仓合计 3,711 元不变。所有订单贡献合计由 −36.29 变为 −23.79 元，期末库存成本同步增加 12.50 元。模拟不能代替结算凭证，更不能按利润高低挑选口径。</p></details>
  <small>桌面演示使用合成数据。复核组与顾问需要 WorkBuddy 和本机 Python 3.9+。无店铺授权、无自动记账、非到款证明。按需选一项，付款以平台为准。Desktop examples only. The advisor includes base reconciliation. No need to buy both.</small>
  <a href="https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/#review60" style="display:inline-block;color:#075a53;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:5px 12px 5px 0" rel="noreferrer noopener">去在线案例页查看可选的复核与分析工具</a></section></div><!--P59_LINKS-->
-<footer><small>办公与经营神器库 · 卖家三表整理器 1.0.1</small><small>SkillPay Free Tools Public Use License 1.0 · 免费自用和机构内部业务使用，保留许可。转售和额外分发须另获许可。</small></footer>
+<footer><small>办公与经营神器库 · 卖家三表整理器 1.0.2</small><small>SkillPay Free Tools Public Use License 1.0 · 免费自用和机构内部业务使用，保留许可。转售和额外分发须另获许可。</small></footer>
 </main>
 <script>
 'use strict';
@@ -417,7 +417,9 @@ function choose(opts,selected,label,cls){
 function position(el){el.scrollIntoView({block:'start',behavior:'instant'})}
 let loaded=[],cards=[],errors=[],preview=null,running=false,origin='';
 const str=v=>v && typeof v==='object'?v.raw:String(v??'');
-function invalidate(){
+let reviewFor='';
+function invalidate(keep=false){
+ if(keep!==true){reviewFor='';$('reviewUnits').replaceChildren();$('reviewUnits').hidden=true}
  $('issues').hidden=true;$('preview').hidden=true;$('save').disabled=true;
  $('confirmMap').checked=$('confirmBasis').checked=false;
  $('tables').replaceChildren();$('issueList').replaceChildren();$('exclusions').textContent='';
@@ -515,16 +517,18 @@ async function ingest(list,demoMode=false){
   showErrors([e instanceof UserIssue?e.message:format]);
  }finally{running=false;$('selectFiles').disabled=$('demo').disabled=false}
 }
-// Seller workbook preparation 1.0.1. Keep punctuation until units and ratios are understood.
+// Seller workbook preparation 1.0.2. Keep punctuation until units and ratios are understood.
 function semantics(h){
- const text=h.replace(/([a-z])([A-Z])/g,'$1 $2').normalize('NFKC').toLowerCase()
+ const text=h.replace(/([a-z])([A-Z])/g,'$1 $2').normalize('NFKC').toLowerCase().replace(/[幣圓單價淨積費計總為貨體單運個萬與稅]/g,c=>('币圆单价净积费计总为货体单运个万与税')['幣圓單價淨積費計總為貨體單運個萬與稅'.indexOf(c)])
    .replace(/[\p{Cf}\u00ad]/gu,'').replace(/[⁄∕／\\]/g,'/').replace(/[−﹣–—]/g,'-')
    .replace(/\^\s*3/g,'3').replace(/[_·,，、{}【】〔〕〈〉「」『』〖〗\[\]:;。.()|*]/gu,' ').replace(/\s+/g,' ').trim();
  const flat=text.replace(/\s|-/g,'');
  // Typographic "per" and reciprocal notation also occur without whitespace.
- const per=/(?:一|1)(?:箱|件)(?:重|毛|净|体|容|货|价|费)|(?:每|\/)(?:票|订单|包裹|方|架|箱装)|每(?:一|1)?(?:单|吨|斤|千克|公斤|公斤重|立方|磅|克|件|箱|个|套|包|组|台|托|只|份|支|张|瓶|双|袋|米|千件|百件|公斤|方|kg|pcs?|sku)|单(?:价|件|箱|品价|个|重|套|台|包)|件均|箱均|单位(?:成本|体积|货值|价|重量|运费)|(?:箱|件|个|单位|套|kg|pc|pcs|ctn|piece|box|unit|carton)\s*-\s*1|(?:\/|每)(?:每|\d+)?(?:件|个|箱|托|支|包|单|套|只|吨|千克|公斤|斤|方|立方|米|台|组|袋|瓶|双|[百千万]件|p[ck]|units?|items?|pieces?|each|ea|cartons?|boxes?|box|cases?|ctns?|kgs?|tons?|sku|cbm|m3|pallets?|sets?)|(?:per)(?:piece|item|unit|ea|kg|pc|set|pack|box|carton|case|ctn|pallet|sku|order|件|箱|个)|(?:unit|single|each|piece|carton)(?:cost|price|weight|volume|amount|freight|value)|(?:元|角|分)(?:kg|件|箱|个|吨|套|单)$/.test(flat)||/(?:件|个|箱|单位|套|kg|pc|pcs|ctn|piece|box|unit|carton)\s*-\s*1/.test(text)||/\b(each|per|unitary)\b|\b(?:kg|cbm|m3|yuan)\s+(?:pc|pcs|box|ctn)\b/.test(text);
- const foreign=/美元|美金|港元|日元|日币|欧元|澳元|韩元|英镑|泰铢|加元|港币|新币|卢布|林吉特|越南盾|新台币|外币|外汇|us[d$]|eur|jpy|hkd|aud|gbp|krw|twd|cad|sgd|mxn|rub|brl|myr|thb|vnd|idr|chf|inr|[$¢€£₩₹]/i.test(flat);
- const minor=/(?:[千萬万亿百仟]元|[元圆][万亿千]|块钱分|人民币分(?!摊|配|析|项)|美分|分币|角钱|元角分|w元|厘钱)|(?:金额|实收|退款|合计|总额|元|货款|成本|货值|费用|运费|渠道费|单价|^|cny|rmb|人民币|单位)(?:分(?!摊|配|类|析|项|账|开|组|别|割|段|批|散|解|布|部分)|角|厘|毫)|^(?:分|角|厘)(?:为单位|合计|含税|金额|总额|计)|(?:cny|rmb|amount|fee|total|cost|price)(?:cents?|fen|jiao|pence)|(?:cents?|fens?|jiao|penn(?:y|ies)|centimes?)$/.test(flat)
+ const per=/(?:单体|单盒|单板|单盘|单桶|单罐|单瓶|单条|单台|单个|单袋|单包|单品(?!$)|^单品$|一个商品|一个产品|逐件|逐箱|逐个|单位采购|单位进货|单瓶|每盒|(?:unit|item)packed|\/lotof|单个|单只|单箱|单货品|单托|单袋|单瓶|单支|单包|单块|单台|单套|单组|单条|单位产品|每种商品|每单位|每(?:一|百|千|\d+)(?:个|件|箱|瓶|支|只|袋|台|套|千克|kg|托|pcs?|包|组|条)|(?:单|每)sku|每(?:个)?商品|每(?:只|盒|板|桶)|每款)|(?:one|single|each|per\d*|\/\d*)(?:item|product|box|pcs?|package|piece|unit|sku|carton|ctn|case|pack|pallet|bottle|pair|order)|(?:unit|piece|pack|item|sku|box|product|ctn|carton)(?:net|gross)?(?:wt|weight|vol|volume|price|cost|cbm|value)|(?:\/|每)(?:单件|单箱|单位|包裹|产品|盒|箱子|袋|条|板|瓶|托盘|套|百箱)|(?:按|以)(?:件|箱)(?:计算|计价|为单位)/.test(flat)||/(?:一|1)(?:箱|件)(?:重|毛|净|体|容|货|价|费)|(?:每|\/)(?:票|订单|包裹|方|架|箱装)|每(?:一|1)?(?:单|吨|斤|千克|公斤|公斤重|立方|磅|克|件|箱|个|套|包|组|台|托|只|份|支|张|瓶|双|袋|米|千件|百件|公斤|方|kg|pcs?|sku)|单(?:价|件|箱|品价|个|重|套|台|包)|件均|箱均|单位(?:成本|体积|货值|价|重量|运费)|(?:箱|件|个|单位|套|kg|pc|pcs|ctn|piece|box|unit|carton)\s*-\s*1|(?:\/|每)(?:每|\d+)?(?:件|个|箱|托|支|包|单|套|只|吨|千克|公斤|斤|方|立方|米|台|组|袋|瓶|双|[百千万]件|p[ck]|units?|items?|pieces?|each|ea|cartons?|boxes?|box|cases?|ctns?|kgs?|tons?|sku|cbm|m3|pallets?|sets?)|(?:per)(?:piece|item|unit|ea|kg|pc|set|pack|box|carton|case|ctn|pallet|sku|order|件|箱|个)|(?:unit|single|each|piece|carton)(?:cost|price|weight|volume|amount|freight|value)|(?:元|角|分)(?:kg|件|箱|个|吨|套|单)$/.test(flat)||/(?:件|个|箱|单位|套|kg|pc|pcs|ctn|piece|box|unit|carton)\s*-\s*1/.test(text)||/\b(each|per|unitary)\b|\b(?:kg|cbm|m3|yuan)\s+(?:pc|pcs|box|ctn)\b/.test(text);
+ const foreign=/韩国元|韩圆|美刀|澳洲(?:元|币)|英国镑|澳大利亚币|韩国币|欧洲元|美国元|日钱|纽币|新加坡币|新加坡圆|印尼卢比|马来币|泰国币|越南币|阿联酋迪拉姆|欧圆|英币|台湾元|加拿大币|日本元|澳门圆|新西兰币|马来西亚币|臺币|新加坡|星元|新元|新西兰元|纽元|澳大利亚元|加拿大元|加币|坡币|美圆|台币|新台|欧币|英磅|泰币|卢比|印尼盾|印尼币|日圆|马币|马来西亚|迪拉姆|里亚尔|比索|雷亚尔|法郎|澳币|澳门元|澳门币|韩币|港圆|港纸|美元|克朗|令吉|菲币|外汇|原币|非人民币|外钞|外元|доллар|dollars?|yen|rupees?|won$|nzd|aed|mop|try$|pln|sek|php|dkk|nok|zar|huf|sar|bdt|₱|₽|₫|฿|₺|₴|₦/.test(flat)||/美元|美金|港元|日元|日币|欧元|澳元|韩元|英镑|泰铢|加元|港币|新币|卢布|林吉特|越南盾|新台币|外币|外汇|us[d$]|eur|jpy|hkd|aud|gbp|krw|twd|cad|sgd|mxn|rub|brl|myr|thb|vnd|idr|chf|inr|[$¢€£₩₹]/i.test(flat);
+ const denom=h.normalize('NFKC').toLowerCase().replace(/[\p{Cf}\s,，]/gu,'').replace(/[⁄∕]/g,'/');
+ const minor=/(?:百万|万|千|百|十)分之一(?:元|人民[币幣圆圓])/.test(denom.replace(/(?:精度|精确|保留|四舍五入)(?:至|到|为|是)?(?:0?\.\d+|1\/10+)元/g,''))||/(?:^|[^\d.])(?:0?\.(?:0*1|[2-9]\d*)|1\/10+|10{1,8})(?:元|圆|圓|人民币元?|cny|rmb)(?!精度|误差|[为作]精度|以内|以下|起|上限|封顶)/.test(denom.replace(/(?:精度|精确|保留|四舍五入)(?:至|到|为|是)?(?:0?\.\d+|1\/10+)元/g,''))||/(?:按|以|计量|单位|单位是|单位为|用|计作|计为|以单位|货币单位|单位按|币别|计算单位|计价单位)(?:人民币|cny|rmb)?(?:角|厘|毫|分(?!摊|配|组|类|析|项|账|列|开|别|段|批|散|解|布|割|工))|(?:美?分|角|厘|毫)(?:为单位|为计量|为货币|作单位|计量|单位|表示|计价|计$|结算|记账)|(?:单位|按|以)(?:千|百|万|亿)(?:元|圆|人民币)|(?:百|千|万|亿)(?:圆|rmb|cny)|角分|元整分|分人民币|(?:人民币|cn[y¥]|rmb)(?:角|厘|毫)|人民币[万亿千百]|(?:分|角|厘)整$/.test(flat)
+ ||/\b(?:cents?|fens?|jiao|penn(?:y|ies)|pence|thousands?|millions?|hundreds?)\b/.test(text)||/(?:[千萬万亿百仟]元|[元圆][万亿千]|块钱分|人民币分(?!摊|配|析|项)|美分|分币|角钱|元角分|w元|厘钱)|(?:金额|实收|退款|合计|总额|元|货款|成本|货值|费用|运费|渠道费|单价|^|cny|rmb|人民币|单位)(?:分(?!摊|配|类|析|项|账|开|组|别|割|段|批|散|解|布|部分)|角|厘|毫)|^(?:分|角|厘)(?:为单位|合计|含税|金额|总额|计)|(?:cny|rmb|amount|fee|total|cost|price)(?:cents?|fen|jiao|pence)|(?:cents?|fens?|jiao|penn(?:y|ies)|centimes?)$/.test(flat)
    ||/(?:^|[\s/\-])(?:人民币|rmb|cny)?\s*(?:[分角厘毫千百万亿萬仟]|cents?|fens?|jiao|penn(?:y|ies)|centimes?|pence)(?=$|[\s/\-]|含税|实退|合计|单位|总额|汇总|金额|计价|税后|税前)/.test(text)
    ||/(?:分|角|厘|毫)$/.test(flat.replace(/(?:单位|含税|合计|实付|小计|实退|税后|税前|总额|总计|整数|净额|汇总|总和|估值|不含税)+$/g,''));
  const vol=/体积|容积|方数|立方|升|cbm|volume|cubic|(?:cm|mm|dm|ft|in|m)3/.test(flat);
@@ -532,22 +536,24 @@ function semantics(h){
  const wrongWeight=/(?:吨|毫克|(?<!千)克|(?<!公)斤|磅|盎司|公担|公克|英两|(?<!k)grams?|pounds?|ounces?|metrictons?|tonnes?|lbs?|毫升)/.test(flat.replace(/kilogram(me)?s?/g,'kg'))
    ||/(?:^|[^a-z])(?:g|mg|t|ton|tons|oz|gr|lbs?)(?=$|[^a-z])/.test(text)
    ||/(?:weight|重|合计|总额)(?:g|mg|oz|tons?|lbs?|t)(?:$|total|net|含|计|合计)/.test(flat);
- const wrongVol=/立方(?:厘|毫|分|英|公分)|升|[cdm]m3|(?:ft|in|yd)3|(?:cubic(?:centi|milli|deci|inch|feet|foot))|litres?|liters?|ml|millilit|gallons?/.test(flat)
+ const wrongVol=/英尺3|英寸3|材积才|立方呎|立方尺|立方(?:厘|毫|分|英|公分)|升|[cdm]m3|(?:ft|in|yd)3|(?:cubic(?:centi|milli|deci|inch|feet|foot))|litres?|liters?|ml|millilit|gallons?/.test(flat)
    ||/(?:^|[^a-z])(?:l|cc|cl|dl|ml|gal|cu\s*(?:ft|in|yd)|cft|ft³|m2|cm2)(?=$|[^a-z0-9])/.test(text)
    ||/(?:体积|容积|volume)(?:l|cc)(?:$|合计|total)/.test(flat);
  // Strip only explicit negative qualifiers. Double negatives and mixed claims fail closed.
  const charge=/费用|头程|运费|运杂|运输|物流|分摊费|附加费|成本费|杂费|所列费|运保|含运|含邮|运输费|freight|shipping|carriage|fees?|charges?|delivery|postage|landedcost/;
  const unsure=/(?:不是|不能|并非|不确定|不确认|不承诺|不保证|不代表|无法|未确认|未核实|未经核实|不能确认|无法确认|不一定|非未|非不|notnot|notconfirmed|unconfirmed)/.test(flat);
- const inclusive=unsure||/不扣除|未排除|未扣除|不剔除|不排除|并非不含|不是不含|非不含|不属于不含|不未含|不含税.*含运|不是未含|未去除|含不含|是否含|是否包含|是否已含|是否计入|notexcl|doesntexcl|doesnotexcl|notwithout|nonn?excl/.test(flat)||
-   (charge.test(flat)&&/包邮|包括|含|已计|计入|已加|加上|计有|在内|到仓价|到岸价|含运|并入|已摊|含在|incl(?:uded|uding|usive)?|with(?!out)|landedcost|plusfreight|plusshipping/.test(flat.replace(/(?:未将|不将)(?:头程|所列|运输)?(?:费用|物流费|运费|费)计入|(?:已)?含税|包括税|不包括税|不包含|不包括|不含|未包含|未含|未计入|不计入|不计|不含有|不包邮|不包|notincluded|notincluding|excl(?:uded|uding|usive)?|without|doesnotinclude|excludes?|notincl/g,'')))||
-   /到仓成本|到仓价|到岸价|含费|运费在内|运费已计|运费已算|包运费/.test(flat.replace(/未包含|不包含|不含|未含|不包运费/g,''));
+ const both=/运费已合入|含快递费|含货代费|已计快递|已合入|已并入|含快运费|含派送费|包含快递|含快递|含仓储|含关税及运费|含报关|含保险费|未剔除|未扣|没(?:有)?(?:剔除|排除|扣除|去除)|未排除|已归入|已合并(?:头程|运费|物流)|(?:含|已计)(?:配送费|邮资|货代收费)|费用已计入|(?:afteradding|adding|including)(?:freight|shipping)|(?:shipping|freight)included/.test(flat.replace(/(?:非|未|不)(?:包含|含)(?:快递费?|仓储费?|配送费?|报关费?|货代费?|保险费?|派送费?|快运费?)|no(?:shipping|freight)included/g,''));
+ const incText=flat.replace(/非到仓(?:价|成本)|非到岸价|不含快递费|未含快递费|不含配送费|不含保险费|不含仓储费|未含仓储费|未含配送费|不含货代费|未含货代费|不含报关费|未含报关费/g,'').replace(/未将(?:头程|所列|运输)?(?:费用|物流费|运费|费)计入|(?:头程|运费|费用|物流费)(?:不含在内|另付|另算|另计|不在内|未计入|不包含在内)|no(?:shipping|freight|fees?)included|(?:不包含|未含|不含)(?:税费?)?(?:及|和|与)?头程(?:及货代收费|的部分)?(?!运费)/g,'').replace(/(?:未包含|不包含|不包括|未包括|不含|未含|不计入|未计入|不包|未计|扣除|已扣|剔除|已减|除去|未加|已排除|excluding|excludes?|(?<!tax)excluded|(?<!tax)excl|without|notincluding|notincluded)(?:增值税|税费?|税款)?(?:及|和|与|或|、)?(?:所列|本次|额外|首段)?(?:头程|国际|境内|全部|其他)?(?:运输费?|运费|运杂费?|运保费?|运|邮费?|物流费?|运费成本|费用|费|杂费|freight|shipping|fees?|charges?|postage)(?:在内)?/g,'');
+ const inclusive=both||unsure||/未扣|没扣|含税(?:及|和|与|并|加)?(?:头程|邮费|运费|运输|费用|物流)|含(?:头程|运费|物流费|运输费|邮费|运杂费|费用)|含运|包邮|已摊入|(?:含|加|包|并入|包含|计入|加计|加上|已含)(?:了|有|所有)?(?:该|本|所列|本次|国际)?(?:运费|头程|运杂|费用|物流|邮费)|(?:头程|运费|费用|运杂费|邮费|物流费)(?:也|已|已经)?(?:在内|在其中|并入|包含|计入|摊入|含|计价)|(?:运费|头程|物流|运输|邮费)(?:另计)?已(?:加|含|算)|(?:含|包)税包邮|(?:含|包)税含运|(?:加|含)运|运费未剔除|运费未减|运费未除|(?:freight|shipping|fees?)(?:already)?(?:incl|added|inside|paid)|(?:含税)?\+(?:头程|运费|费用|物流|邮费|freight|shipping)/.test(incText)||/不扣除|未排除|未扣除|不剔除|不排除|并非不含|不是不含|非不含|不属于不含|不未含|不是未含|未去除|含不含|是否含|是否包含|是否已含|是否计入|notexcl|doesntexcl|doesnotexcl|notwithout|nonn?excl/.test(flat)||
+   (charge.test(incText)&&/包邮|包括|含|已计|计入|已加|加上|计有|在内|到仓价|到岸价|含运|并入|已摊|含在|incl(?:uded|uding|usive)?|with(?!out)|landedcost|plusfreight|plusshipping/.test(incText.replace(/(?:未将|不将)(?:头程|所列|运输)?(?:费用|物流费|运费|费)计入|(?:已)?含税|包括税|不包括税|不包含|不包括|不含|未包含|未含|未计入|不计入|不计|不含有|不包邮|不包|notincluded|notincluding|excl(?:uded|uding|usive)?|without|doesnotinclude|excludes?|notincl/g,'')))||
+   /到仓成本|到仓价|到岸价|含费|运费在内|运费已计|运费已算|包运费/.test(incText.replace(/未包含|不包含|不含|未含|不包运费/g,''));
  const repeat=unsure||/(?:二次(?:收费|扣费|扣款)|(?:计费|扣款|扣费|收费)(?:两次|2次)|chargedtwice|重复|重计|重收|重复扣|已计过|是否已计|二次计费|duplicates?|dupes?|repeats?|countedtwice|doublecount|doublecharge|alreadycounted)/.test(flat.replace(/已排除重复|不曾重复|不存在重复|已核无重复|确认未重复|无重复|未重复|未重计|未重收|没有重复|不重复|非重复|norepeats?|notrepeated|noduplicates?|notduplicated|nonduplicated?|notdoublecounted|withoutduplicates?/g,''))||/是否|未确认|不确定|未核实|未知|\?/.test(text);
  return {text,flat,per,foreign,minor,wt,vol,wrongWeight,wrongVol,inclusive,repeat};
 }
 function conflictGuard(key,h){
  const x=semantics(h);
  if(key==='货值不含所列费用')return x.inclusive||/货值.*(?:包含|已含|含所列)|含费|是否|不确定|未核对|未知|吗|与否|\?/.test(x.flat.replace(/不包含|未包含|不含|未含/g,''))||/^(已含|包含|含运)/.test(x.flat);
- if(key==='币种')return x.foreign||/币种|币别|货币|currency|ccy|currencycode/.test(x.flat);
+ if(key==='币种')return x.foreign||x.minor||/币种|币别|货币|currency|ccy|currencycode/.test(x.flat);
  if(key==='确认未重复')return x.repeat;
  return false;
 }
@@ -556,7 +562,7 @@ function canFill(key,headers){
 }
 function incompatible(k,h){
  const x=semantics(h),s=x.flat;
- if((['行重量kg','行体积m3','数量','件数'].includes(k)||money.includes(k))&&x.per)
+ if((['行重量kg','行体积m3','数量','件数'].includes(k)||money.includes(k))&&(x.per||(/单品$/.test(s)&&!['数量','件数'].includes(k))))
   return '请改用整行合计。不能把单价、每件或每箱的值直接当作整行。';
  if(['行重量kg','行体积m3','数量','件数'].includes(k)&&(x.minor||x.foreign||/元|人民币|rmb|cny|yuan|currency|货值|金额|货款|价款|费用|¥/.test(s)))
   return '这里需填数量、重量或体积，原列有金额标记。';
@@ -565,9 +571,9 @@ function incompatible(k,h){
  if(k==='行重量kg'&&(x.vol||x.wrongWeight||/件数|数量/.test(s)))return '目标为整行千克，请先在副本中换算并核实单位。';
  if(k==='行体积m3'&&(x.wt||x.wrongVol||/件数|数量/.test(s)))return '目标为整行立方米，请先在副本中换算并核实单位。';
  if((money.includes(k)||['行重量kg','行体积m3','数量','件数'].includes(k))&&/%|‰|比例|费率|汇率|百分比|percent(?:age)?|rate(?!d)/.test(s))return '请改用实际合计，比例或费率不能作为金额或数量。';
- if(money.includes(k)&&(x.foreign||x.minor||/公斤|千克|立方米|重量|体积|(?:^|[^a-z])(?:kg|cbm|m3)(?:[^a-z]|$)/.test(x.text)))
+ if(money.includes(k)&&(x.foreign||x.minor||/公斤|千克|立方米|重量|体积|(?:^|[^a-z])(?:kg|cbm|m3)(?:[^a-z]|$)/.test(x.text.replace(/(?:按|依|根据)(?:重量|体积|kg|cbm|件数)(?:分摊|分配|摊销)/g,''))))
   return '仅接受已核实的人民币元金额。不能直接填分、角、外币或其他单位，整理器不会换算。';
- if(k==='币种'&&x.foreign)return '只支持人民币，请先核对原币。';
+ if(k==='币种'&&(x.foreign||x.minor))return '只支持人民币元，请先核对原币和计价单位。';
  if((k==='货值不含所列费用'&&conflictGuard(k,h))||(k==='行货值'&&x.inclusive))
   return '原列含有运费、计入了其他费用或含义相反。请先拆分并核实，不能靠勾选修改含义。';
  if(k==='确认未重复'&&x.repeat)return '重复标记的含义不符，请核实费用后填写「确认未重复」。';
@@ -669,8 +675,10 @@ function pageTable(host,idx,rows,adj){
  host.append(head,node('small',adj),box);show();
 }
 function snapshot(){return JSON.stringify(cards.map(x=>[x.menu.value,x.columns.map(y=>y.value)]))}
+function agree(){return Array.from($('reviewUnits').querySelectorAll('input')).every(c=>c.checked)}
 function verify(){
- invalidate();
+ invalidate(true);
+ const review=[];
  const issues=[], used=new Set(), data=[],notes=[], sources=[];
  for(const [i,card]of cards.entries()){
    const id=card.menu.value;
@@ -691,6 +699,10 @@ function verify(){
     const k=Number(value);
     const conflict=incompatible(fields[j],src.headers[k]);
     if(conflict){issues.push(names[i]+'表 / '+letter(k)+' 列对应「'+fields[j]+'」。'+conflict);ready=false;}
+    if(!suggestions(src.headers,fields[j]).includes(k)){
+     const f=fields[j],meaning=money.includes(f)?'整行人民币元'+(f==='行货值'?'，未含所列运费等费用':''):f==='行体积m3'?'整行立方米':f==='行重量kg'?'整行千克':(['件数','数量'].includes(f)?'按件总数':'含义及方向一致');
+     review.push(names[i]+'表 '+letter(k)+' 列「'+src.headers[k]+'」→「'+f+'」 · '+meaning);
+    }
     if(cols.has(k)){issues.push(names[i]+'表 / '+letter(k)+' 列重复使用，逐项核对来源。');ready=false;}
     cols.add(k);
    }
@@ -705,7 +717,20 @@ function verify(){
    }));
  }
  if(!issues.length)issues.push(...matchRefs(data));
- if(issues.length){showErrors(issues);return;}
+ if(issues.length){invalidate();showErrors(issues);return;}
+ if(review.length){
+   const box=$('reviewUnits');
+   if(reviewFor!==snapshot()){
+    box.replaceChildren(node('h3','以下列名未识别，请逐列核对原表'),node('p','核对后请再次预检。无法确认就返回原表核实，不要勾选。数值原样保留，不会换算。'));
+    for(const phrase of review){
+     const label=node('label'),chk=node('input');chk.type='checkbox';
+     chk.onchange=()=>{if(!chk.checked)invalidate(true)};
+     label.append(chk,document.createTextNode(' 已核实 '+phrase));box.append(label);
+    }
+    reviewFor=snapshot();box.hidden=false;
+   }
+   if(!agree()){position(box);return;}
+ }
  const file=makeBook(data.map((rows,i)=>({label:names[i],rows:[heads[i],...rows]})));
  if(file.size>4000000){showErrors(['整理结果超过 4 MB，请按互不关联的完整批次拆分。']);return;}
  data.forEach((rows,i)=>pageTable($('tables'),i,rows,sources[i]));
@@ -714,7 +739,7 @@ function verify(){
  $('previewTitle').focus();position($('preview'));
 }
 function readyToSave(){
- return !running&&preview&&snapshot()===preview.state&&cards.every((card,i)=>{
+ return !running&&preview&&agree()&&snapshot()===preview.state&&cards.every((card,i)=>{
  const src=loaded[Number(card.menu.value)];
  return src&&card.columns.every((el,j)=>el.value==='const'?canFill(heads[i][j],src.headers):
   el.value!==''&&src.headers[Number(el.value)]!=null&&!incompatible(heads[i][j],src.headers[Number(el.value)]));
