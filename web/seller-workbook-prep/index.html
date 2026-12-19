@@ -21,7 +21,7 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
 <main>
 <nav aria-label="工具信息"><div class="row"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M2 9l14-7 14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg><strong>卖家工作台</strong></div><span class="private">本机处理 · 免登录</span></nav>
 <header><div><h1>把三张 Excel 表整理成对账底稿</h1><p>先对列，再查批次和退货记录。只在浏览器本地处理。</p></div></header>
-<p class="notice"><strong>1.0.3 · 分列逐行核对</strong>　旧版 1.0.0–1.0.2 停用。请用原始副本重新预检，勿沿用旧导出。金额、数量、重量和体积的独立单位或币种列即使不导出也参与检查。关联不清或单位缺失时请核准每行后按标准模板整理。　金额填人民币元，重量和体积填每行合计的 kg、m³。每件、每箱、分或角请先在副本里按原始依据换算，不能只改列名。货值须排除已列费用。单位未知时请先核实，工具不代换算。</p><ol class="steps" aria-label="操作进度"><li class="now"><b>01</b> 选文件</li><li><b>02</b> 核对字段</li><li><b>03</b> 确认下载</li></ol>
+<p class="notice"><strong>1.0.4 · 分列与含费核对</strong>　旧版 1.0.0–1.0.3 停用。请用原始副本重新预检，勿沿用旧导出。即使九表对平，也请检查采购价中是否已含头程等同笔费用，勿重复计入。金额、数量、重量和体积的独立单位或币种列即使不导出也参与检查。同笔费用的正反声明和未导出的同义列也会核对。关联不清或单位缺失时请核准每行后按标准模板整理。　金额填人民币元，重量和体积填每行合计的 kg、m³。每件、每箱、分或角请先在副本里按原始依据换算，不能只改列名。货值须排除已列费用。单位未知时请先核实，工具不代换算。</p><ol class="steps" aria-label="操作进度"><li class="now"><b>01</b> 选文件</li><li><b>02</b> 核对字段</li><li><b>03</b> 确认下载</li></ol>
 <noscript>请在支持本机脚本的新版 Chrome 或 Edge 中打开。</noscript>
 <section id="picker">
 <div class="intro">
@@ -72,8 +72,8 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
 <details><summary>数据怎样处理？</summary>
 <p>脚本不上传文件、不联网计算、不写入本机持久存储。清空或关闭页面可结束本次预览。你主动下载的文件由浏览器保留，问题说明不含交易明细。只在本机处理有权使用的数据，使用在线页面时托管平台可记录正常网页访问。</p></details>
 </div>
-<div id="seller59" style="background:#f3faf7;color:#17383a;border-left:4px solid #08796b;border-radius:9px;text-align:left;padding:16px;margin:18px auto;max-width:1040px;box-sizing:border-box;line-height:1.75;overflow-wrap:anywhere;font-size:15px;grid-column:1/-1">
-<strong style="font-size:18px">三张表已整理，下一步看哪些结果？</strong><br><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../return-cost-case/">看退货前后九表与输入</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../freight-allocation/#lot">试分头程</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../commerce-profit/#lot">算订单利润</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../break-even-price/#lot">算保本价</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.itch.io/seller-cost-lab">备用离线下载 · 整理器选 1.0.3</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0">39 秒演示与空白模板</a>
+<p style="max-width:1040px;margin:18px auto 4px;text-align:left;line-height:1.6;overflow-wrap:anywhere">以下为同一作者的可选工具。免费练习、计算和下载无需购买。推广链接可由平台汇总统计，未附带你的表格数据。</p><div id="seller59" style="background:#f3faf7;color:#17383a;border-left:4px solid #08796b;border-radius:9px;text-align:left;padding:16px;margin:18px auto;max-width:1040px;box-sizing:border-box;line-height:1.75;overflow-wrap:anywhere;font-size:15px;grid-column:1/-1">
+<strong style="font-size:18px">三张表已整理，下一步看哪些结果？</strong><br><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../return-cost-case/">看退货前后九表与输入</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../freight-allocation/#lot">试分头程</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../commerce-profit/#lot">算订单利润</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="../break-even-price/#lot">算保本价</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://dapetpet.itch.io/seller-cost-lab">备用离线下载 · 整理器选 1.0.4</a><a style="text-decoration:underline;text-underline-offset:3px;color:#075a53;font-weight:650;display:inline-block;margin:4px 12px 4px 0" rel="noopener noreferrer" href="https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0">39 秒演示与空白模板</a>
 <div style="margin-top:7px">只算单笔或看样例，免费即可。多票头程分摊可选单项（WorkBuddy ¥29）。需要按批次追溯到仓成本、原单回库、报损和再销售，选「到仓成本与订单利润对账」，无需先买单项。两者分开购买。</div>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:#155a53">组合购买前看条件与原商品 · WorkBuddy ¥49 / 支付宝 ¥49.90</summary>
 <div>仅人民币，金额最多两位小数，货值与费用分开填。本机 Python 3.9+，按模板提供一个纯值 XLSX（≤4 MB），货品、费用、流水各限 500、100、2,000 行，入库共 ≤20 万件，解压后 ≤16 MiB，累计出入 ≤40 万件，分摊明细 ≤1 万行。导出九表工作簿和复核摘要。不接店铺，不代做平台结算，不含专家服务。按平台分别买断，任选一端即可。</div>
@@ -91,7 +91,7 @@ section,.card,.instructions{background:white;border:1px solid var(--line);border
  <p>先查运单计费依据，再复核 SKU 重量与体积。整批到仓合计 3,711 元不变。所有订单贡献合计由 −36.29 变为 −23.79 元，期末库存成本同步增加 12.50 元。模拟不能代替结算凭证，更不能按利润高低挑选口径。</p></details>
  <small>桌面演示使用合成数据。复核组与顾问需要 WorkBuddy 和本机 Python 3.9+。无店铺授权、无自动记账、非到款证明。按需选一项，付款以平台为准。Desktop examples only. The advisor includes base reconciliation. No need to buy both.</small>
  <a href="https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/#review60" style="display:inline-block;color:#075a53;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:5px 12px 5px 0" rel="noreferrer noopener">去在线案例页查看可选的复核与分析工具</a></section></div><!--P59_LINKS-->
-<footer><small>办公与经营神器库 · 卖家三表整理器 1.0.3</small><small>SkillPay Free Tools Public Use License 1.0 · 免费自用和机构内部业务使用，保留许可。转售和额外分发须另获许可。</small></footer>
+<footer><small>办公与经营神器库 · 卖家三表整理器 1.0.4</small><small>SkillPay Free Tools Public Use License 1.0 · 免费自用和机构内部业务使用，保留许可。转售和额外分发须另获许可。</small></footer>
 </main>
 <script>
 'use strict';
@@ -517,7 +517,7 @@ async function ingest(list,demoMode=false){
   showErrors([e instanceof UserIssue?e.message:format]);
  }finally{running=false;$('selectFiles').disabled=$('demo').disabled=false}
 }
-// Seller workbook preparation 1.0.3. Keep punctuation until units and ratios are understood.
+// Seller workbook preparation 1.0.4. Keep punctuation until units and ratios are understood.
 function semantics(h){
  const text=h.replace(/([a-z])([A-Z])/g,'$1 $2').normalize('NFKC').toLowerCase().replace(/[幣圓單價淨積費計總為貨體單運個萬與稅]/g,c=>('币圆单价净积费计总为货体单运个万与税')['幣圓單價淨積費計總為貨體單運個萬與稅'.indexOf(c)])
    .replace(/[\p{Cf}\u00ad]/gu,'').replace(/[⁄∕／\\]/g,'/').replace(/[−﹣–—]/g,'-')
@@ -699,11 +699,6 @@ function splitKind(header,numeric){
  if(/^(?:销售|采购|发货|收货|购货|供货|入库|出库|库存|商品|货品|产品|交易|退货|订货|包装|发运)单位$/.test(h))return 'goodsUnit';
  if(/^(?:开票|开票方|开具发票|收票|发票|抬头|付款|收款|购货|供货|客户|供应|销售|经销|买方|卖方|送货|签收|收货|发货|采购方|工作|往来|委托|结算往来|所属|申请|报送|经办|生产|货主|企业|合作|承运|签约|对方|填报|登记)单位(?:全称|名称|名|抬头|地址|税号|编码|编号|电话|联系人|备注|代码)?$|^单位(?:全称|名称|名|地址|电话|税号|负责人|联系人|代码|编号|简称|公章|性质|抬头|信息)$|^(?:businessunit|companyname|invoicingunit|billingcompany|invoiceissuer|包装说明|包装备注|企业名称)$/.test(h))return '';
  if(/^(采购|销售|快递|运输|物流|仓储|采购开票|开具|购买|应收|往来|生产|业务|配送|申报)单位(?:全称|名称|简称|地址|税号|电话|联系人|公章)$|^(?:包装单位说明|包装单位备注|货代单位名称|发票单位名称)$/.test(h))return '';
- if(/(?:是否|有无|已否|含|含有|计入|包含|包邮|入账|includes?|included|contain|added)/.test(h)&&/头程|运费|货值|采购额|所列费|物流费|已计入|freight|shipping|cost|fees/.test(h)){
-   if(/是否|有无|标记|标志|已否|是否已|含费情况|^含运费$|^含头程|(?:计入|含在|包含在|并入|含于|纳入)(?:采购|行)?(?:货值|成本|总额)|^货值含|^货值已含|^(?:includes?|freightincluded|shippingincluded)|included$/.test(h)){
-     return /未将|未把|未计|不计|notincluded|notinclude|excluding|without|noshipping|nofreight|不含|未含|不包|未计入|不计入|未包含|未包括|不包含/.test(h)?'exclude':'include';
-   }
- }
  if(/^(?:分摊口径|分配口径|allocationbasis|splitbasis|basis|分摊基准|币种换算日期|分摊方式|分配依据)$/.test(h))return '';
  if(/^(?:.*community|.*opportunity|.*opportunities|.*communityname)$/.test(h))return '';
  if(/(?:以)?(?:人民币元|人民币|元|分|角|千克|公斤|kg|克|吨|m3|立方米|件|箱|cny|rmb|美元)为单位$/.test(h))return '';
@@ -742,19 +737,136 @@ function relatedConflicts(src,i){
 }
 
 
+// 1.0.4. Independent evidence from all source columns, never from selected output values.
+const asClaim=s=>str(s).normalize('NFKC').toLowerCase()
+ .replace(/[費貨採購價計頭運複確認無項單總額稅]/gu,c=>'费货采购价计头运复确认无项单总额税'['費貨採購價計頭運複確認無項單總額稅'.indexOf(c)])
+ .replace(/[\p{Cf}\s\p{P}\p{Z}]/gu,'');
+const feeKinds=[
+ ['last',/尾程(?:运费|费用|物流费|费)?|末端配送|末端运费|发货运费|二程(?:运费)?|国内段(?:运费)?|outbound|lastmile/],
+ ['freight',/头程|首程|包邮|国际运|海运|空运|运费|运输费|物流费|货代|运价|freight|shipping|transport|logistics|inbound/],
+ ['insurance',/保费|保险|保价费|insurance/],
+ ['storage',/仓租|仓储|仓费|仓库费|storage|warehous/],
+ ['packing',/包装费|打包费|packing/],['handling',/装卸费|操作费|handling/],
+ ['tax',/关税|进口税|duties|tariff/],['broker',/报关(?:服务)?费|清关费|customs/],
+ ['commission',/平台费|佣金|手续费|commission|platformfee/]
+];
+function feeScopes(s){
+ let v=asClaim(s),a=[];
+ for(const [kind,rx]of feeKinds){
+   if(rx.test(v)){a.push(kind);v=v.replace(new RegExp(rx.source,'g'),'');}
+ }
+ return a;
+}
+function rulesFor(title,values){
+ // Remove only the tax qualifier. Preserve direction for each fee clause.
+ const clean=asClaim(title).replace(/(?:不|已|未|包|不包)?含(?:增值|营业|消费|所得|销项|进项)?税(?:款|金)?|(?:exclud(?:ing|es?|ed)|includ(?:ing|es?|ed))tax/g,'');
+ const cuts=[...clean.matchAll(/(?:未|已|不)?(?:包含|包括|含|包邮|包运|记入|算入|计入|纳入)|without|notincluded|exclud(?:ed|es?|ing)|includ(?:ed|es?|ing)/g)];
+ if(cuts.length<2)return [declaration(title,values,clean)].filter(Boolean);
+ const facts=[];
+ for(const [i,part]of cuts.entries()){
+   const clause=clean.slice(i?part.index:0,cuts[i+1]?.index);
+   const fact=declaration(title,values,clause);
+   if(fact)facts.push(fact);
+ }
+ return facts;
+}
+function declaration(title,values,t){
+ if(!t||/(?:备注|附注|注释|备忘|企业名称|抬头|公司名称|comments?|remarks?|notes?|memo)$/.test(t))return;
+ if(/^(?:包装|企业|发票|公司|开票|开单|快递|客户|货值|采购|费用|物流|业务|订单|供应商|商品|货品)?(?:备注|说明|附注|comments?|remarks?|notes?|memo)/.test(t)&&!values.some(x=>/^(是|否|有|无|yes|no|true|false|0|1|已含|未含|重复|不重复)$/.test(asClaim(x))))return;
+ const included=/包邮|包含|含|包运|包括|已包|在内|记入|分摊到|分摊至|计提至|并到|计入|算入|算在|计在|摊入|计过|加过|计到|并入|纳入|加到|计进|算进|加进|归入|摊进|入价|计至|已摊|已加|已算|已扣除|除外|inc(?:l|lu)|excl|without|with(?:fees|freight|shipping)|addedto|embedded|partof|rolledinto|factoredin|chargedto|builtinto/.test(t);
+ const cost=/货值|货款|采购|进货|买价|货价|原价|成本|入库价|供货价|购入|购货|商品价|purchase|procurement|price|cogs|goodsvalue|cost/.test(t);
+ const repeat=/重复|重收|重计|二次计|二次扣|二次收费|多计费|再次计费|再次扣款|再次收费|再次扣费|已计过|已扣过|已收过|多次收取|多次收费|多次扣款|多扣款|已收取|此前收取|已经收取|已收该|此前扣|已扣除过|曾收取|已扣款|已扣费|已另收|已结算|已入账|计费两次|两次计费|duplicate|dupe|repeat|double(?:count|charg|bill)|twice|already(?:counted|charged|billed)/.test(t);
+ const scope=feeScopes(t);
+ const fee=scope.length||/费用|计费|收费|分摊费|所列|含费|运杂|杂费|本项|该笔|本笔|此笔|另列|另计|fee|charge/.test(t);
+ const negCost=/不含|未含|不包括|未包括|未包|不包|无运费|已扣除|剔除|另付|排除|除外|另计|另列|单列|(?:未|不|没有|并非)(?:曾|经|已)?(?:计算|算上|将|把|记入|分摊到|分摊至|计提至|并到|计入|算入|纳入|摊入|并入|计进|算进|计在|加进|摊进|计过|已含|算在)|excl|without|notincl|notalreadyincl|no(?:shipping|freight|fees?)included|notadded/.test(t);
+ const negDup=/未(?:发生|出现|发现|曾|再)?重复|(?:不曾|不存在|没有)(?:出现|发生)?重复|不重复|并未重复|无重复|非重复|排除重复|未重计|不重计|未重收|未二次|未再次|没有再次|未曾再次|未计过|未扣过|未入账|未收过|(?:no|not|without|non)(?:dupe|duplicat|repeat|double|already)/.test(t);
+ // Amount fields with a unit or exclusion in the title remain numeric, never reinterpret as flags.
+ const numeric=values.every(x=>/^\d+(?:\.\d+)?$/.test(str(x)));
+ const amountTitle=/总额|金额|行货值|总货值|采购价|总价|合计|小计|goodsvalue|amount|linetotal/.test(t);
+ const question=/是否|有无|标记|标识|声明|确认|状态|已否|flag|confirmed|^is|^has|与否/.test(t);
+ if(numeric && !question && !repeat && !values.every(x=>/^[01]$/.test(str(x))) && !aliasMap.get('货值不含所列费用').has(fold(title)) && (negCost || !semantics(title).inclusive) && (cost||amountTitle||/总货款|合计|小计|货款|货物|货品|line|total/.test(t)))return;
+ if(repeat&&!/重复(?:单号|订单|编号|货号|sku|客户|行号|文件|备注|记录数)|重复次数|重复率/.test(t)){
+   return {topic:'重复计费',safeYes:negDup,scope,unknown:/未确认|未核实|不确定|不能确认|待核实|notconfirmed|unknown/.test(t)};
+ }
+ // Tax basis of a numeric amount is distinct from a logistics inclusion flag.
+ if(!/(?:包含|含|记入|分摊到|分摊至|计提至|并到|计入|算入|纳入|摊入|计过|摊进|入价|包括|已包|incl|excl|addedto)/.test(t.replace(/(?:不|已|未|包)?含(?:增值|营业|消费|所得|销项|进项)?税(?:款|金)?/g,''))&&/含(?:增值|营业|消费|所得|销项|进项)?税/.test(t))return;
+ if(!((included&&(fee||cost&&!/税/.test(t)))||(/^(?:是否|确认|已经|已|未)/.test(t)&&/计入采购|计入货值|计入成本/.test(t))))return;
+
+ const mixed=/未?不(?:是|再)?不含|非不含|未确认|待确认|不确定|不清楚|notexcl|notwithout|notconfirmed|unknown/.test(t);
+ return {topic:'货值含费',safeYes:negCost,scope,unknown:mixed};
+}
+function answer(raw,rule){
+ const v=asClaim(raw);
+ if(rule.unknown||/[?？]|^[-−!！]/.test(str(raw).trim()))return 'unknown';
+ if(/^(是|有|是的|对|已确认|确认|yes|y|true|1|√|✓)$/.test(v))return rule.safeYes?'safe':'conflict';
+ if(/^(否|不是|不|没有|无|no|n|false|0|×|✗)$/.test(v))return rule.safeYes?'conflict':'safe';
+ if(rule.topic==='货值含费'){
+   if(/^(未计入|不含|不包含|未含|未包含|不计入|另计|excluded|notincluded)$/.test(v))return 'safe';
+   if(/^(包含|已含|已计入|含|included|已包含)$/.test(v))return 'conflict';
+ }else{
+   if(/^(无重复|未重复|不重复|未重计|notduplicated)$/.test(v))return 'safe';
+   if(/^(重复|已重复|重复计费|已重计|duplicated)$/.test(v))return 'conflict';
+ }
+ return 'unknown';
+}
+function inputIssues(){
+ const sources=cards.map(c=>c.menu.value===''?null:loaded[Number(c.menu.value)]);
+ const ledger=sources[1], feeIndex=new Map(), problems=[];
+ // Bind by all original candidates plus the user-selected column. A fallback cannot narrow the fee set.
+ const related=(index,key)=>{
+   const card=cards[index],chosen=card.columns[heads[index].indexOf(key)]?.value;
+   const raw=suggestions(sources[index].headers,key);
+   if(chosen&&/^\d+$/.test(chosen))raw.push(Number(chosen));
+   return [...new Set(raw)];
+ };
+ if(ledger){
+   const ids=related(1,'批次'),kind=related(1,'费项');
+   for(const row of ledger.lines)for(const id of ids){
+     const b=str(row[id]);if(!feeIndex.has(b))feeIndex.set(b,new Set());
+     for(const j of kind){
+       const scope=feeScopes(row[j]);
+       for(const x of scope.length?scope:['?'])feeIndex.get(b).add(x);
+     }
+   }
+ }
+ for(const [i,s] of sources.entries()){
+   if(!s)continue;
+   problems.push(...relatedConflicts(s,i));
+   const keys=related(i,'批次');
+   for(const [j,h]of s.headers.entries()){
+     const rules=rulesFor(h,s.lines.map(row=>row[j]));
+     for(const rule of rules)
+     for(const [r,row]of s.lines.entries()){
+       const status=answer(row[j],rule);
+       if(status==='safe')continue;
+       const scopes=new Set(keys.flatMap(key=>[...(feeIndex.get(str(row[key]))||['?'])]));
+       // A distinct charge is not proof of duplication. No match is conclusive only with an unambiguous fee ledger.
+       if(rule.scope.length&&scopes&&scopes.size&&!scopes.has('?')&& !rule.scope.some(k=>scopes.has(k)))continue;
+       const field=i===0?'货值不含所列费用':i===1?'确认未重复':'关联费用';
+       const where=names[i]+'表 '+letter(j)+(r+2)+'「'+h+'」';
+       const why=status==='conflict'?'与本次核算要求冲突':'含义不明，请单独查证';
+       problems.push(where+' '+why+'。核对「'+field+'」、批次、费项及原凭据。采购中已含的同笔费用不能再分摊。请先在副本核准并重整后重新导入，勿删列或仅改映射。');
+       if(problems.length>=12)return problems;
+     }
+   }
+ }
+ return problems;
+}
+
+
 function snapshot(){return JSON.stringify(cards.map(x=>[x.menu.value,x.columns.map(y=>y.value)]))}
 function agree(){return Array.from($('reviewUnits').querySelectorAll('input')).every(c=>c.checked)}
 function verify(){
  invalidate(true);
  const review=[];
- const issues=[], used=new Set(), data=[],notes=[], sources=[];
+ const issues=inputIssues(), used=new Set(), data=[],notes=[], sources=[];
  for(const [i,card]of cards.entries()){
    const id=card.menu.value;
    if(id===''){issues.push(names[i]+'表 / 请选择工作表。');continue;}
    if(used.has(id)){issues.push(names[i]+'表 / 这张工作表已用过，请更换。');continue;}
    used.add(id);
    const src=loaded[Number(id)], fields=heads[i], choices=card.columns.map(col=>col.value);
-   issues.push(...relatedConflicts(src,i));
+
    const cols=new Set();
    sources[i]='来源 '+src.src+' / '+src.label;
    if(!src.lines.length||src.lines.length>maxLines[i])issues.push(names[i]+'表 / 至少 1 行，最多 '+maxLines[i]+' 行。');
@@ -808,9 +920,9 @@ function verify(){
  $('previewTitle').focus();position($('preview'));
 }
 function readyToSave(){
- return !running&&preview&&agree()&&snapshot()===preview.state&&cards.every((card,i)=>{
+ return !running&&preview&&agree()&&snapshot()===preview.state&&!inputIssues().length&&cards.every((card,i)=>{
  const src=loaded[Number(card.menu.value)];
- return src&&!relatedConflicts(src,i).length&&card.columns.every((el,j)=>el.value==='const'?canFill(heads[i][j],src.headers):
+ return src&&card.columns.every((el,j)=>el.value==='const'?canFill(heads[i][j],src.headers):
   el.value!==''&&src.headers[Number(el.value)]!=null&&!incompatible(heads[i][j],src.headers[Number(el.value)]));
  })&&$('confirmMap').checked&&$('confirmBasis').checked;
 }
