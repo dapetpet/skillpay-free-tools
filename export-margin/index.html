@@ -24,9 +24,106 @@
 .t66 .switch{display:flex;flex-wrap:wrap;gap:4px 14px}.t66 .switch button{padding:9px 12px;border-radius:6px;background:#11554f;color:white;margin:0;text-decoration:none}.t66 button:focus-visible{outline:3px solid orange}
 </style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#export-margin">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/export-margin/">English</a></nav></div>
 
-<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p></section><div class="grid">
+<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p><div class="t66"><a href="#tee300" style="border-bottom:2px solid #11554f">新练习 · 300 件 T 恤，漏算 2.85% 手续费，还能接吗？ ↓</a></div></section><div class="grid">
 <form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">整批统一币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">给客户的折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向客户另收的整批运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前单件货物成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前整批卖家承担的运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">整批其他直接成本合计<input name="otherCosts" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">货物成本变化 %（下降填负）<input name="goodsChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家运费变化 %（下降填负）<input name="freightChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">比较毛利变化</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
 <aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div><div class="t66"><a href="#quote-check">试完看让价底线和两份实物 ↓</a></div></aside></div>
+<section id="tee300" aria-labelledby="teeTitle" class="t66">
+<style>
+#tee300{margin:24px auto;padding:clamp(14px,3.1vw,34px);background:#f0f5f2;border:1px solid #abc6bd;border-radius:18px;font-variant-numeric:tabular-nums}
+#tee300 .sub{font-size:13px;letter-spacing:.08em;font-weight:bold;color:#176353}
+#tee300 .bands,#tee300 .inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+#tee300 .bands button,#tee300 .go{margin:0;border-radius:10px;border:1px solid #9ab9b0;text-decoration:none;background:white;padding:10px 12px;color:#164740;width:100%;text-align:left;line-height:1.5}
+#tee300 .bands b,#tee300 .bands span{display:block}#tee300 .bands b{font-size:21px}
+#tee300 .bands button[aria-pressed=true],#tee300 .go{background:#144d46;color:white}
+#tee300 .go{width:auto;padding:10px 15px}
+#tee300 input{display:block;width:100%;font:600 18px/1.5 system-ui;margin-top:3px;padding:9px 10px;border-radius:6px;background:white;color:#102f31;border:1px solid #8ca49f}
+#tee300 label{font-size:14px;font-weight:600}#tee300 input[aria-invalid=true]{border:2px solid #993d23}
+#tee300 .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:16px;gap:10px;background:#123e3b;color:white;border-radius:12px;margin:14px 0}
+#tee300 .nums b{display:block;font-size:clamp(21px,3vw,32px);color:#a0f2d0}#tee300 .nums .warn{color:#ffc298}
+#tee300 #verdict{font-weight:700;color:#873720}#tee300 details{background:#fff}
+#tee300 .moves{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#tee300 pre{background:#f3f6f5;padding:12px}#tee300 .bands span{font-size:13px}
+#tee300 button:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){#tee300 .bands,#tee300 .inputs{grid-template-columns:1fr 1fr}#tee300 .nums{grid-template-columns:1fr 1fr}#tee300 .nums div:last-child{grid-column:1/-1}}
+</style>
+<div class="sub">服装外贸　/　免费还价练习　·　USD</div>
+<h2 id="teeTitle">300 件 T 恤，客户只肯付 11.25 美元，接不接？</h2>
+<p>目标是让这单至少留下 10% 的贡献。先选一档看客户还价，再试改报价或成本。合成案例，不用登录，数据只在本页运算。</p>
+<div class="bands" aria-label="换档会重填整组参数"></div>
+<small>按钮显示固定案例的客户价与贡献率。点选将重填下方全部参数。本例大单的客户目标价更低。算上手续费，规模增加未必提高贡献率。</small>
+<form id="deal" novalidate autocomplete="off">
+<div class="inputs"></div>
+<div class="moves"><button class="go" type="submit">算这笔订单</button><button type="button" id="floor68">试用达标单价</button><button type="button" id="back68">恢复 300 件例子</button></div>
+</form>
+<div role="status" aria-live="polite" id="check68">
+<p id="verdict"></p><div id="numbers"></div><p id="bill"></p><p id="decision"></p>
+</div>
+<button id="save68" type="button">下载本次试算明细 CSV ↓</button>
+<details><summary>为什么 100 件比 1000 件更耐降价？</summary>
+<p>四档进价都为 8.93（面辅料 5.98，加工 2.95），手续费 2.85%。每件的包装加运费从 1.40 降到 0.735，省 0.665；客户价却从 12.15 降到 10.45，少收 1.70。100 件贡献 147.37，1000 件贡献 487.17。总额涨了，比例却从 12.13% 降到 4.66%。</p>
+<p>300 件按 11.25 报，收入 3375。货物 2679、包装 90、运费 215。漏扣手续费会以为还有 391（11.59%），扣掉 96.19 后剩 294.81（8.74%）。目标 337.50。客户不涨价，就得实实在在节约 42.69。少花 42.68 时显示 10.00%，仍差 1 美分。</p>
+<p>试改 11.41，再改 11.42。前者只到 9.97%，后者报价 3426，扣费后贡献 344.36，达到 10.05%。变动成本、数量或费率后须重算。</p></details>
+<details><summary>怎么算？贡献、毛利与净利润的区别</summary>
+<p>本例不向客户另收运费。收入减货物成本得到简化商品毛利，再减包装、卖家运费与按整单收入计的手续费得到本例贡献。尚未扣除固定开支、税费、汇差等，不能视作净利润。费率与目标填百分数，手续费四舍五入到美分，目标贡献向上取到分，先按金额判定再显示百分比。多项费用不要重复填。</p></details>
+<details id="preview68"><summary>看 11.42 美元的英文回价样张</summary><pre>Draft quotation - TEST-300-R2
+Valid through 2099-02-28
+TS-67 | Cotton crew neck tee | 300 x USD 11.42 = USD 3426.00
+Goods subtotal USD 3426.00
+Quoted freight USD 0.00
+Quoted total USD 3426.00
+Tax and duties to be confirmed.</pre>
+<p>这是免安装内测版生成的固定合成样张，日期仅作示例。它不会随输入改变。发出前须人工复查编号、品名和条款，不要转发内部表。上次报价已下载的文件不会自动失效，改价请换修订号。</p></details>
+<p><b>想把自己的订单分成客户稿和内部成本表？</b> 免费页仅做单品试算和明细下载。现售工作台支持单币种 1–12 行，每行最多 100000 件，需 Node.js 22+、npm 和本机文件权限，交互面板另需兼容的 MCP Apps 宿主。免安装表单尚未随商品交付。</p>
+<a href="#quote-check">看现售版对客与内部文件</a> <a href="#buy66">核对原商品 · 支付宝 ¥39.90 或 WorkBuddy ¥39</a>
+<script>
+(()=>{
+const S=document.getElementById('tee300'),$=q=>S.querySelector(q),bags=[[100,'12.15','0.35',105],[300,'11.25','0.30',215],[500,'10.75','0.28',300],[1000,'10.45','0.24',495]],
+terms=['件数','报价 / 件','进价 / 件','包装 / 件','整单卖家运费','手续费 %','目标贡献率 %'],names=['qty','price','cost','pack','freight','fee','goal'];
+let cells=[],last=null;
+const fmt=x=>(x<0n?'-':'')+(x<0n?-x:x)/100n+'.'+String((x<0n?-x:x)%100n).padStart(2,'0'),
+pct=(a,b)=>fmt((a<0n?-1n:1n)*((2n*(a<0n?-a:a)*10000n+b)/(2n*b)))+'%',
+ceil=(a,b)=>(a+b-1n)/b,raw=x=>BigInt(x.split('.')[0])*100n+BigInt((x.split('.')[1]||'').padEnd(2,'0'));
+function solve([q,p,c,b,s,f,g]){
+ const r=p*q,k=(c+b)*q+s,fee=x=>(x*f+5000n)/10000n,h=fee(r),v=r-k-h,t=ceil(r*g,10000n);
+ const d=q*(10000n-f-g);let min=ceil(k*10000n-5000n,d);if(min<1n)min=1n;
+ while(min*q-k-fee(min*q)<ceil(min*q*g,10000n))min++;
+ return {r,k,h,v,t,min,rate:pct(v,r),no:pct(r-k,r),gross:r-c*q}
+}
+function clear(msg){
+ last=null;$('#save68').disabled=$('#floor68').disabled=true;$('#numbers').replaceChildren();$('#bill').textContent=$('#decision').textContent='';$('#verdict').textContent=msg;
+ cells.forEach(c=>c.removeAttribute('aria-invalid'))
+}
+function run(){
+ clear('');let a=[];
+ function bad(i,s){cells[i].setAttribute('aria-invalid','true');cells[i].focus();$('#verdict').textContent=terms[i]+s}
+ for(let i=0;i<7;i++){
+  let x=cells[i].value.trim();
+  if(i===0&&(!/^[1-9]\d{0,5}$/.test(x)||Number(x)>100000))return bad(i,'须为 1–100000 的整数');
+  if(i&&!/^\d{1,7}(\.\d{1,2})?$/.test(x))return bad(i,'请填非负数，整数最多 7 位、小数最多 2 位');
+  a.push(i?raw(x):BigInt(x))
+ }
+ if(!a[1])return bad(1,'须大于 0');
+ if(a[5]+a[6]>=10000n)return bad(6,'与手续费之和须小于 100%');
+ let {r,k,h,v,t,min,rate,no,gross}=solve(a);
+ $('#verdict').textContent=v===t?'已达标 · 恰好达到最低贡献':v>t?'已达标 · 高于最低贡献 $'+fmt(v-t):'未达标 · 还差 $'+fmt(t-v);
+ $('#numbers').innerHTML='<div class="nums"><div>实际贡献<b>$'+fmt(v)+'</b></div><div>贡献率<b class="'+(v<t?'warn':'')+'">'+rate+'</b></div><div>达标最低单价<b>$'+fmt(min)+'</b></div></div>';
+ $('#bill').textContent='收入 $'+fmt(r)+'，简化商品毛利 $'+fmt(gross)+'。包装、进价与运费共 $'+fmt(k)+'。漏扣手续费时贡献率为 '+no+'，本次扣费 $'+fmt(h)+'。';
+ $('#decision').textContent='目标贡献至少 $'+fmt(t)+'。'+(t-v>k?'即使成本降为零也无法按当前费率和报价达标。请核对手续费舍入规则，另行议价。':t>v?'保留当前报价和费率，就要把其他成本至少降低 $'+fmt(t-v)+'。请先确认能否实际节省。':'已达到目标。另行核对税费、账期及汇率风险。')+(min>999999999n?'达标单价超出本练习输入上限。':'');
+ last={min,values:[String(a[0]),...a.slice(1).map(fmt),fmt(r),fmt(gross),fmt(k),fmt(h),fmt(v),rate,fmt(t),fmt(min),v>=t?'达标':'未达标']};
+ $('#floor68').disabled=min===a[1]||min>999999999n;$('#save68').disabled=false
+}
+terms.forEach((key,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.textContent=key;c.name=names[i];c.inputMode=i?'decimal':'numeric';l.append(c);$('.inputs').append(l);cells.push(c)});
+function unselect(){S.querySelectorAll('.bands button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+function preset(i){unselect();$('.bands').children[i].setAttribute('aria-pressed','true');const [q,p,b,s]=bags[i];[q,p,'8.93',b,s,'2.85','10'].forEach((v,j)=>cells[j].value=v);run()}
+bags.forEach(([q,p,b,s],i)=>{const m=document.createElement('button');m.type='button';m.innerHTML='<b>'+q+' 件</b><span>$'+p+' · '+solve([BigInt(q),raw(p),893n,raw(b),BigInt(s)*100n,285n,1000n]).rate+'</span>';m.onclick=()=>preset(i);$('.bands').append(m)});
+$('#deal').oninput=()=>{unselect();clear('输入已改，请重新核算。')};$('#deal').onsubmit=e=>{e.preventDefault();run()};
+$('#floor68').onclick=()=>{if(last){cells[1].value=fmt(last.min);unselect();run()}};
+$('#back68').onclick=()=>preset(1);
+$('#save68').onclick=()=>{if(!last)return;let a=document.createElement('a');a.download='internal-USD-'+cells[1].value.trim()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+terms.concat(['收入','简化商品毛利','其他成本含货款不含手续费','手续费','贡献','贡献率','目标贡献','最低单价','结果']).join(',')+'\r\n'+last.values.join(',')+'\r\n'],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+preset(1)
+})();
+</script></section>
+
 <section class="t66" id="quote-check" style="padding:18px 0;margin:14px 0">
 <small>24 件帆布袋　/　美元　/　固定合成示例，与上方个人输入无关</small>
 <h2>客户想再减 1 美元，这单还能接吗？</h2>
