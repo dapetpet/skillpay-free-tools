@@ -2,6 +2,10 @@
 
 [English](README.md)
 
+## 先用练习数据核对一次
+
+[六道实操题](https://dapetpet.github.io/skillpay-free-tools/cases/#workshop) · 哪个空格会清掉供应商？一箱运费为何差 1.20 美元？货价和运费一起上涨后，原报价还剩多少毛利？另有 Excel 合表、剪辑帧率和 MCP 模拟小票。展开答案即可核对，练习只用合成数据。
+
 ## 同一件货退回来再卖，为何从赚 46.40 元变成亏 16.34 元？
 
 [同一单从赚 46.40 到亏 16.34，选批次免费复算](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/#batch63)。合成示例含三表输入及九表结果。

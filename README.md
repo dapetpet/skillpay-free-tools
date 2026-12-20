@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md)
 
+## Test a handoff before using real files
+
+[Six worked examples](https://dapetpet.github.io/skillpay-free-tools/cases/#workshop) · Check what happens when a Shopify column is blank, explain a 1.20 USD parcel difference, recalculate a quote after two costs change, trace five merged rows, compare two frame rates and test a receipt’s text fallback. Expand each answer before trying the linked exercise. All data is synthetic. The receipt uses a simulated host.
+
 ## How can one resale go from +46.40 to −16.34 CNY?
 
 [Which lot did the returned unit come from? Compare +46.40 and −16.34 CNY](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/#batch63) with a synthetic order, inputs and nine output sheets (Chinese).
