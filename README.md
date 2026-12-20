@@ -2,11 +2,15 @@
 
 [简体中文](README.zh-CN.md)
 
+## How can one resale go from +46.40 to −16.34 CNY?
+
+[Which lot did the returned unit come from? Compare +46.40 and −16.34 CNY](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/#batch63) with a synthetic order, inputs and nine output sheets (Chinese).
+
 ## Why does the same CNY 110 refund change margin by CNY 93.45?
 
 [Explore the return and write-off workbooks](https://dapetpet.github.io/skillpay-free-tools/return-cost-case/) · [Prepare three Excel sheets locally](https://dapetpet.github.io/skillpay-free-tools/seller-workbook-prep/) · [Demo and offline examples](https://github.com/dapetpet/skillpay-free-tools/releases/tag/seller-returns-v1.0.0)
 
-[Download the 1.0.4 Excel mapping helper](https://github.com/dapetpet/skillpay-free-tools/releases/download/seller-returns-v1.0.0/seller-workbook-prep-1.0.4.html). Retire 1.0.0 through 1.0.3. Rebuild from the source workbook and check for included or duplicated freight even if totals balance. Recheck separate unit and currency columns row by row. Check units and freight inclusion against your original before re-exporting. Use the two CSV practice sheets in the online example to trace a CNY 93.45 write-off.
+[Download the 1.0.5 Excel mapping helper](https://github.com/dapetpet/skillpay-free-tools/releases/download/seller-returns-v1.0.0/seller-workbook-prep-1.0.5.html). Retire 1.0.0 through 1.0.4. Rebuild from the source workbook and check for combined tax and freight declarations or duplicated freight even if totals balance. Recheck separate unit and currency columns row by row. Check units and freight inclusion against your original before re-exporting. Use the two CSV practice sheets in the online example to trace a CNY 93.45 write-off.
 
 Chinese practice materials with synthetic data. Map CNY workbook columns in your browser. This prepares data without calculating payouts.
 
