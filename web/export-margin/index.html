@@ -24,9 +24,51 @@
 .t66 .switch{display:flex;flex-wrap:wrap;gap:4px 14px}.t66 .switch button{padding:9px 12px;border-radius:6px;background:#11554f;color:white;margin:0;text-decoration:none}.t66 button:focus-visible{outline:3px solid orange}
 </style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#export-margin">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/export-margin/">English</a></nav></div>
 
-<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p><div class="t66"><a href="#tee300" style="border-bottom:2px solid #11554f">新练习 · 300 件 T 恤，漏算 2.85% 手续费，还能接吗？ ↓</a></div></section><div class="grid">
+<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p><div class="t66"><a href="#challenge69" style="border-bottom:2px solid #11554f">先做回价挑战（运费 230） →</a>　<a href="#tee300">原例 · 300 件 T 恤，漏算 2.85% 手续费，还能接吗？ ↓</a></div></section><div class="grid">
 <form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">整批统一币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">给客户的折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向客户另收的整批运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前单件货物成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前整批卖家承担的运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">整批其他直接成本合计<input name="otherCosts" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">货物成本变化 %（下降填负）<input name="goodsChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家运费变化 %（下降填负）<input name="freightChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">比较毛利变化</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
 <aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div><div class="t66"><a href="#quote-check">试完看让价底线和两份实物 ↓</a></div></aside></div>
+<section id="challenge69" class="t66" aria-labelledby="cq69">
+<style>
+#challenge69{background:#fff9ef;color:#132f36;border:1px solid #d7bf98;padding:clamp(15px,3vw,32px);border-radius:19px;scroll-margin-top:12px;margin:22px auto;font-variant-numeric:tabular-nums}
+#challenge69 [hidden]{display:none!important}#challenge69 .ey{font-size:13px;letter-spacing:.1em;color:#775128;font-weight:800}
+#challenge69 h2{font-size:clamp(21px,3vw,29px);line-height:1.35;margin:12px 0}
+#challenge69 .choices,#challenge69 .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#challenge69 button,#challenge69 input,#challenge69 select{box-sizing:border-box;min-height:45px;width:100%;font:inherit;padding:8px;border:1px solid #89a99e;border-radius:9px;background:white;color:#0b4444;margin:3px 0;cursor:pointer}
+#challenge69 .choices button{font-weight:bold;font-size:clamp(16px,2.3vw,24px);padding:9px 0}
+#challenge69 button[aria-pressed=true],#challenge69 .main{background:#104944;color:white}
+#challenge69 .readout>div{padding:9px;background:#fff;border-radius:8px;overflow-wrap:anywhere}
+#challenge69 .readout b{display:block;font-size:1.18em}#challenge69 .readout .ok{background:#d3efe2}
+#challenge69 details{border-top:1px solid #cdbb98;margin-top:14px;padding-top:12px}#challenge69 summary{cursor:pointer;font-weight:bold}
+#challenge69 small{display:block;line-height:1.6}#challenge69 #why69{border-left:4px solid #b05f25;padding-left:12px}
+#challenge69 label{display:block;margin:7px 0}#challenge69 a{text-decoration:underline}#challenge69 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:white;padding:10px;color:#132f36}
+@media(max-width:540px){#challenge69 .readout{grid-template-columns:1fr}#challenge69 .readout>div b{display:inline;margin-right:9px}#challenge69 .readout>div{font-size:14px}}
+</style>
+<div class="ey">跟单员回价挑战　/　合成订单　·　USD</div>
+<h2 id="cq69">运费涨到 230 美元，300 件最低回多少？</h2>
+<p>每件进价 8.93、包装 0.30，卖家承担整单运费。按订单收入扣 2.85% 手续费，四舍五入到美分。要留下至少 10% 的贡献，你选哪个单价？</p>
+<div class="choices" aria-label="选择最低回价"><button type="button">11.42</button><button type="button">11.47</button><button type="button">11.48</button></div>
+<div id="unlocked" hidden>
+<p id="why69" role="status"></p>
+<div class="readout"></div>
+<p>中间档收入 3,441.00，扣货款 2,679、包装 90、运费 230、手续费 98.07。目标 344.10，实际只留 343.93。先比较金额再看比例，贡献没有扣公司固定开支，不等于净利润。</p>
+<button id="apply69" class="main" type="button">用所选价到下方复算（会覆盖练习输入）</button>
+<small>下方原例运费是 215。点上面的按钮才带入 230。可以改成本后再算，样费未计入本练习。单色起订量、样费是否返还和税费需另核。</small>
+<button id="reset69" type="button">重新判断（保留下方试算）</button>
+</div>
+<details id="pro69"><summary>三分钟试用与正式工作台的区别</summary>
+<p>① 先选回价再带入试算。② 把单价改为 11.48，模拟运费从 230 涨到 232.46。点“算这笔订单”，再试达标单价。③ 下载内部明细。先看贡献差额是否还差 1 美分，再对照新底价。实际样费请单列，不能混记为运费。</p>
+<p>免费练习仅算一个品种，可下载内部 CSV。现售工作台分开生成客户稿和内部表，需 Node.js 22+、npm、文件权限，交互版另需兼容宿主。免安装分版表单未上架。<a id="offer69" href="#buy66">查看原商品、价格与运行限制</a></p></details>
+<details id="fb69"><summary>愿意说说哪里最难算？三个选项即可</summary>
+<p>自愿，跳过也能使用。下方仅记录本页操作步骤，刷新丢弃，不存输入金额、订单、设备标识或访问来源，不会自动发送。操作记录仅供自述，无法证明独立身份、实际到账或保存成功。</p>
+<label>工作角色<select id="role69"><option>不提供</option><option>外贸业务</option><option>跟单</option><option>采购</option><option>工厂报价</option><option>其他</option></select></label>
+<label>卡在哪一步<select id="pain69"><option>不提供</option><option>手续费基数</option><option>打样费返还</option><option>分批运费</option><option>判断底价</option><option>安装依赖</option></select></label>
+<label>最希望补什么<select id="want69"><option>不提供</option><option>阶梯价对比</option><option>免安装分版</option><option>样费单列</option><option>想了解现售版</option><option>免费版够用</option></select></label>
+<label><input type="checkbox" id="share69" style="width:18px;min-height:16px"> 自愿附上本页步骤（不含金额或答案）</label>
+<pre id="note69"></pre>
+<p>下面会打开 GitHub 公开反馈草稿，链接携带上面展示的选项与选填步骤。需 GitHub 登录，提交后账号名和内容公开。可取消。请勿写订单、联系方式或任何客户资料。</p>
+<button id="draft69" type="button" disabled>预览公开反馈草稿 ↗</button><small>也可复制上述文字，回到原帖自愿回复。无需留下联系方式。</small>
+</details></section>
+
 <section id="tee300" aria-labelledby="teeTitle" class="t66">
 <style>
 #tee300{margin:24px auto;padding:clamp(14px,3.1vw,34px);background:#f0f5f2;border:1px solid #abc6bd;border-radius:18px;font-variant-numeric:tabular-nums}
@@ -48,7 +90,7 @@
 </style>
 <div class="sub">服装外贸　/　免费还价练习　·　USD</div>
 <h2 id="teeTitle">300 件 T 恤，客户只肯付 11.25 美元，接不接？</h2>
-<p>目标是让这单至少留下 10% 的贡献。先选一档看客户还价，再试改报价或成本。合成案例，不用登录，数据只在本页运算。</p>
+<p>原例运费 215 美元；回价挑战带入后以表内数为准。目标是让这单至少留下 10% 的贡献。先选一档看客户还价，再试改报价或成本。合成案例，不用登录，数据只在本页运算。</p>
 <div class="bands" aria-label="换档会重填整组参数"></div>
 <small>按钮显示固定案例的客户价与贡献率。点选将重填下方全部参数。本例大单的客户目标价更低。算上手续费，规模增加未必提高贡献率。</small>
 <form id="deal" novalidate autocomplete="off">
@@ -120,7 +162,38 @@ $('#deal').oninput=()=>{unselect();clear('输入已改，请重新核算。')};$
 $('#floor68').onclick=()=>{if(last){cells[1].value=fmt(last.min);unselect();run()}};
 $('#back68').onclick=()=>preset(1);
 $('#save68').onclick=()=>{if(!last)return;let a=document.createElement('a');a.download='internal-USD-'+cells[1].value.trim()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+terms.concat(['收入','简化商品毛利','其他成本含货款不含手续费','手续费','贡献','贡献率','目标贡献','最低单价','结果']).join(',')+'\r\n'+last.values.join(',')+'\r\n'],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-preset(1)
+preset(1);
+const Q=document.getElementById('challenge69'),one=q=>Q.querySelector(q),prices=['11.42','11.47','11.48'],pb=[...Q.querySelectorAll('.choices button')];
+const flags=new Set(['本页打开','初始示例']);let chosen=-1;
+function receipt(){
+ const info=['role','pain','want'].map(k=>one('#'+k+'69')),has=info.some(s=>s.selectedIndex>0);
+ const body='Q69 · 服装回价\n'+['角色','难点','需要'].map((k,i)=>k+' '+info[i].value).join('\n')+(one('#share69').checked?'\n本地步骤 · '+[...flags].join(' / '):'');
+ one('#note69').textContent=body;one('#draft69').disabled=!has;return body
+}
+function mark(x){flags.add(x);receipt()}
+one('#fb69').onchange=receipt;one('#fb69').ontoggle=receipt;
+one('#draft69').onclick=()=>{const body=receipt();if(!one('#draft69').disabled)window.open('https://github.com/dapetpet/skillpay-free-tools/issues/new?title=Q69-%E5%9B%9E%E4%BB%B7&body='+encodeURIComponent(body),'_blank','noopener,noreferrer')};
+const result=prices.map(x=>solve([300n,raw(x),893n,30n,23000n,285n,1000n]));
+pb.forEach((button,i)=>{button.onclick=()=>{
+ chosen=i;pb.forEach((v,j)=>v.setAttribute('aria-pressed',String(i===j)));
+ one('#unlocked').hidden=false;
+ let a=result[i];one('#why69').textContent=(a.v>=a.t?'选对了！':'还差 $'+fmt(a.t-a.v)+'。')+'最低回价是 $'+fmt(a.min)+'。注意中间档显示 10.00%，实际差 17 美分。';
+ one('.readout').innerHTML=result.map((z,j)=>'<div class="'+(z.v>=z.t?'ok':'')+'"><b>$'+prices[j]+'</b>贡献 $'+fmt(z.v)+'<br>'+z.rate+' · '+(z.v>=z.t?'达标':'差 $'+fmt(z.t-z.v))+'</div>').join('');mark('已判断')
+}});
+one('#reset69').onclick=()=>{one('#unlocked').hidden=true;chosen=-1;pb.forEach(x=>x.setAttribute('aria-pressed','false'));pb[0].focus()};
+one('#apply69').onclick=()=>{if(chosen<0)return;unselect();['300',prices[chosen],'8.93','0.30','230','2.85','10'].forEach((v,j)=>cells[j].value=v);run();mark('带入挑战');$('#deal').scrollIntoView({block:'start'});cells[1].focus({preventScroll:true})};
+$('#deal').addEventListener('input',()=>mark('主动改数'));
+$('#deal').addEventListener('submit',()=>{if(last)mark('手动复算成功')});
+$('#floor68').addEventListener('click',()=>{if(last)mark('试用建议价')});
+$('#save68').addEventListener('click',()=>{if(last)mark('请求下载')});
+one('#pro69').ontoggle=()=>{if(one('#pro69').open)mark('查看专业说明')};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a)return;
+ if(a.matches('a[href="#buy66"]'))mark('前往购买说明');
+ if(a.matches('#buy66 a[href*="productId="],#buy66 a[href*="shareCode="]'))mark('点击商品入口')
+});
+receipt()
+
 })();
 </script></section>
 
