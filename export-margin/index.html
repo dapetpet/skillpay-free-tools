@@ -35,6 +35,27 @@
 #split71 label{color:#123f38;display:block;font-weight:bold;min-width:0}#split71 input,#split71 select,#split71 button{font:inherit;font-size:16px;line-height:1.4;padding:10px 12px;box-sizing:border-box;width:100%;min-height:46px;border-radius:9px;min-width:0}
 #split71 input,#split71 select{margin-top:5px;color:#162f2c;background:white;border:1px solid #76a698}#split71 button{background:#145d50;color:white;border:1px solid #145d50;font-weight:bold;cursor:pointer}#split71 .s71-clear{background:white;color:#145d50}#split71 output{display:block;padding:15px;border:1px solid #b7d9ce;background:#fff;border-radius:12px}#split71 .s71-line{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #e0ece6;padding:8px 0}#split71 .s71-line:last-child{border:0}#split71 #s71-status{margin:0 0 10px;font-size:19px;font-weight:700}#split71 .s71-note{font-size:.91rem;color:#365950}#split71 details{margin-top:18px;padding-top:13px;border-top:1px solid #aac9c1}#split71 summary{cursor:pointer;font-weight:bold}#split71 a{text-decoration:underline;color:#105448}#split71 pre{background:white;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#split71 button:disabled{opacity:.66;cursor:default}#split71 :focus-visible{outline:3px solid #0c7664;outline-offset:3px}
 @media(max-width:610px){#split71 .s71-row{grid-template-columns:1fr}#split71 .s71-item b{display:inline;margin-right:10px}}
+
+#split71 #s71-samples{margin:14px 0 20px;background:#fff;border:1px solid #9bc2b3;border-radius:12px;padding:13px 16px}
+#split71 #s71-samples summary{color:#115949;font-size:17px;line-height:1.5}
+#split71 #s71-samples summary small{display:block;font-size:14px;font-weight:400;color:#355950;margin-top:4px}
+#split71 .s72-pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+#split71 .s72-file{padding:14px;min-width:0;border-radius:10px;border:1px solid #b7d6cc;background:#f0f8f5}
+#split71 .s72-file h3{font-size:17px;margin:0;color:#135344}
+#split71 .s72-file.s72-private{background:#fff8ee;border-color:#e1c7aa}
+#split71 .s72-private h3{color:#844410}
+#split71 #s71-client-preview{font:14px/1.65 system-ui,sans-serif;color:#164638;margin:10px 0;max-height:none}
+#split71 .s72-file button{font-size:15px;margin-top:6px}
+#split71 #s71-internal-csv{background:#fffdfa;color:#81430f;border-color:#9f5a23}
+#split71 #s71-internal-preview{font-size:14px;line-height:1.35;color:#603c18}
+#split71 .s72-detail{display:flex;gap:6px;justify-content:space-between;border-bottom:1px solid #efdec7;padding:4px 0}
+#split71 #s71-table{display:grid;gap:5px;margin:12px 0}
+#split71 .s72-cell{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;align-items:center;gap:7px;padding:7px;font-size:15px;border-bottom:1px solid #dcece6;text-align:right}
+#split71 .s72-cell>*:first-child{text-align:left}#split71 .s72-good{background:#e2f4ec;font-weight:bold}
+#split71 .s72-head{font-size:14px;color:#547069}
+#split71 #s71-conclusion{font-size:17px;color:#144d41;font-weight:bold}
+@media(max-width:810px){#split71 .s72-pair{grid-template-columns:1fr}}
+@media(max-width:570px){#split71 #s71-samples{padding:11px}#split71 .s72-head{display:none}#split71 .s72-cell:not(.s72-head){grid-template-columns:1fr 1fr;gap:3px 5px;font-size:14px}#split71 .s72-cell span:nth-child(3){text-align:left}#split71 .s72-cell span[data-tag]::before{content:attr(data-tag) ' ';font-size:12px;color:#436355;font-weight:400}#split71 .s72-file{padding:10px}}
 </style>
 <div class="s71-top">业务员回价练习　/　两款合单　/　合成美元订单</div>
 <h2 id="s71-title">客户只砍 B 款，每件让 $3，整单还能接吗？</h2>
@@ -50,11 +71,36 @@
 <div class="s71-row"><button type="submit">比较客户价和我的回价</button><button type="button" id="s71-clear" class="s71-clear">清空本题</button></div>
 </form>
 <output id="s71-result" aria-live="polite" hidden><span id="s71-status"></span><span id="s71-calcs"></span><span id="s71-next"></span></output>
+<details id="s71-samples" hidden>
+<summary>同一单怎么还价？看正式版样张<small>展开看议价差异，分开下载客户稿和内部成本表。</small></summary>
+<p id="s71-conclusion"></p>
+<p class="s71-note">以下是现售工作台对这笔合成订单的固定输出对照。A 款不动，B 款单价保留两位小数。下载内容固定，不会套用你输入的价格。</p>
+<div id="s71-table"></div>
+<p class="s71-note" id="s71-grid-note"></p>
+<div class="s72-pair">
+<div class="s72-file">
+<h3>给客户 · 报价草稿</h3>
+<p class="s71-note">仅列品名、数量、卖价、运费和交易说明。真实发出前需核实有效期和税费。</p>
+<pre id="s71-client-preview"></pre>
+<button type="button" id="s71-client-txt">下载客户稿 TXT</button>
+<button type="button" id="s71-client-csv" class="s71-clear">下载客户报价 CSV</button>
+</div>
+<div class="s72-file s72-private">
+<h3>仅供内部 · 成本与贡献</h3>
+<p class="s71-note">含采购成本与目标贡献率，请勿转发给客户。金额均为美元。</p>
+<div id="s71-internal-preview"></div>
+<button type="button" id="s71-internal-csv">下载内部成本 CSV · 勿外发</button>
+</div>
+</div>
+<p class="s71-note" id="s71-download-status" role="status"></p>
+<a href="#buy66">查看正式版条件与价格</a>
+</details>
+
 <p class="s71-note">本题固定两款商品，仅在浏览器里复算，不接收真实订单。单款自由试算及明细下载仍可免费使用。<a href="#trial70">改练一款商品</a></p>
 <p><strong>经常要做多款报价？</strong> 现售工作台支持同币种 1–12 行，手动修改一款再算整单，分开导出客户稿和内部成本表。没有锁定 A 后自动求 B 最低价的按钮。本地需 Node.js 22+、npm 和文件权限，交互另需兼容宿主。免安装分版仅内测，付费云端交互和下载未实测。</p>
 <p><a href="#quote-check">看另一张订单的分版样张</a>　<a href="#buy66">看原商品条件 · WorkBuddy ¥39 / 支付宝 ¥39.90</a></p>
-<details id="s71-comment"><summary>自愿反馈 · 这种多款报价值得付费吗？</summary>
-<p class="s71-note">可直接跳过。仅用下方自选项生成文字，不含回价、金额输入或设备信息。不会自动保存或发送。可自行复制，核对后到原帖公开回复。不要留下真实订单、客户信息、联系方式或答案。</p>
+<details id="s71-comment"><summary>自愿反馈 · 你平时怎么核价？任选一项即可</summary>
+<p class="s71-note">可直接跳过。只按你选择的内容生成文字，不含回价、金额输入或设备信息。不会自动保存或发送。可自行复制，核对后到原帖公开回复。不要留下真实订单、客户信息、联系方式或答案。</p>
 <div id="s71-opts" class="s71-row"></div><pre id="s71-draft">选择想反馈的项目。</pre>
 <button id="s71-copy" type="button" disabled>复制已选反馈</button><small id="s71-signal" role="status"></small>
 <p><a href="https://vaysen.work/forum/topic/topic-tqc9t9-836667b0" target="_blank" rel="noopener noreferrer">原外贸讨论 · 可游客回复</a>　<a href="https://dapetpet.itch.io/seller-cost-lab/devlog/1884174/24-1-a-1-discount-turns-2132-into-a-loss" target="_blank" rel="noopener noreferrer">原教程评论 · 需 itch.io 账号</a></p>
@@ -70,7 +116,43 @@ function quote(b){
  const contribution=revenue-31*630-17*1543-2133-711-fee;
  return {revenue,fee,contribution,ok:contribution*10000>=revenue*1503,rate:(contribution*100/revenue).toFixed(2)};
 }
-function invalidate(){res.hidden=true;e('calcs').replaceChildren();e('error').textContent='';e('status').textContent='';e('next').textContent=''}
+
+const sample=e('samples'), saved={"buyer-draft.csv":"77u/IuiusOW9lSAvIFJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5Iiwi5pyJ5pWI5pyfIC8gVmFsaWQgdGhyb3VnaCIsIlNLVSIsIuWTgeWQjSAvIERlc2NyaXB0aW9uIiwi5pWw6YePIC8gUXR5Iiwi5Y2V5Lu3IC8gVW5pdCBwcmljZSIsIumHkeminSAvIEFtb3VudCINCiLllYblk4HojYnnqL8gLyBEcmFmdCBpdGVtIiwiUUEtNzAiLCJVU0QiLCIyMDk5LTAyLTIwIiwiVFMtNzAiLCJDb3R0b24gVC1zaGlydCIsIjMxIiwiOS44NyIsIjMwNS45NyINCiLllYblk4HojYnnqL8gLyBEcmFmdCBpdGVtIiwiUUEtNzAiLCJVU0QiLCIyMDk5LTAyLTIwIiwiVFMtNzEiLCJDb3R0b24gVC1zaGlydCIsIjE3IiwiMTcuMDkiLCIyOTAuNTMiDQoi5ZWG5ZOB5bCP6K6hIC8gR29vZHMgc3VidG90YWwiLCJRQS03MCIsIlVTRCIsIjIwOTktMDItMjAiLCIiLCIiLCIiLCIiLCI1OTYuNTAiDQoi5oql5Lu36L+Q6LS5IC8gUXVvdGVkIGZyZWlnaHQiLCJRQS03MCIsIlVTRCIsIjIwOTktMDItMjAiLCIiLCIiLCIiLCIiLCIzLjczIg0KIuaKpeS7t+aAu+minSAvIFF1b3RlZCB0b3RhbCIsIlFBLTcwIiwiVVNEIiwiMjA5OS0wMi0yMCIsIiIsIiIsIiIsIiIsIjYwMC4yMyINCiLnqI7otLnlj4rlhbPnqI7lvoXnoa7orqQgLyBUYXggYW5kIGR1dGllcyB0byBiZSBjb25maXJtZWQiLCJRQS03MCIsIlVTRCIsIjIwOTktMDItMjAiLCIiLCIiLCIiLCIiLCIiDQo=","buyer-draft.txt":"5oql5Lu36I2J56i/IC8gRHJhZnQgcXVvdGF0aW9uIOKAlCBRQS03MArmnInmlYjmnJ/oh7MgLyBWYWxpZCB0aHJvdWdoIDIwOTktMDItMjAKVFMtNzAgwrcgQ290dG9uIFQtc2hpcnQgwrcgMzEgw5cgVVNEIDkuODcgPSBVU0QgMzA1Ljk3ClRTLTcxIMK3IENvdHRvbiBULXNoaXJ0IMK3IDE3IMOXIFVTRCAxNy4wOSA9IFVTRCAyOTAuNTMK5ZWG5ZOB5bCP6K6hIC8gR29vZHMgc3VidG90YWwgVVNEIDU5Ni41MArmiqXku7fov5DotLkgLyBRdW90ZWQgZnJlaWdodCBVU0QgMy43MwrmiqXku7fmgLvpop0gLyBRdW90ZWQgdG90YWwgVVNEIDYwMC4yMwrnqI7otLnlj4rlhbPnqI7lvoXnoa7orqQgLyBUYXggYW5kIGR1dGllcyB0byBiZSBjb25maXJtZWQuCg==","internal-contribution.csv":"77u/IuWGhemDqOiusOW9lSAvIEludGVybmFsIHJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5IiwiU0tVIiwi5ZOB5ZCNIC8gRGVzY3JpcHRpb24iLCLmlbDph48gLyBRdHkiLCLljZXkvY3miJDmnKwgLyBVbml0IGNvc3QiLCLmiJDmnKzmiJbmjIfmoIcgLyBDb3N0IG9yIG1ldHJpYyINCiLllYblk4HmiJDmnKwgLyBJdGVtIGNvc3QiLCJRQS03MCIsIlVTRCIsIlRTLTcwIiwiQ290dG9uIFQtc2hpcnQiLCIzMSIsIjYuMzAiLCIxOTUuMzAiDQoi5ZWG5ZOB5oiQ5pysIC8gSXRlbSBjb3N0IiwiUUEtNzAiLCJVU0QiLCJUUy03MSIsIkNvdHRvbiBULXNoaXJ0IiwiMTciLCIxNS40MyIsIjI2Mi4zMSINCiLllYblk4HmgLvmiJDmnKwgLyBNZXJjaGFuZGlzZSBjb3N0IiwiUUEtNzAiLCJVU0QiLCIiLCIiLCIiLCIiLCI0NTcuNjEiDQoi5a6e5LuY6L+Q6LS5IC8gU2VsbGVyIGZyZWlnaHQgY29zdCIsIlFBLTcwIiwiVVNEIiwiIiwiIiwiIiwiIiwiMjEuMzMiDQoi5YW25LuW6K6i5Y2V5oiQ5pysIC8gT3RoZXIgb3JkZXIgY29zdCIsIlFBLTcwIiwiVVNEIiwiIiwiIiwiIiwiIiwiNy4xMSINCiLlubPlj7DmiJbmlK/ku5jotLnnjocgLyBQbGF0Zm9ybSBvciBwYXltZW50IGZlZSByYXRlICglKSIsIlFBLTcwIiwiVVNEIiwiIiwiIiwiIiwiIiwiMy45OSINCiLlubPlj7DmiJbmlK/ku5jotLkgLyBQbGF0Zm9ybSBvciBwYXltZW50IGZlZSIsIlFBLTcwIiwiVVNEIiwiIiwiIiwiIiwiIiwiMjMuOTUiDQoi5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIiwiUUEtNzAiLCJVU0QiLCIiLCIiLCIiLCIiLCI2MDAuMjMiDQoi6K6i5Y2V6LSh54yu6aKdIC8gT3JkZXIgY29udHJpYnV0aW9uIiwiUUEtNzAiLCJVU0QiLCIiLCIiLCIiLCIiLCI5MC4yMyINCiLorqLljZXotKHnjK7njocgLyBDb250cmlidXRpb24gbWFyZ2luICglKSIsIlFBLTcwIiwiVVNEIiwiIiwiIiwiIiwiIiwiMTUuMDMiDQoi55uu5qCH6LSh54yu546HIC8gVGFyZ2V0IG1hcmdpbiAoJSkiLCJRQS03MCIsIlVTRCIsIiIsIiIsIiIsIiIsIjE1LjAzIg0KIuW7uuiuruacgOS9juaKpeS7t+aAu+minSAvIENvbnNlcnZhdGl2ZSB0YXJnZXQgdG90YWwiLCJRQS03MCIsIlVTRCIsIiIsIiIsIiIsIiIsIjYwMC4yMiINCiLnm67moIfovr7miJAgLyBUYXJnZXQgbWV0IiwiUUEtNzAiLCJVU0QiLCIiLCIiLCIiLCIiLCJZRVMiDQo=","detail":"eyJjb21wYXJlIjpbeyJCIjoiMTYuOTkiLCJyZXZlbnVlIjoiNTk4LjUzIiwiZmVlIjoiMjMuODgiLCJjb250cmlidXRpb24iOiI4OC42MCIsInZlcmRpY3QiOiJOTyJ9LHsiQiI6IjE3LjA4IiwicmV2ZW51ZSI6IjYwMC4wNiIsImZlZSI6IjIzLjk0IiwiY29udHJpYnV0aW9uIjoiOTAuMDciLCJ2ZXJkaWN0IjoiTk8ifSx7IkIiOiIxNy4wOSIsInJldmVudWUiOiI2MDAuMjMiLCJmZWUiOiIyMy45NSIsImNvbnRyaWJ1dGlvbiI6IjkwLjIzIiwidmVyZGljdCI6IllFUyJ9XSwiaW5zaWRlIjpbWyLllYblk4HmiJDmnKwgwrcgVFMtNzAiLCIxOTUuMzAiXSxbIuWVhuWTgeaIkOacrCDCtyBUUy03MSIsIjI2Mi4zMSJdLFsi5ZWG5ZOB5oC75oiQ5pysIiwiNDU3LjYxIl0sWyLlrp7ku5jov5DotLkiLCIyMS4zMyJdLFsi5YW25LuW6K6i5Y2V5oiQ5pysIiwiNy4xMSJdLFsi5bmz5Y+w5oiW5pSv5LuY6LS5546HIiwiMy45OSJdLFsi5bmz5Y+w5oiW5pSv5LuY6LS5IiwiMjMuOTUiXSxbIuaKpeS7t+aAu+minSIsIjYwMC4yMyJdLFsi6K6i5Y2V6LSh54yu6aKdIiwiOTAuMjMiXSxbIuiuouWNlei0oeeMrueOhyIsIjE1LjAzIl0sWyLnm67moIfotKHnjK7njociLCIxNS4wMyJdLFsi5bu66K6u5pyA5L2O5oql5Lu35oC76aKdIiwiNjAwLjIyIl0sWyLnm67moIfovr7miJAiLCJZRVMiXV19"};
+const bytes=k=>Uint8Array.from(atob(saved[k]),c=>c.charCodeAt(0));
+const display=k=>new TextDecoder().decode(bytes(k));
+function renderSample(){
+ if(res.hidden||!sample.open||sample.hidden||e('client-preview').textContent)return;
+ const info=JSON.parse(display('detail')),best=info.compare[2],under=info.compare[1],ask=info.compare[0];
+ e('conclusion').textContent='客户价未达标。B 款最低 $'+best.B+' / 件，最多让 $'+(19.99-Number(best.B)).toFixed(2)+'。与客户要求相比，贡献多 $'+(Number(best.contribution)-Number(ask.contribution)).toFixed(2)+'。';
+ const table=e('table'),labels=['B 款单价','整单收入','手续费','贡献'];
+ const add=(cells,head,ok)=>{
+  const row=document.createElement('div');row.className='s72-cell'+(head?' s72-head':ok?' s72-good':'');
+  cells.forEach((item,i)=>{const col=document.createElement('span');col.textContent=item;if(i&&!head)col.dataset.tag=labels[i];row.append(col)});
+  table.append(row)
+ };
+ add(labels,true,false);
+ for(const [i,q] of info.compare.entries())add([['客户价','未达标','最低达标'][i]+' $'+q.B,'$'+q.revenue,'$'+q.fee,'$'+q.contribution],false,q.verdict==='YES');
+ e('grid-note').textContent='B 款每件降 $0.01，整单少收 $0.17。内部表的建议总额 $'+info.inside[11][1]+' 不能直接反算成两位小数的 B 款单价。按 $'+best.B+' 回价，整单 $'+best.revenue+' 达标；再降到 $'+under.B+' 就不够。下面两份样张均按 $'+best.B+' 生成。';
+ e('client-preview').textContent=display('buyer-draft.txt');
+ for(const [i,entry] of info.inside.entries()){
+  const row=document.createElement('div'),name=document.createElement('span'),value=document.createElement('b');
+  row.className='s72-detail';name.textContent=entry[0];value.textContent=entry[1]+([5,9,10].includes(i)?'%':'');row.append(name,value);e('internal-preview').append(row)
+ }
+}
+sample.ontoggle=renderSample;
+for(const [button,file,filename] of [['client-txt','buyer-draft.txt','buyer-quote-USD.txt'],['client-csv','buyer-draft.csv','buyer-quote-USD.csv'],['internal-csv','internal-contribution.csv','INTERNAL-ONLY-cost-USD.csv']]){
+ e(button).onclick=()=>{
+  if(res.hidden||!sample.open||sample.hidden)return;
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes(file)],{type:file.endsWith('.csv')?'text/csv;charset=utf-8':'text/plain;charset=utf-8'}));
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+  e('download-status').textContent='已请求下载 '+filename+'，请检查浏览器下载列表。'
+ }
+}
+function clearSamples(){
+ sample.open=false;sample.hidden=true;
+ for(const x of ['table','grid-note','client-preview','internal-preview','conclusion','download-status'])e(x).replaceChildren()
+}
+function invalidate(){clearSamples();res.hidden=true;e('calcs').replaceChildren();e('error').textContent='';e('status').textContent='';e('next').textContent=''}
 offer.oninput=vote.onchange=invalidate;
 e('form').onsubmit=event=>{
  event.preventDefault();invalidate();
@@ -87,13 +169,13 @@ e('form').onsubmit=event=>{
   line.append(title,body);e('calcs').append(line);
  }
  e('next').textContent='你每件让 '+money(1999-val)+'，整单少收 '+money((1999-val)*17)+'。'+(mine.ok?(val>0&&quote(val-1).ok?'还可以把 B 款下调一美分试试。':'再降一美分就低于目标。这是按整分报价的最低达标价。'):'试着提高 B 款回价，直到刚好达标。');
- res.hidden=false;
+ res.hidden=false;sample.hidden=false;
 };
-const fields=[['身份','外贸业务员','服装跟单','工厂核价','SOHO','采购','其他'],['参与方式','自然发现','受邀','合作方','内部验收'],['原来怎么做','Excel','公司报价系统','手算','其他'],['完成情况','独立完成','有提示才完成','没完成','仅浏览'],['决策变化','改为还价','改为接受','判断未变','仍不确定'],['最难一步','分摊共同费用','单品让价','手续费舍入','内外版本分离','没有困难'],['现售 WorkBuddy ¥39 买断','愿按现售条件买','想先看演示','不买','不评价'],['主要原因','节省重复算价','减少漏扣费用','保护采购成本','需要自动求底价','只要免安装','Excel 够用','价格不合适','使用次数少','其他']];
+const fields=[['实际岗位','外贸业务员','服装跟单','工厂核价','外贸 SOHO','采购','其他'],['完成情况','独立完成','看了提示才完成','中途卡住','仅浏览'],['平时怎么核价','Excel','公司报价系统','计算器或手算','其他'],['WorkBuddy ¥39 买断 · 选择及原因','愿买 · 减少反复计算','愿买 · 减少漏费','愿买 · 客户稿分开更放心','愿买 · 其他原因','考虑 · 想先看演示','不买 · Excel 足够','不买 · 需要自动求底价','不买 · 需要免安装','不买 · 使用少或价格不合适','不买 · 其他原因'],['参与方式（选填）','自然发现','受邀','合作方','内部验收','自动测试']];
 const picks=fields.map(([k,...values])=>{
  const l=document.createElement('label'),s=document.createElement('select');l.textContent=k;s.add(new Option('跳过',''));for(const v of values)s.add(new Option(v,v));l.append(s);e('opts').append(l);s.onchange=preview;return s
 });
-function preview(){const parts=picks.flatMap((s,i)=>s.value?[fields[i][0]+' · '+s.value]:[]);e('copy').disabled=!parts.length;e('signal').textContent='';e('draft').textContent=parts.length?'Q71 双款回价\n'+parts.join('\n'):'选择想反馈的项目。'}
+function preview(){const parts=picks.flatMap((s,i)=>s.value?[fields[i][0]+' · '+s.value]:[]);e('copy').disabled=!parts.length;e('signal').textContent='';e('draft').textContent=parts.length?'Q72 双款回价\n'+parts.join('\n'):'选择想反馈的项目。'}
 e('copy').onclick=async()=>{try{await navigator.clipboard.writeText(e('draft').textContent);e('signal').textContent=' 已复制，尚未发送。'}catch{e('signal').textContent=' 请手动选择上方文字复制。'}};
 e('clear').onclick=()=>{e('form').reset();invalidate();for(const s of picks)s.selectedIndex=0;preview();e('comment').open=false;vote.focus()};
 })();
