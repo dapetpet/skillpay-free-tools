@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Douyin completion review in Chinese](prompts/douyin-completion-review.md) · Copy the exercise into an assistant to compare two weeks of synthetic video data. No plugin needed.
+
 ## Test a handoff before using real files
 
 [Six worked examples](https://dapetpet.github.io/skillpay-free-tools/cases/#workshop) · Check what happens when a Shopify column is blank, explain a 1.20 USD parcel difference, recalculate a quote after two costs change, trace five merged rows, compare two frame rates and test a receipt’s text fallback. Expand each answer before trying the linked exercise. All data is synthetic. The receipt uses a simulated host.

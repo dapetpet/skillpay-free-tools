@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[抖音双期完播复盘](prompts/douyin-completion-review.md) · 将完整练习框复制到助手，核对系列完播率和播放结构。用合成数据即可练习，无需安装插件。
+
 ## 先用练习数据核对一次
 
 [六道实操题](https://dapetpet.github.io/skillpay-free-tools/cases/#workshop) · 哪个空格会清掉供应商？一箱运费为何差 1.20 美元？货价和运费一起上涨后，原报价还剩多少毛利？另有 Excel 合表、剪辑帧率和 MCP 模拟小票。展开答案即可核对，练习只用合成数据。
