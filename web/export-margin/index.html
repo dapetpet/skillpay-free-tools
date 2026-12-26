@@ -24,9 +24,46 @@
 .t66 .switch{display:flex;flex-wrap:wrap;gap:4px 14px}.t66 .switch button{padding:9px 12px;border-radius:6px;background:#11554f;color:white;margin:0;text-decoration:none}.t66 button:focus-visible{outline:3px solid orange}
 </style></head><body><div class="p14-nav" role="banner"><a class="p14-brand" href="../">SkillPay · 免费工具</a><nav aria-label="站点导航"><a href="../">工具目录</a><a href="../cases/#export-margin">实跑案例</a><a class="p14-lang" lang="en" hreflang="en" href="../en/export-margin/">English</a></nav></div>
 
-<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p><div class="t66"><a href="#challenge69" style="border-bottom:2px solid #11554f">先做回价挑战（运费 230） →</a>　<a href="#tee300">原例 · 300 件 T 恤，漏算 2.85% 手续费，还能接吗？ ↓</a></div></section><div class="grid">
+<main><section class="intro"><p class="kicker">出口报价毛利敏感性计算器</p><h1>成本或运费变了，这张报价还剩多少毛利？</h1><p>固定客户报价，分别试算货物成本变化、运费变化和两者同时变化时的整批毛利。</p><div class="t66"><a href="#trial70" style="font-weight:700">包装涨价，先做 3 分钟核价练习 →</a><br><a href="#challenge69" style="border-bottom:2px solid #11554f">先做回价挑战（运费 230） →</a>　<a href="#tee300">原例 · 300 件 T 恤，漏算 2.85% 手续费，还能接吗？ ↓</a></div></section><div class="grid">
 <form class="card" id="calc" novalidate><h2>填写本次试算</h2><p class="muted">金额使用同一币种。确认免费或无此项时填 0。</p><div class="formgrid"><label class="field">整批统一币种<select name="currency"><option value=''></option><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>HKD</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>KWD</option></select></label><label class="field">件数<input name="quantity" inputmode="numeric" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">给客户的折后单价<input name="unitPrice" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">向客户另收的整批运费<input name="buyerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前单件货物成本<input name="unitCost" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">当前整批卖家承担的运费<input name="sellerFreight" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">整批其他直接成本合计<input name="otherCosts" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">货物成本变化 %（下降填负）<input name="goodsChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label><label class="field">卖家运费变化 %（下降填负）<input name="freightChangePct" inputmode="decimal" maxlength="23" autocomplete="off" spellcheck="false"></label></div><div class="actions"><button type="submit">比较毛利变化</button><button type="button" id="demo">试算示例</button><button type="reset">清空</button></div><p class="notice" id="error" role="alert"></p></form>
 <aside aria-live="polite"><h2>本次试算结果</h2><div id="result"><p class="muted">填写数字或试算示例。</p></div><div class="t66"><a href="#quote-check">试完看让价底线和两份实物 ↓</a></div></aside></div>
+<section id="trial70" aria-labelledby="task70">
+<style>
+#trial70{scroll-margin-top:12px;margin:24px auto;color:#163e38;border:1px solid #aac8ba;border-radius:20px;background:linear-gradient(130deg,#f1faf4,#fffef8);padding:clamp(15px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.65}
+#trial70 [hidden]{display:none!important} #trial70 h2{font-size:clamp(22px,3vw,30px);line-height:1.32;margin:10px 0}#trial70 .rubric{font-size:13px;letter-spacing:1px;color:#296451;font-weight:700}
+#trial70 .brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+#trial70 .brief div{border-top:2px solid #4d8470;padding:8px 0;font-size:14px}#trial70 .brief strong{display:block;font-size:clamp(16px,2.6vw,23px)}
+#trial70 button,#trial70 select,#trial70 input{box-sizing:border-box;padding:10px 12px;min-height:46px;margin:4px 0;font:inherit;font-size:16px;width:100%;color:#183d35;border:1px solid #79998b;border-radius:9px;background:white}
+#trial70 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#trial70 .act{background:#125344;color:white;font-weight:bold}#trial70 label{display:block;color:#18473e;font-weight:600;font-size:15px}
+#trial70 .notice{margin:10px 0;padding:12px 15px;border-left:4px solid #bc6918;background:#fff3de}
+#trial70 small{display:block;line-height:1.6;font-size:14px}#trial70 details{border-top:1px solid #c9d8cf;margin-top:20px;padding-top:14px}#trial70 summary{font-weight:bold;cursor:pointer}
+#trial70 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:#183d35;padding:12px;font:inherit}#trial70 a{text-decoration:underline;text-underline-offset:3px;color:#055742}
+@media(max-width:600px){#trial70 .pair{grid-template-columns:1fr;gap:6px}#trial70 .brief{grid-template-columns:1fr 1fr}}
+</style>
+<div class="rubric">外贸跟单练习　／　3 分钟　·　美元合成单</div>
+<h2 id="task70">包装每件多 1 美分，原价还能接吗？</h2>
+<p>工厂换了包装，客户坚持按原报价下单。先按你的习惯估一次，试着给出最低回价，再核对整单金额。</p>
+<div class="brief"><div>数量<strong>300 件</strong></div><div>客户单价<strong>$11.48</strong></div><div>进价 / 件<strong>$8.93</strong></div><div>包装 / 件<strong>$0.30 → 0.31</strong></div><div>卖家运费<strong>$230</strong></div><div>整单手续费<strong>2.85%</strong></div></div>
+<p>目标贡献率至少 10%。整单收入扣除进货、包装、卖家运费和手续费，手续费按收入四舍五入到美分。先不计样费、税费和汇差。贡献与净利润有别。</p>
+<div class="pair"><label>你的第一判断<select id="jud70"><option value="">请选择</option><option>原价能接</option><option>需要提价或降成本</option><option>还不确定</option></select></label><label>你估的最低单价（可跳过）<input id="guess70" inputmode="decimal" autocomplete="off" placeholder="输入美元单价"></label></div>
+<button class="act" id="start70" type="button">核对判断与最低回价</button>
+<small>计算免登录，只在此设备进行。试题和下方自由试算相互独立。</small>
+<div role="status" id="answer70" hidden class="notice"></div>
+<div id="moves70" hidden><div class="pair"><button id="use70" type="button">带入下方自由试算</button><button id="again70" type="button">清空这次作答</button></div>
+<small>带入会替换下方练习参数。试试改包装或运费，点“算这笔订单”，再下载内部 CSV。<a href="#voice70">回来写体验</a>。</small></div>
+<details id="voice70"><summary>自愿反馈 · 这一步对跟单有用吗？</summary>
+<p>这一栏仅在本机生成简短文字，遇到困难也能回答。仅选你愿意公开的项。不要提供姓名、联系方式、工厂、订单或真实报价。</p>
+<div id="first70" class="pair"></div>
+<p><b>试用后再选</b>　免费练习可独立复算与下载内部明细。现售工作台可分开交付中英双语字段客户稿与内部核算表，品名需自行填写，需要 Node.js 22+、npm 及读写权限，交互界面另需兼容宿主。免安装分版仍在内测，购买不含该承诺。<a href="#quote-check">看分版样张</a> · <a href="#buy66">查看现售条件</a></p>
+<div id="second70" class="pair"></div>
+<label><input type="checkbox" id="steps70" style="width:auto;min-height:auto"> 自愿附上本次练习在本页做过的步骤（仅动作名称）</label>
+<pre id="note70" tabindex="0">选择任意一项后，预览可公开的文字。</pre>
+<button type="button" id="copy70" disabled>复制所选体验</button><small role="status" id="copied70"></small>
+<small>复制不会提交。自愿选择一种方式，在原帖粘贴并核对后自行发表。下方第三方平台可见你公开的内容，遵循各自规则，可能需要登录或审核。请只说做法和困难，不公开题目答案或商业数据。</small>
+<p><a href="https://dapetpet.itch.io/seller-cost-lab/devlog/1888195/300-1000-check-the-cents-before-quoting" target="_blank" rel="noopener noreferrer">itch.io 教程评论（需该站账号）</a>　<a href="https://vaysen.work/forum/topic/topic-tqc9t9-836667b0" target="_blank" rel="noopener noreferrer">外贸讨论原帖（支持游客公开留言）</a></p>
+</details>
+</section>
+
 <section id="challenge69" class="t66" aria-labelledby="cq69">
 <style>
 #challenge69{background:#fff9ef;color:#132f36;border:1px solid #d7bf98;padding:clamp(15px,3vw,32px);border-radius:19px;scroll-margin-top:12px;margin:22px auto;font-variant-numeric:tabular-nums}
@@ -100,14 +137,14 @@
 <div role="status" aria-live="polite" id="check68">
 <p id="verdict"></p><div id="numbers"></div><p id="bill"></p><p id="decision"></p>
 </div>
-<button id="save68" type="button">下载本次试算明细 CSV ↓</button>
+<button id="save68" type="button">下载本次试算明细 CSV ↓</button><a id="return70" href="#voice70">回到包装练习，写体验</a>
 <details><summary>为什么 100 件比 1000 件更耐降价？</summary>
 <p>四档进价都为 8.93（面辅料 5.98，加工 2.95），手续费 2.85%。每件的包装加运费从 1.40 降到 0.735，省 0.665；客户价却从 12.15 降到 10.45，少收 1.70。100 件贡献 147.37，1000 件贡献 487.17。总额涨了，比例却从 12.13% 降到 4.66%。</p>
 <p>300 件按 11.25 报，收入 3375。货物 2679、包装 90、运费 215。漏扣手续费会以为还有 391（11.59%），扣掉 96.19 后剩 294.81（8.74%）。目标 337.50。客户不涨价，就得实实在在节约 42.69。少花 42.68 时显示 10.00%，仍差 1 美分。</p>
 <p>试改 11.41，再改 11.42。前者只到 9.97%，后者报价 3426，扣费后贡献 344.36，达到 10.05%。变动成本、数量或费率后须重算。</p></details>
 <details><summary>怎么算？贡献、毛利与净利润的区别</summary>
 <p>本例不向客户另收运费。收入减货物成本得到简化商品毛利，再减包装、卖家运费与按整单收入计的手续费得到本例贡献。尚未扣除固定开支、税费、汇差等，不能视作净利润。费率与目标填百分数，手续费四舍五入到美分，目标贡献向上取到分，先按金额判定再显示百分比。多项费用不要重复填。</p></details>
-<details id="preview68"><summary>看 11.42 美元的英文回价样张</summary><pre>Draft quotation - TEST-300-R2
+<details id="preview68"><summary>看 11.42 美元的英文回价样张（免安装内测示例，非现售格式）</summary><pre>Draft quotation - TEST-300-R2
 Valid through 2099-02-28
 TS-67 | Cotton crew neck tee | 300 x USD 11.42 = USD 3426.00
 Goods subtotal USD 3426.00
@@ -129,7 +166,10 @@ function solve([q,p,c,b,s,f,g]){
  const r=p*q,k=(c+b)*q+s,fee=x=>(x*f+5000n)/10000n,h=fee(r),v=r-k-h,t=ceil(r*g,10000n);
  const d=q*(10000n-f-g);let min=ceil(k*10000n-5000n,d);if(min<1n)min=1n;
  while(min*q-k-fee(min*q)<ceil(min*q*g,10000n))min++;
- return {r,k,h,v,t,min,rate:pct(v,r),no:pct(r-k,r),gross:r-c*q}
+ const buffer=ceil(k*10000n+(f?5000n:0n),d),safe=buffer>min?buffer:min,spare=v*10000n-r*g,
+ rem=((spare<0n?-spare:spare)%10000n).toString().padStart(4,'0').replace(/0+$/,''),
+ delta=(spare<0n?'-':spare>0n?'+':'')+fmt((spare<0n?-spare:spare)/10000n)+rem;
+ return {r,k,h,v,t,min,safe,delta,rate:pct(v,r),no:pct(r-k,r),gross:r-c*q}
 }
 function clear(msg){
  last=null;$('#save68').disabled=$('#floor68').disabled=true;$('#numbers').replaceChildren();$('#bill').textContent=$('#decision').textContent='';$('#verdict').textContent=msg;
@@ -146,12 +186,12 @@ function run(){
  }
  if(!a[1])return bad(1,'须大于 0');
  if(a[5]+a[6]>=10000n)return bad(6,'与手续费之和须小于 100%');
- let {r,k,h,v,t,min,rate,no,gross}=solve(a);
- $('#verdict').textContent=v===t?'已达标 · 恰好达到最低贡献':v>t?'已达标 · 高于最低贡献 $'+fmt(v-t):'未达标 · 还差 $'+fmt(t-v);
- $('#numbers').innerHTML='<div class="nums"><div>实际贡献<b>$'+fmt(v)+'</b></div><div>贡献率<b class="'+(v<t?'warn':'')+'">'+rate+'</b></div><div>达标最低单价<b>$'+fmt(min)+'</b></div></div>';
+ let {r,k,h,v,t,min,safe,delta,rate,no,gross}=solve(a);
+ $('#verdict').textContent=delta==='0.00'?'已达标 · 恰好达到最低贡献':v>=t?'已达标 · 实际贡献高于精确目标':'未达标 · 还差 $'+fmt(t-v);
+ $('#numbers').innerHTML='<div class="nums"><div>实际贡献<b>$'+fmt(v)+'</b></div><div>贡献率<b class="'+(v<t?'warn':'')+'">'+rate+'</b></div><div>精确达标最低单价<b>$'+fmt(min)+'</b></div></div>';
  $('#bill').textContent='收入 $'+fmt(r)+'，简化商品毛利 $'+fmt(gross)+'。包装、进价与运费共 $'+fmt(k)+'。漏扣手续费时贡献率为 '+no+'，本次扣费 $'+fmt(h)+'。';
- $('#decision').textContent='目标贡献至少 $'+fmt(t)+'。'+(t-v>k?'即使成本降为零也无法按当前费率和报价达标。请核对手续费舍入规则，另行议价。':t>v?'保留当前报价和费率，就要把其他成本至少降低 $'+fmt(t-v)+'。请先确认能否实际节省。':'已达到目标。另行核对税费、账期及汇率风险。')+(min>999999999n?'达标单价超出本练习输入上限。':'');
- last={min,values:[String(a[0]),...a.slice(1).map(fmt),fmt(r),fmt(gross),fmt(k),fmt(h),fmt(v),rate,fmt(t),fmt(min),v>=t?'达标':'未达标']};
+ $('#decision').textContent='目标贡献至少 $'+fmt(t)+'（向上取整至分）。当前整单安全余量 $'+delta+'，按实际贡献减未舍入目标计算，不等于可让价。保守建议单价 $'+fmt(safe)+'，按手续费舍入上界留量。只有精确最低单价代表第一档达标价，改价后须复算。'+(t-v>k?'即使成本降为零也无法按当前费率和报价达标。请核对手续费舍入规则，另行议价。':t>v?'保留当前报价和费率，就要把其他成本至少降低 $'+fmt(t-v)+'。请先确认能否实际节省。':'已达到目标。另行核对税费、账期及汇率风险。')+(min>999999999n?'达标单价超出本练习输入上限。':'');
+ last={min,values:[String(a[0]),...a.slice(1).map(fmt),fmt(r),fmt(gross),fmt(k),fmt(h),fmt(v),rate,fmt(t),fmt(min),v>=t?'达标':'未达标',fmt(safe),delta.replace('+','')]};
  $('#floor68').disabled=min===a[1]||min>999999999n;$('#save68').disabled=false
 }
 terms.forEach((key,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.textContent=key;c.name=names[i];c.inputMode=i?'decimal':'numeric';l.append(c);$('.inputs').append(l);cells.push(c)});
@@ -161,8 +201,64 @@ bags.forEach(([q,p,b,s],i)=>{const m=document.createElement('button');m.type='bu
 $('#deal').oninput=()=>{unselect();clear('输入已改，请重新核算。')};$('#deal').onsubmit=e=>{e.preventDefault();run()};
 $('#floor68').onclick=()=>{if(last){cells[1].value=fmt(last.min);unselect();run()}};
 $('#back68').onclick=()=>preset(1);
-$('#save68').onclick=()=>{if(!last)return;let a=document.createElement('a');a.download='internal-USD-'+cells[1].value.trim()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+terms.concat(['收入','简化商品毛利','其他成本含货款不含手续费','手续费','贡献','贡献率','目标贡献','最低单价','结果']).join(',')+'\r\n'+last.values.join(',')+'\r\n'],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('#save68').onclick=()=>{if(!last)return;let a=document.createElement('a');a.download='internal-USD-'+cells[1].value.trim()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+terms.concat(['收入','简化商品毛利','其他成本含货款不含手续费','手续费','贡献','贡献率','目标贡献','精确达标最低单价','结果','保守建议单价','当前整单安全余量']).join(',')+'\r\n'+last.values.join(',')+'\r\n'],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 preset(1);
+{
+const node70=id=>document.getElementById(id+'70'),jud=node70('jud'),guess=node70('guess'),answer=node70('answer'),moves=node70('moves');
+let checked=false,applied=false,edited=false;const progress=new Set();
+node70('steps').onchange=draft;
+function trackStep(x){progress.add(x);draft()}
+node70('voice').addEventListener('toggle',draft);
+document.getElementById('return70').onclick=()=>{node70('voice').open=true};
+$('#deal').addEventListener('input',()=>{if(applied)edited=true});
+$('#deal').addEventListener('submit',()=>{if(applied&&edited&&last){trackStep('改数后手动复算');edited=false}});
+$('#save68').addEventListener('click',()=>{if(applied&&last)trackStep('请求下载')});
+$('#floor68').addEventListener('click',()=>{if(applied&&last)trackStep('试用最低价')});
+for(const button of [...S.querySelectorAll('.bands button'),$('#back68'),document.getElementById('apply69')])button.addEventListener('click',()=>{applied=false;edited=false});
+
+function resetCheck(){checked=false;answer.hidden=moves.hidden=true;answer.textContent='';draft();}
+const fields=[
+ ['参与方式','自行发现','受邀体验','合作试用','内部验收'],
+ ['岗位','外贸 SOHO','中小外贸业务','服装跟单','工厂核价','采购','其他'],
+ ['平时用','自制表格','公司模板','ERP','计算器或心算','其他'],
+ ['试用','独立完成','需要提示','没做完','仅看过题目'],
+ ['卡点','手续费舍入','习惯按成本加成','包装或运费变化','阶梯价','安装环境','对客分版','无困难'],
+ ['回价判断','复算后改变','与原判断一致','仍不能确定'],
+ ['最需要','多档数量','每色起订量','自担样费与返还','客户稿和内部表分离','以上暂不需要'],
+ ['WorkBuddy 现售版 ¥39','愿按此价购买','想看完整演示再定','暂不购买','不评价'],
+ ['主要原因','能减少漏费','保护内部成本','Excel 已够用','安装过难','缺服装业务条件','使用次数少','价格不合适','其他']
+];
+const sels=fields.map(([k,...opts],i)=>{
+ const label=document.createElement('label'),select=document.createElement('select');
+ label.textContent=k;select.add(new Option('跳过',''));
+ for(const opt of opts)select.add(new Option(opt,opt));
+ select.onchange=draft;label.append(select);node70(i<6?'first':'second').append(label);return select;
+});
+function draft(){
+ const rows=sels.map((e,i)=>e.value?fields[i][0]+' · '+e.value:'').filter(Boolean);
+ const copy=node70('copy');copy.disabled=!rows.length;node70('copied').textContent='';
+ node70('note').textContent=rows.length?['包装变价练习 Q70',...rows,...(node70('steps').checked&&progress.size?['本页步骤 · '+[...progress].join(' / ')]:[])].join('\n'):'选择任意一项后，预览可公开的文字。';
+}
+node70('copy').onclick=async()=>{
+ const text=node70('note');if(node70('copy').disabled)return;
+ try{await navigator.clipboard.writeText(text.textContent);node70('copied').textContent='已复制。请核对后再自愿发表。'}
+ catch{const range=document.createRange();range.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(range);node70('copied').textContent='已选中，请手动复制。'}
+};
+jud.onchange=guess.oninput=resetCheck;
+node70('again').onclick=()=>{progress.clear();node70('steps').checked=false;applied=false;edited=false;jud.selectedIndex=0;guess.value='';sels.forEach(e=>e.selectedIndex=0);resetCheck();jud.focus()};
+const base70=['300','11.48','8.93','0.31','230','2.85','10'];
+node70('start').onclick=()=>{
+ resetCheck();answer.hidden=false;
+ if(!jud.value){answer.textContent='请先选择你的判断。不确定也可以。';jud.focus();return}
+ const x=guess.value.trim();if(x&&(!/^\d{1,7}(\.\d{1,2})?$/.test(x)||!raw(x))){answer.textContent='估价请填正数，最多两位小数，或留空。';guess.focus();return}
+ const data=base70.map((x,i)=>i?raw(x):BigInt(x)),r=solve(data),low=solve(data.map((x,i)=>i===1?r.min:x));
+ const p=x?solve(data.map((v,i)=>i===1?raw(x):v)):null;
+ answer.textContent='你选了“'+jud.value+'”。按新包装，整单收入 $'+fmt(r.r)+'，采购、包装与运费 $'+fmt(r.k)+'，手续费 $'+fmt(r.h)+'。实际贡献 $'+fmt(r.v)+'，目标 $'+fmt(r.t)+'，'+(r.v<r.t?'还差 $'+fmt(r.t-r.v):'已达标')+'。按美分逐档，最低回价 $'+fmt(r.min)+'，此时贡献 $'+fmt(low.v)+'。'+(p?(raw(x)===r.min?'你的估价恰是最低回价。':p.v<p.t?'你的估价也未达标。':'你的估价达标，仍有让价空间。'):'')+'10% 的分母是报价收入，不能按进货成本直接加一成。实单另核每色起订量和样费是否返还。';
+ checked=true;moves.hidden=false;trackStep('查看合成题核对结果');
+};
+node70('use').onclick=()=>{if(!checked)return;unselect();base70.forEach((x,i)=>cells[i].value=x);run();applied=true;edited=false;trackStep('带入练习');mark('包装变价带入');$('#deal').scrollIntoView({block:'start'});cells[1].focus({preventScroll:true})};
+}
+
 const Q=document.getElementById('challenge69'),one=q=>Q.querySelector(q),prices=['11.42','11.47','11.48'],pb=[...Q.querySelectorAll('.choices button')];
 const flags=new Set(['本页打开','初始示例']);let chosen=-1;
 function receipt(){
@@ -184,7 +280,7 @@ one('#reset69').onclick=()=>{one('#unlocked').hidden=true;chosen=-1;pb.forEach(x
 one('#apply69').onclick=()=>{if(chosen<0)return;unselect();['300',prices[chosen],'8.93','0.30','230','2.85','10'].forEach((v,j)=>cells[j].value=v);run();mark('带入挑战');$('#deal').scrollIntoView({block:'start'});cells[1].focus({preventScroll:true})};
 $('#deal').addEventListener('input',()=>mark('主动改数'));
 $('#deal').addEventListener('submit',()=>{if(last)mark('手动复算成功')});
-$('#floor68').addEventListener('click',()=>{if(last)mark('试用建议价')});
+$('#floor68').addEventListener('click',()=>{if(last)mark('试用精确最低单价')});
 $('#save68').addEventListener('click',()=>{if(last)mark('请求下载')});
 one('#pro69').ontoggle=()=>{if(one('#pro69').open)mark('查看专业说明')};
 document.addEventListener('click',e=>{
@@ -214,7 +310,7 @@ KT-180 · 帆布手提袋 / Canvas tote · 24 × USD 12.92 = USD 310.08
 税费及关税待确认 / Tax and duties to be confirmed.</pre><p>只单发核准的客户稿。编号、SKU 和品名原样对外，别写底价或内部备注。</p><button type="button" data-file="buyer-draft.txt" data-gift="5ZCI5oiQ56S65L6LIC8gU3ludGhldGljIGV4YW1wbGUK5oql5Lu36I2J56i/IC8gRHJhZnQgcXVvdGF0aW9uIOKAlCBTUDY2LVJJU0UK5pyJ5pWI5pyf6IezIC8gVmFsaWQgdGhyb3VnaCAyMDI3LTAxLTE1CktULTE4MCDCtyDluIbluIPmiYvmj5DooosgLyBDYW52YXMgdG90ZSDCtyAyNCDDlyBVU0QgMTIuOTIgPSBVU0QgMzEwLjA4CuWVhuWTgeWwj+iuoSAvIEdvb2RzIHN1YnRvdGFsIFVTRCAzMTAuMDgK5oql5Lu36L+Q6LS5IC8gUXVvdGVkIGZyZWlnaHQgVVNEIDAuMDAK5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIFVTRCAzMTAuMDgK56iO6LS55Y+K5YWz56iO5b6F56Gu6K6kIC8gVGF4IGFuZCBkdXRpZXMgdG8gYmUgY29uZmlybWVkLgo=">对客 TXT ↓</button><button type="button" data-file="buyer-draft.csv" data-gift="77u/IuiusOW9lSAvIFJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5Iiwi5pyJ5pWI5pyfIC8gVmFsaWQgdGhyb3VnaCIsIlNLVSIsIuWTgeWQjSAvIERlc2NyaXB0aW9uIiwi5pWw6YePIC8gUXR5Iiwi5Y2V5Lu3IC8gVW5pdCBwcmljZSIsIumHkeminSAvIEFtb3VudCINCiLlkIjmiJDnpLrkvovllYblk4EgLyBTeW50aGV0aWMgZHJhZnQgaXRlbSIsIlNQNjYtUklTRSIsIlVTRCIsIjIwMjctMDEtMTUiLCJLVC0xODAiLCLluIbluIPmiYvmj5DooosgLyBDYW52YXMgdG90ZSIsIjI0IiwiMTIuOTIiLCIzMTAuMDgiDQoi5ZWG5ZOB5bCP6K6hIC8gR29vZHMgc3VidG90YWwiLCJTUDY2LVJJU0UiLCJVU0QiLCIyMDI3LTAxLTE1IiwiIiwiIiwiIiwiIiwiMzEwLjA4Ig0KIuaKpeS7t+i/kOi0uSAvIFF1b3RlZCBmcmVpZ2h0IiwiU1A2Ni1SSVNFIiwiVVNEIiwiMjAyNy0wMS0xNSIsIiIsIiIsIiIsIiIsIjAuMDAiDQoi5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIiwiU1A2Ni1SSVNFIiwiVVNEIiwiMjAyNy0wMS0xNSIsIiIsIiIsIiIsIiIsIjMxMC4wOCINCiLnqI7otLnlj4rlhbPnqI7lvoXnoa7orqQgLyBUYXggYW5kIGR1dGllcyB0byBiZSBjb25maXJtZWQiLCJTUDY2LVJJU0UiLCJVU0QiLCIyMDI3LTAxLTE1IiwiIiwiIiwiIiwiIiwiIg0K">对客 CSV ↓</button></details>
 <details id="margin66"><summary>内部保留什么？看贡献与底价</summary><p>涨后货值 221.76，加实付运费 45 和其他成本 22。客户支付 310.08，贡献率 6.88%。让价后总收入 286.08，贡献转负。不要转发整包、输入、工具记录或内部表。</p><button type="button" data-file="base-internal-contribution.csv" data-gift="77u/IuWGhemDqOiusOW9lSAvIEludGVybmFsIHJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5IiwiU0tVIiwi5ZOB5ZCNIC8gRGVzY3JpcHRpb24iLCLmlbDph48gLyBRdHkiLCLljZXkvY3miJDmnKwgLyBVbml0IGNvc3QiLCLmiJDmnKzmiJbmjIfmoIcgLyBDb3N0IG9yIG1ldHJpYyINCiLlkIjmiJDnpLrkvovmiJDmnKwgLyBTeW50aGV0aWMgaXRlbSBjb3N0IiwiU1A2Ni1CQVNFIiwiVVNEIiwiS1QtMTgwIiwi5biG5biD5omL5o+Q6KKLIC8gQ2FudmFzIHRvdGUiLCIyNCIsIjguNDAiLCIyMDEuNjAiDQoi5ZWG5ZOB5oC75oiQ5pysIC8gTWVyY2hhbmRpc2UgY29zdCIsIlNQNjYtQkFTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjIwMS42MCINCiLlrp7ku5jov5DotLkgLyBTZWxsZXIgZnJlaWdodCBjb3N0IiwiU1A2Ni1CQVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMzYuMDAiDQoi5YW25LuW6K6i5Y2V5oiQ5pysIC8gT3RoZXIgb3JkZXIgY29zdCIsIlNQNjYtQkFTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjIyLjAwIg0KIuW5s+WPsOaIluaUr+S7mOi0ueeOhyAvIFBsYXRmb3JtIG9yIHBheW1lbnQgZmVlIHJhdGUgKCUpIiwiU1A2Ni1CQVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMC4wMCINCiLlubPlj7DmiJbmlK/ku5jotLkgLyBQbGF0Zm9ybSBvciBwYXltZW50IGZlZSIsIlNQNjYtQkFTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjAuMDAiDQoi5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIiwiU1A2Ni1CQVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMzEwLjA4Ig0KIuiuouWNlei0oeeMruminSAvIE9yZGVyIGNvbnRyaWJ1dGlvbiIsIlNQNjYtQkFTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjUwLjQ4Ig0KIuiuouWNlei0oeeMrueOhyAvIENvbnRyaWJ1dGlvbiBtYXJnaW4gKCUpIiwiU1A2Ni1CQVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMTYuMjgiDQoi55uu5qCH6LSh54yu546HIC8gVGFyZ2V0IG1hcmdpbiAoJSkiLCJTUDY2LUJBU0UiLCJVU0QiLCIiLCIiLCIiLCIiLCI1LjAwIg0KIuW7uuiuruacgOS9juaKpeS7t+aAu+minSAvIENvbnNlcnZhdGl2ZSB0YXJnZXQgdG90YWwiLCJTUDY2LUJBU0UiLCJVU0QiLCIiLCIiLCIiLCIiLCIyNzMuMjciDQoi55uu5qCH6L6+5oiQIC8gVGFyZ2V0IG1ldCIsIlNQNjYtQkFTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIllFUyINCg==">原单 · 内部 CSV ↓</button><button type="button" data-file="rise-internal-contribution.csv" data-gift="77u/IuWGhemDqOiusOW9lSAvIEludGVybmFsIHJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5IiwiU0tVIiwi5ZOB5ZCNIC8gRGVzY3JpcHRpb24iLCLmlbDph48gLyBRdHkiLCLljZXkvY3miJDmnKwgLyBVbml0IGNvc3QiLCLmiJDmnKzmiJbmjIfmoIcgLyBDb3N0IG9yIG1ldHJpYyINCiLlkIjmiJDnpLrkvovmiJDmnKwgLyBTeW50aGV0aWMgaXRlbSBjb3N0IiwiU1A2Ni1SSVNFIiwiVVNEIiwiS1QtMTgwIiwi5biG5biD5omL5o+Q6KKLIC8gQ2FudmFzIHRvdGUiLCIyNCIsIjkuMjQiLCIyMjEuNzYiDQoi5ZWG5ZOB5oC75oiQ5pysIC8gTWVyY2hhbmRpc2UgY29zdCIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjIyMS43NiINCiLlrp7ku5jov5DotLkgLyBTZWxsZXIgZnJlaWdodCBjb3N0IiwiU1A2Ni1SSVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiNDUuMDAiDQoi5YW25LuW6K6i5Y2V5oiQ5pysIC8gT3RoZXIgb3JkZXIgY29zdCIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjIyLjAwIg0KIuW5s+WPsOaIluaUr+S7mOi0ueeOhyAvIFBsYXRmb3JtIG9yIHBheW1lbnQgZmVlIHJhdGUgKCUpIiwiU1A2Ni1SSVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMC4wMCINCiLlubPlj7DmiJbmlK/ku5jotLkgLyBQbGF0Zm9ybSBvciBwYXltZW50IGZlZSIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjAuMDAiDQoi5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIiwiU1A2Ni1SSVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiMzEwLjA4Ig0KIuiuouWNlei0oeeMruminSAvIE9yZGVyIGNvbnRyaWJ1dGlvbiIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjIxLjMyIg0KIuiuouWNlei0oeeMrueOhyAvIENvbnRyaWJ1dGlvbiBtYXJnaW4gKCUpIiwiU1A2Ni1SSVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiNi44OCINCiLnm67moIfotKHnjK7njocgLyBUYXJnZXQgbWFyZ2luICglKSIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjUuMDAiDQoi5bu66K6u5pyA5L2O5oql5Lu35oC76aKdIC8gQ29uc2VydmF0aXZlIHRhcmdldCB0b3RhbCIsIlNQNjYtUklTRSIsIlVTRCIsIiIsIiIsIiIsIiIsIjMwMy45NiINCiLnm67moIfovr7miJAgLyBUYXJnZXQgbWV0IiwiU1A2Ni1SSVNFIiwiVVNEIiwiIiwiIiwiIiwiIiwiWUVTIg0K">涨后 · 内部 CSV ↓</button><button type="button" data-file="discount-internal-contribution.csv" data-gift="77u/IuWGhemDqOiusOW9lSAvIEludGVybmFsIHJlY29yZCIsIue8luWPtyAvIFJlZmVyZW5jZSIsIui0p+W4gSAvIEN1cnJlbmN5IiwiU0tVIiwi5ZOB5ZCNIC8gRGVzY3JpcHRpb24iLCLmlbDph48gLyBRdHkiLCLljZXkvY3miJDmnKwgLyBVbml0IGNvc3QiLCLmiJDmnKzmiJbmjIfmoIcgLyBDb3N0IG9yIG1ldHJpYyINCiLlkIjmiJDnpLrkvovmiJDmnKwgLyBTeW50aGV0aWMgaXRlbSBjb3N0IiwiU1A2Ni1ESVNDT1VOVCIsIlVTRCIsIktULTE4MCIsIuW4huW4g+aJi+aPkOiiiyAvIENhbnZhcyB0b3RlIiwiMjQiLCI5LjI0IiwiMjIxLjc2Ig0KIuWVhuWTgeaAu+aIkOacrCAvIE1lcmNoYW5kaXNlIGNvc3QiLCJTUDY2LURJU0NPVU5UIiwiVVNEIiwiIiwiIiwiIiwiIiwiMjIxLjc2Ig0KIuWunuS7mOi/kOi0uSAvIFNlbGxlciBmcmVpZ2h0IGNvc3QiLCJTUDY2LURJU0NPVU5UIiwiVVNEIiwiIiwiIiwiIiwiIiwiNDUuMDAiDQoi5YW25LuW6K6i5Y2V5oiQ5pysIC8gT3RoZXIgb3JkZXIgY29zdCIsIlNQNjYtRElTQ09VTlQiLCJVU0QiLCIiLCIiLCIiLCIiLCIyMi4wMCINCiLlubPlj7DmiJbmlK/ku5jotLnnjocgLyBQbGF0Zm9ybSBvciBwYXltZW50IGZlZSByYXRlICglKSIsIlNQNjYtRElTQ09VTlQiLCJVU0QiLCIiLCIiLCIiLCIiLCIwLjAwIg0KIuW5s+WPsOaIluaUr+S7mOi0uSAvIFBsYXRmb3JtIG9yIHBheW1lbnQgZmVlIiwiU1A2Ni1ESVNDT1VOVCIsIlVTRCIsIiIsIiIsIiIsIiIsIjAuMDAiDQoi5oql5Lu35oC76aKdIC8gUXVvdGVkIHRvdGFsIiwiU1A2Ni1ESVNDT1VOVCIsIlVTRCIsIiIsIiIsIiIsIiIsIjI4Ni4wOCINCiLorqLljZXotKHnjK7pop0gLyBPcmRlciBjb250cmlidXRpb24iLCJTUDY2LURJU0NPVU5UIiwiVVNEIiwiIiwiIiwiIiwiIiwiLTIuNjgiDQoi6K6i5Y2V6LSh54yu546HIC8gQ29udHJpYnV0aW9uIG1hcmdpbiAoJSkiLCJTUDY2LURJU0NPVU5UIiwiVVNEIiwiIiwiIiwiIiwiIiwiLTAuOTQiDQoi55uu5qCH6LSh54yu546HIC8gVGFyZ2V0IG1hcmdpbiAoJSkiLCJTUDY2LURJU0NPVU5UIiwiVVNEIiwiIiwiIiwiIiwiIiwiNS4wMCINCiLlu7rorq7mnIDkvY7miqXku7fmgLvpop0gLyBDb25zZXJ2YXRpdmUgdGFyZ2V0IHRvdGFsIiwiU1A2Ni1ESVNDT1VOVCIsIlVTRCIsIiIsIiIsIiIsIiIsIjMwMy45NiINCiLnm67moIfovr7miJAgLyBUYXJnZXQgbWV0IiwiU1A2Ni1ESVNDT1VOVCIsIlVTRCIsIiIsIiIsIiIsIiIsIk5PIg0K">让价后 · 内部 CSV ↓</button></details></div>
 <p>只算一款的成本变化，用上方免费计算器即可。要处理自己的1–12 行同币种报价（USD、EUR、GBP 或 CNY）、分开导出客户草稿和内部表，先确认能在可信电脑运行 Node.js 22+，首次用 npm 安装指定依赖。交互面板另需兼容 MCP Apps 的本机宿主。不能运行本地命令时请先别购买。不会代发、成交或换汇。</p>
-<a href="#calc">回到免费试算 ↑</a> <a href="#buy66">核对工作台运行条件与原商品 ↓</a></section><div class="how"><section><h2>计算口径</h2><p>使用一份已知报价、同款货物和同一币种。客户另付的运费才列到收入；若已含在货价里，请填 0。运费成本填卖家实际承担的整批金额。其他直接成本一次列入包装、保险、已知服务费及卖家负担税费，排除代收税。</p><p>收入＝件数 × 客户单价＋另收运费。基准毛利＝收入 − 整批货物成本 − 卖家运费 − 其他直接成本。把货物与运费各自乘以“1＋变化率”，分别按币种四舍五入，再计算三种情形。毛利率分母始终为同一个报价收入。</p></section><section><h2>算一遍示例</h2><p>24 件 × USD 12.92，单件成本 8.40，卖家运费 36.00，其他成本 22.00。当前毛利 50.48，毛利率 16.28%。货物成本涨 10% 后毛利 30.32；仅运费涨 25% 时毛利 41.48；同时上涨后剩 21.32，毛利率 6.88%。</p><p>变化率可正可负；同一笔费用只纳入一个项目。零收入时仍列示毛利额，毛利率显示无定义。该报价情景不预测汇率、退货、账期、公司固定开销或买方清关成本。成交后的退款与折让须另行核对。</p></section></div><aside class="sp-next" id="buy66"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/">免费对比 · 拼柜运费按体积还是重量分？</a></div><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">客户能看到我的进货成本吗？</strong><span class="sp-copy">此页仅供内部试算。正式工作台将双语对客报价与内部毛利表分开输出，交付前请核对收件人和文件。交互面板需兼容 MCP Apps 的本机宿主。</span><small>外贸报价试算与毛利贡献工作台 · Node.js 22+ · npm</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216847877&amp;merchantCode=office-trade-tools">支付宝 ¥39.90 ↗</a><a href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">从公开工具页查看 WorkBuddy</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside></main>
+<a href="#calc">回到免费试算 ↑</a> <a href="#buy66">核对工作台运行条件与原商品 ↓</a></section><div class="how"><section><h2>计算口径</h2><p>使用一份已知报价、同款货物和同一币种。客户另付的运费才列到收入；若已含在货价里，请填 0。运费成本填卖家实际承担的整批金额。其他直接成本一次列入包装、保险、已知服务费及卖家负担税费，排除代收税。</p><p>收入＝件数 × 客户单价＋另收运费。基准毛利＝收入 − 整批货物成本 − 卖家运费 − 其他直接成本。把货物与运费各自乘以“1＋变化率”，分别按币种四舍五入，再计算三种情形。毛利率分母始终为同一个报价收入。</p></section><section><h2>算一遍示例</h2><p>24 件 × USD 12.92，单件成本 8.40，卖家运费 36.00，其他成本 22.00。当前毛利 50.48，毛利率 16.28%。货物成本涨 10% 后毛利 30.32；仅运费涨 25% 时毛利 41.48；同时上涨后剩 21.32，毛利率 6.88%。</p><p>变化率可正可负；同一笔费用只纳入一个项目。零收入时仍列示毛利额，毛利率显示无定义。该报价情景不预测汇率、退货、账期、公司固定开销或买方清关成本。成交后的退款与折让须另行核对。</p></section></div><aside class="sp-next" id="buy66"><div class="sp-links"><a rel="noreferrer noopener" href="https://dapetpet.github.io/skillpay-free-tools/freight-allocation/">免费对比 · 拼柜运费按体积还是重量分？</a></div><span class="sp-kicker">有自己的文件要处理？可选买断工具</span><div class="sp-row"><strong class="sp-head">客户能看到我的进货成本吗？</strong><span class="sp-copy">此页仅供内部试算。现售 1.0.0 的建议价含舍入缓冲，免费页的精确最低价与余量不代表付费界面已有这些字段。宿主可能看到内部数据，请先核对数据权限，仅发送核准的客户稿。正式工作台将双语对客报价与内部毛利表分开输出，交付前请核对收件人和文件。交互面板需兼容 MCP Apps 的本机宿主。</span><small>外贸报价试算与毛利贡献工作台 · Node.js 22+ · npm</small><div class="sp-links"><a rel="noreferrer noopener" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216847877&amp;merchantCode=office-trade-tools">支付宝 ¥39.90 ↗</a><a href="https://dapetpet.github.io/skillpay-free-tools/export-margin/" style="color:#17543e;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0" rel="noreferrer noopener">从公开工具页查看 WorkBuddy</a></div></div><small>付费工具自选，两个平台分别购买，选一个即可。先确认能运行本地脚本并读写文件。WorkBuddy 链接先到分享页，再用电脑端打开。请核对原号要求与当前价格。本页不传递输入。</small></aside></main>
 <footer>所有数值仅在当前页面计算。刷新或关闭后清空。</footer>
 <script>
 const SPEC={
